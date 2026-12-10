@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.superpowers/
+.worktrees/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
