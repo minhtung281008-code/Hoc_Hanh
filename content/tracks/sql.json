@@ -1,0 +1,13 @@
+{
+  "id": "sql",
+  "title": "SQL Track",
+  "description": "Từ con số 0 đến CTEs và Window Functions, chạy trên DuckDB-Wasm.",
+  "modules": [
+    { "id": "sql-m1", "order": 1, "title": "SQL Cơ bản, Bảng & CRUD", "summary": "CREATE TABLE, INSERT, SELECT, WHERE, ORDER BY, LIMIT, UPDATE, DELETE.", "lessonIds": [], "problemIds": [] },
+    { "id": "sql-m2", "order": 2, "title": "Ràng buộc, Khóa & Mô hình Quan hệ", "summary": "UNIQUE, NOT NULL, CHECK, PRIMARY KEY, FOREIGN KEY, ON DELETE.", "lessonIds": [], "problemIds": [] },
+    { "id": "sql-m3", "order": 3, "title": "JOINS, UNIONS & Subqueries", "summary": "INNER/LEFT/RIGHT/SELF JOIN, UNION, subquery, VIEW.", "lessonIds": [], "problemIds": [] },
+    { "id": "sql-m4", "order": 4, "title": "Aggregations & Data Cleaning SQL", "summary": "COUNT, SUM, GROUP BY, HAVING, NULL, CASE WHEN, CAST.", "lessonIds": [], "problemIds": [] },
+    { "id": "sql-m5", "order": 5, "title": "CTEs (WITH) & Truy vấn đa tầng", "summary": "CTE không đệ quy và chuỗi nhiều CTE.", "lessonIds": [], "problemIds": [] },
+    { "id": "sql-m6", "order": 6, "title": "Window Functions (OVER / PARTITION BY)", "summary": "ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, running total.", "lessonIds": [], "problemIds": [] }
+  ]
+}

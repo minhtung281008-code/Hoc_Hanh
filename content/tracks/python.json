@@ -1,0 +1,14 @@
+{
+  "id": "python",
+  "title": "Python Track",
+  "description": "Từ con số 0 đến Pandas EDA, học và luyện bài ngay trên trình duyệt.",
+  "modules": [
+    { "id": "py-m1", "order": 1, "title": "Python Cơ bản & Điều khiển luồng", "summary": "Biến, kiểu dữ liệu, toán tử, rẽ nhánh, vòng lặp, xử lý chuỗi.", "lessonIds": [], "problemIds": [] },
+    { "id": "py-m2", "order": 2, "title": "Cấu trúc dữ liệu & Hàm", "summary": "list, tuple, set, dict, slicing, hàm, comprehension, lambda.", "lessonIds": [], "problemIds": [] },
+    { "id": "py-m3", "order": 3, "title": "Xử lý lỗi, Ngày giờ & File / Data Formats", "summary": "try/except, datetime, regex cơ bản, đọc ghi txt, CSV, JSON.", "lessonIds": [], "problemIds": [] },
+    { "id": "py-m4", "order": 4, "title": "OOP Nền tảng & Thu thập dữ liệu (Web Scraping)", "summary": "Class/Object cơ bản và parse HTML tĩnh.", "lessonIds": [], "problemIds": [] },
+    { "id": "py-m5", "order": 5, "title": "NumPy & Thống kê mô tả", "summary": "ndarray, vectorization, broadcasting, masking, thống kê mô tả.", "lessonIds": [], "problemIds": [] },
+    { "id": "py-m6", "order": 6, "title": "Pandas EDA Cốt lõi", "summary": "Series, DataFrame, loc/iloc, lọc, xử lý NaN, sort_values.", "lessonIds": [], "problemIds": [] },
+    { "id": "py-m7", "order": 7, "title": "Pandas Tổng hợp & Kết hợp bảng", "summary": "groupby, pivot_table, merge, concat, biến đổi cột.", "lessonIds": [], "problemIds": [] }
+  ]
+}
