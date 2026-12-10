@@ -29,10 +29,12 @@ interface ActiveRun {
   currentCaseIndex: number;
   timer: ReturnType<typeof setTimeout> | null;
   resolve: (result: JudgeResult) => void;
+  reject: (err: Error) => void;
 }
 
 interface PendingPreload {
   requestId: string;
+  track: JudgeTrack;
   resolve: () => void;
   reject: (err: Error) => void;
 }
@@ -72,7 +74,7 @@ export class JudgeWorkerManager {
     const requestId = this.nextRequestId("preload");
 
     return new Promise<void>((resolve, reject) => {
-      this.pendingPreloads.set(requestId, { requestId, resolve, reject });
+      this.pendingPreloads.set(requestId, { requestId, track, resolve, reject });
       const msg: WorkerInMessage = {
         type: "PRELOAD",
         requestId,
@@ -100,6 +102,7 @@ export class JudgeWorkerManager {
       if (active.timer !== null) {
         clearTimeout(active.timer);
       }
+      active.reject(new Error("JudgeWorkerManager disposed"));
     }
     this.activeRuns.clear();
 
@@ -124,13 +127,14 @@ export class JudgeWorkerManager {
     const managed = this.ensureWorker(track);
     const requestId = this.nextRequestId("run");
 
-    return new Promise<JudgeResult>((resolve) => {
+    return new Promise<JudgeResult>((resolve, reject) => {
       const active: ActiveRun = {
         requestId,
         req,
         currentCaseIndex: 0,
         timer: null,
         resolve,
+        reject,
       };
       this.activeRuns.set(track, active);
 
@@ -230,6 +234,8 @@ export class JudgeWorkerManager {
         message: errText,
       });
 
+      this.rejectTrackPreloads(track, new Error(errText));
+
       const active = this.activeRuns.get(track);
       if (active) {
         if (active.timer !== null) {
@@ -246,6 +252,14 @@ export class JudgeWorkerManager {
           errorMessage: errText,
           caseDetails: [],
         });
+      }
+
+      const currentWorker = this.workers.get(track);
+      if (currentWorker && currentWorker.worker === worker) {
+        this.teardownWorker(track, currentWorker);
+        if (!this.disposed) {
+          this.spawnWorker(track);
+        }
       }
     };
 
@@ -267,6 +281,9 @@ export class JudgeWorkerManager {
     }
     this.activeRuns.delete(track);
 
+    const timeoutMessage = `Time Limit Exceeded (${active.req.problem.timeLimitMs}ms)`;
+    this.rejectTrackPreloads(track, new Error(timeoutMessage));
+
     const managed = this.workers.get(track);
     if (managed) {
       this.teardownWorker(track, managed);
@@ -283,9 +300,18 @@ export class JudgeWorkerManager {
       passedCount: active.currentCaseIndex,
       totalCount: this.getTotalCount(active.req),
       failedTestIndex: active.currentCaseIndex + 1,
-      errorMessage: `Time Limit Exceeded (${active.req.problem.timeLimitMs}ms)`,
+      errorMessage: timeoutMessage,
       caseDetails: [],
     });
+  }
+
+  private rejectTrackPreloads(track: JudgeTrack, err: Error): void {
+    for (const [id, pending] of this.pendingPreloads.entries()) {
+      if (pending.track === track) {
+        this.pendingPreloads.delete(id);
+        pending.reject(err);
+      }
+    }
   }
 
   private teardownWorker(track: JudgeTrack, managed: ManagedWorker): void {

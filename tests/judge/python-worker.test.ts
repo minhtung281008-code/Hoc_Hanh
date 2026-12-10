@@ -449,4 +449,154 @@ describe("JudgeWorkerManager (TLE timer, terminate & auto-respawn)", () => {
     const s2 = getJudgeManager();
     expect(s1).toBe(s2);
   });
+
+  it("serializes concurrent run() calls cleanly even when the first hits TLE", async () => {
+    const spawnedWorkers: FakeWorker[] = [];
+    const seenOrder: string[] = [];
+
+    const factory: WorkerFactory = () => {
+      const w = new FakeWorker((rawMsg, worker) => {
+        const msg = rawMsg as { type: string; requestId: string; payload?: JudgeRequest };
+        if (msg.type === "RUN" && msg.payload) {
+          seenOrder.push(msg.payload.code);
+          worker.emitMessage({
+            type: "CASE_EXEC_START",
+            requestId: msg.requestId,
+            caseIndex: 0,
+          });
+          if (msg.payload.code.includes("while True")) {
+            return;
+          }
+          setTimeout(() => {
+            worker.emitMessage({
+              type: "RESULT",
+              requestId: msg.requestId,
+              result: {
+                verdict: "AC",
+                runtimeMs: 5,
+                passedCount: 1,
+                totalCount: 1,
+                caseDetails: [
+                  {
+                    caseId: "s1",
+                    index: 0,
+                    isHidden: false,
+                    passed: true,
+                    runtimeMs: 5,
+                    actualStdout: "5\n",
+                    expectedStdout: "5\n",
+                  },
+                ],
+              },
+            });
+          }, 10);
+        }
+      });
+      spawnedWorkers.push(w);
+      return w;
+    };
+
+    const fastProblem: Problem = {
+      ...samplePlusHiddenProblem,
+      timeLimitMs: 40,
+      hiddenCases: [],
+    };
+
+    manager = new JudgeWorkerManager(factory);
+    const p1 = manager.run({ problem: fastProblem, code: "while True: pass", mode: "sample" });
+    const p2 = manager.run({ problem: fastProblem, code: "print(5)", mode: "sample" });
+
+    const [r1, r2] = await Promise.all([p1, p2]);
+    expect(r1.verdict).toBe("TLE");
+    expect(r2.verdict).toBe("AC");
+    expect(seenOrder).toEqual(["while True: pass", "print(5)"]);
+    expect(spawnedWorkers[0].terminated).toBe(true);
+    expect(spawnedWorkers.length).toBeGreaterThanOrEqual(2);
+    expect(spawnedWorkers[1].terminated).toBe(false);
+  });
+
+  it("tears down and respawns crashed worker on error, settling in-flight preload and run", async () => {
+    const spawnedWorkers: FakeWorker[] = [];
+    const factory: WorkerFactory = () => {
+      const w = new FakeWorker((rawMsg, worker) => {
+        const msg = rawMsg as { type: string; requestId: string; payload?: JudgeRequest };
+        if (msg.type === "RUN" && msg.payload) {
+          if (msg.payload.code === "crash") {
+            setTimeout(() => worker.emitError("WASM OOM"), 10);
+            return;
+          }
+          setTimeout(() => {
+            worker.emitMessage({
+              type: "RESULT",
+              requestId: msg.requestId,
+              result: {
+                verdict: "AC",
+                runtimeMs: 5,
+                passedCount: 1,
+                totalCount: 1,
+                caseDetails: [],
+              },
+            });
+          }, 10);
+        }
+      });
+      spawnedWorkers.push(w);
+      return w;
+    };
+
+    manager = new JudgeWorkerManager(factory);
+    const preloadPromise = manager.preload("python", ["numpy"]);
+    const crashRunPromise = manager.run({
+      problem: samplePlusHiddenProblem,
+      code: "crash",
+      mode: "sample",
+    });
+
+    const [preloadOutcome, crashResult] = await Promise.all([
+      preloadPromise.then(
+        () => "resolved",
+        (err: Error) => err.message,
+      ),
+      crashRunPromise,
+    ]);
+
+    expect(preloadOutcome).toContain("WASM OOM");
+    expect(crashResult.verdict).toBe("RE");
+    expect(crashResult.errorMessage).toContain("WASM OOM");
+    expect(spawnedWorkers[0].terminated).toBe(true);
+    expect(spawnedWorkers.length).toBeGreaterThanOrEqual(2);
+
+    const recovered = await manager.run({
+      problem: samplePlusHiddenProblem,
+      code: "print(5)",
+      mode: "sample",
+    });
+    expect(recovered.verdict).toBe("AC");
+  });
+
+  it("settles active and queued run() promises and pending preload() on dispose()", async () => {
+    const factory: WorkerFactory = () =>
+      new FakeWorker(() => {
+        // Never responds
+      });
+
+    manager = new JudgeWorkerManager(factory);
+    const pPreload = manager.preload("python");
+    const pActive = manager.run({
+      problem: samplePlusHiddenProblem,
+      code: "print(1)",
+      mode: "sample",
+    });
+    const pQueued = manager.run({
+      problem: samplePlusHiddenProblem,
+      code: "print(2)",
+      mode: "sample",
+    });
+
+    manager.dispose();
+
+    await expect(pPreload).rejects.toThrow(/disposed/i);
+    await expect(pActive).rejects.toThrow(/disposed/i);
+    await expect(pQueued).rejects.toThrow(/disposed/i);
+  });
 });
