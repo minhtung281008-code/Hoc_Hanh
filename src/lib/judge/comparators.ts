@@ -12,6 +12,7 @@ function isMissing(v: unknown): boolean {
 
 function close(a: number, b: number, tol: number): boolean {
   if (a === b) return true;
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
   const d = Math.abs(a - b);
   return d <= tol || d <= tol * Math.max(Math.abs(a), Math.abs(b));
 }
@@ -84,8 +85,8 @@ function isND(v: unknown): v is SerializedNdArray {
   return typeof v === "object" && v !== null && (v as { __type__?: unknown }).__type__ === "ndarray";
 }
 
-function typeTag(v: unknown): number {
-  if (isMissing(v)) return 0;
+function typeTag(v: unknown, strictNull: boolean): number {
+  if (strictNull ? v === null : isMissing(v)) return 0;
   switch (typeof v) {
     case "boolean":
       return 1;
@@ -100,13 +101,13 @@ function typeTag(v: unknown): number {
 }
 
 function sortKeyCell(v: unknown, tol: number, strictNull: boolean): [number, number | string] {
-  if (v === null || v === undefined) return [0, 0];
-  if (!strictNull && isMissing(v)) return [0, 0];
-  const t = typeTag(v);
+  const t = typeTag(v, strictNull);
+  if (t === 0) return [0, 0];
   if (t === 2) {
     const n = Number(v);
     if (Number.isNaN(n)) return [2, Number.NEGATIVE_INFINITY];
-    return [2, Number.isFinite(n) ? Math.round(n / tol) : n];
+    if (tol > 0 && Number.isFinite(n / tol)) return [2, Math.round(n / tol)];
+    return [2, n];
   }
   if (t === 1) return [1, v ? 1 : 0];
   if (t === 3) return [3, v as string];
@@ -210,8 +211,8 @@ export function compareStructuredResult(
 
 /** Strict cell equality: null matches only null; bigint == number of same value. */
 function sqlCellEqual(a: unknown, b: unknown, tol: number): boolean {
-  if (a === null || a === undefined || b === null || b === undefined) {
-    return (a === null || a === undefined) && (b === null || b === undefined);
+  if (a === null || b === null) {
+    return a === null && b === null;
   }
   const na = toNum(a);
   const nb = toNum(b);
@@ -242,6 +243,22 @@ export function compareTableResult(
       matched: false,
       structuralHint: `Expected ${expected.rows.length} rows, got ${actual.rows.length}`,
     };
+  }
+  for (let i = 0; i < actual.rows.length; i++) {
+    if (!Array.isArray(actual.rows[i]) || actual.rows[i].length !== ec.length) {
+      return {
+        matched: false,
+        structuralHint: `Row ${i + 1}: expected ${ec.length} cells, got ${Array.isArray(actual.rows[i]) ? actual.rows[i].length : "non-array"}`,
+      };
+    }
+  }
+  for (let i = 0; i < expected.rows.length; i++) {
+    if (!Array.isArray(expected.rows[i]) || expected.rows[i].length !== ec.length) {
+      return {
+        matched: false,
+        structuralHint: `Expected row ${i + 1}: expected ${ec.length} cells, got ${Array.isArray(expected.rows[i]) ? expected.rows[i].length : "non-array"}`,
+      };
+    }
   }
   const ar = opts.orderSensitive ? actual.rows : sortedRows(actual.rows, tol, true);
   const er = opts.orderSensitive ? expected.rows : sortedRows(expected.rows, tol, true);

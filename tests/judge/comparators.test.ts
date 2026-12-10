@@ -60,6 +60,19 @@ describe("compareStructuredResult", () => {
     expect(compareStructuredResult("a", "b").matched).toBe(false);
     expect(compareStructuredResult([1, 2], [2, 1]).matched).toBe(false);
   });
+  it("handles Infinity and -Infinity without false matches", () => {
+    expect(compareStructuredResult(Infinity, 0).matched).toBe(false);
+    expect(compareStructuredResult(-Infinity, 0).matched).toBe(false);
+    expect(compareStructuredResult(Infinity, -Infinity).matched).toBe(false);
+    expect(compareStructuredResult(Infinity, Infinity).matched).toBe(true);
+    expect(compareStructuredResult(-Infinity, -Infinity).matched).toBe(true);
+  });
+  it("handles floatTolerance: 0 and large floats with orderSensitive: false", () => {
+    const expected = { __type__: "dataframe", columns: ["v"], rows: [[0], [1.5], [2.5], [1e305]] };
+    const actual = { __type__: "dataframe", columns: ["v"], rows: [[1e305], [2.5], [0], [1.5]] };
+    expect(compareStructuredResult(actual, expected, { orderSensitive: false, floatTolerance: 0 }).matched).toBe(true);
+    expect(compareStructuredResult(actual, expected, { orderSensitive: false, floatTolerance: 1e-9 }).matched).toBe(true);
+  });
 });
 
 describe("compareTableResult", () => {
@@ -98,5 +111,36 @@ describe("compareTableResult", () => {
     expect(compareTableResult({ columns: ["v"], rows: [[1.5 + 1e-3]] }, e, { orderSensitive: true }).matched).toBe(false);
     expect(compareTableResult({ columns: ["v"], rows: [[1.5 + 1e-3]] }, e, { orderSensitive: true, floatTolerance: 1e-2 }).matched).toBe(true);
     expect(compareTableResult({ columns: ["v"], rows: [] }, e, { orderSensitive: true }).matched).toBe(false);
+  });
+  it("rejects undefined vs null and ragged rows with structuralHint", () => {
+    const e = { columns: ["id", "val"], rows: [[1, null]] };
+    expect(compareTableResult({ columns: ["id", "val"], rows: [[1, undefined]] }, e, { orderSensitive: true }).matched).toBe(false);
+    const shortRow = compareTableResult({ columns: ["id", "val"], rows: [[1]] }, e, { orderSensitive: true });
+    expect(shortRow.matched).toBe(false);
+    expect(shortRow.structuralHint).toContain("expected 2 cells, got 1");
+    const longRow = compareTableResult({ columns: ["id", "val"], rows: [[1, null, 999]] }, e, { orderSensitive: true });
+    expect(longRow.matched).toBe(false);
+    expect(longRow.structuralHint).toContain("expected 2 cells, got 3");
+  });
+  it("handles floatTolerance: 0, Infinity, and SQL NaN/__NaN__ in unordered table comparison", () => {
+    const e = { columns: ["k", "v"], rows: [[0, "a"], [1.25, "b"], [2.5, "c"]] };
+    const a = { columns: ["k", "v"], rows: [[2.5, "c"], [0, "a"], [1.25, "b"]] };
+    expect(compareTableResult(a, e, { orderSensitive: false, floatTolerance: 0 }).matched).toBe(true);
+    expect(compareTableResult({ columns: ["v"], rows: [[Infinity]] }, { columns: ["v"], rows: [[0]] }, { orderSensitive: true }).matched).toBe(false);
+    expect(compareTableResult({ columns: ["v"], rows: [[Infinity]] }, { columns: ["v"], rows: [[-Infinity]] }, { orderSensitive: true }).matched).toBe(false);
+    expect(
+      compareTableResult(
+        { columns: ["v"], rows: [["__NaN__"], [null]] },
+        { columns: ["v"], rows: [[null], ["__NaN__"]] },
+        { orderSensitive: false },
+      ).matched,
+    ).toBe(true);
+    expect(
+      compareTableResult(
+        { columns: ["v"], rows: [[NaN], [null]] },
+        { columns: ["v"], rows: [[null], [1]] },
+        { orderSensitive: false },
+      ).matched,
+    ).toBe(false);
   });
 });
