@@ -1,0 +1,33 @@
+name: Feature Request
+description: Đề xuất tính năng, bài học hoặc bài tập mới cho Hoc_Hanh
+title: "[Feature] "
+labels: ["feature-request"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Bối cảnh / Vấn đề cần giải quyết
+      placeholder: Mô tả ngắn gọn nhu cầu học tập hoặc tính năng còn thiếu...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Khu vực ảnh hưởng
+      options:
+        - Python Track (P1-P7)
+        - SQL Track (S1-S6)
+        - Codeforces WASM Judge (Pyodide / DuckDB-Wasm)
+        - UI / Dashboard / Backup
+        - CI / Docs / Skills
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria (Tiêu chí nghiệm thu)
+      placeholder: |
+        - [ ] Tiêu chí kiểm thử được 1
+        - [ ] Tiêu chí kiểm thử được 2
+    validations:
+      required: true

@@ -1,0 +1,27 @@
+name: Bug Report
+description: Báo lỗi giao diện, trình chấm WASM hoặc test case bài tập
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mô tả lỗi
+      placeholder: Điều gì xảy ra khác với mong đợi?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Các bước tái hiện
+      placeholder: |
+        1. Mở trang `/tracks/...`
+        2. Nhập code / thực hiện thao tác...
+        3. Kết quả thực tế vs mong đợi
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit / Trình duyệt
+      placeholder: "vd: main@3ae8f85, Chrome 131"
