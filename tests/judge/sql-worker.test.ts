@@ -262,6 +262,22 @@ describe("extractArrowTable & normalizeSqlValue", () => {
         { name: "ts", type: { toString: () => "Timestamp<MICROSECOND>" } },
       ),
     ).toBe("2024-05-10T14:30:00.000Z");
+    // apache-arrow vector.get() returns epoch ms as a JS number for all Timestamp units;
+    // must NOT double-scale to 1970!
+    const epochMs2026 = Date.UTC(2026, 4, 10, 14, 30, 0);
+    expect(
+      normalizeSqlValue(epochMs2026, { name: "ts", type: { toString: () => "Timestamp<MICROSECOND>" } }),
+    ).toBe("2026-05-10T14:30:00.000Z");
+    expect(
+      normalizeSqlValue(epochMs2026, { name: "ts", type: { toString: () => "Timestamp<NANOSECOND>" } }),
+    ).toBe("2026-05-10T14:30:00.000Z");
+    expect(
+      normalizeSqlValue(epochMs2026, { name: "ts", type: { toString: () => "Timestamp<SECOND>" } }),
+    ).toBe("2026-05-10T14:30:00.000Z");
+    // Raw bigint microseconds still scales properly
+    expect(
+      normalizeSqlValue(BigInt(epochMs2026) * 1_000n, { name: "ts", type: { toString: () => "Timestamp<MICROSECOND>" } }),
+    ).toBe("2026-05-10T14:30:00.000Z");
   });
 });
 

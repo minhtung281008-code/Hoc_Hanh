@@ -186,29 +186,17 @@ function getFieldTypeName(field?: ArrowFieldLike): string {
   }
 }
 
-function epochToTimestampIso(raw: number | bigint, fieldType: string): string {
+function bigintEpochToTimestampIso(raw: bigint, fieldType: string): string {
   const upper = fieldType.toUpperCase();
   let ms: number;
-  if (typeof raw === "bigint") {
-    if (upper.includes("NANOSECOND")) {
-      ms = Number(raw / 1_000_000n);
-    } else if (upper.includes("MICROSECOND")) {
-      ms = Number(raw / 1_000n);
-    } else if (upper.includes("SECOND") && !upper.includes("MILLISECOND")) {
-      ms = Number(raw * 1_000n);
-    } else {
-      ms = Number(raw);
-    }
+  if (upper.includes("NANOSECOND")) {
+    ms = Number(raw / 1_000_000n);
+  } else if (upper.includes("MICROSECOND")) {
+    ms = Number(raw / 1_000n);
+  } else if (upper.includes("SECOND") && !upper.includes("MILLISECOND")) {
+    ms = Number(raw * 1_000n);
   } else {
-    if (upper.includes("NANOSECOND")) {
-      ms = raw / 1_000_000;
-    } else if (upper.includes("MICROSECOND")) {
-      ms = raw / 1_000;
-    } else if (upper.includes("SECOND") && !upper.includes("MILLISECOND")) {
-      ms = raw * 1_000;
-    } else {
-      ms = raw;
-    }
+    ms = Number(raw);
   }
   return new Date(ms).toISOString();
 }
@@ -224,7 +212,7 @@ export function normalizeSqlValue(val: unknown, field?: ArrowFieldLike): unknown
 
   if (typeof val === "bigint") {
     if (isTimestampField) {
-      return epochToTimestampIso(val, fieldType);
+      return bigintEpochToTimestampIso(val, fieldType);
     }
     if (
       val >= BigInt(Number.MIN_SAFE_INTEGER) &&
@@ -251,7 +239,9 @@ export function normalizeSqlValue(val: unknown, field?: ArrowFieldLike): unknown
       return new Date(val).toISOString().slice(0, 10);
     }
     if (isTimestampField) {
-      return epochToTimestampIso(val, fieldType);
+      // apache-arrow vector.get() already returns epoch milliseconds as a JS number
+      // for all Timestamp units (SECOND / MILLISECOND / MICROSECOND / NANOSECOND).
+      return new Date(val).toISOString();
     }
     return val;
   }
@@ -565,12 +555,18 @@ if (isDedicatedWorkerEnv()) {
           }),
         );
         const innerWorker = new Worker(workerUrl);
-        const logger = new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING);
-        const db = new duckdb.AsyncDuckDB(logger, innerWorker);
-        await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
-        URL.revokeObjectURL(workerUrl);
-
-        const conn = await db.connect();
+        let conn: Awaited<ReturnType<InstanceType<typeof duckdb.AsyncDuckDB>["connect"]>>;
+        try {
+          const logger = new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING);
+          const db = new duckdb.AsyncDuckDB(logger, innerWorker);
+          await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+          conn = await db.connect();
+        } catch (err) {
+          innerWorker.terminate();
+          throw err;
+        } finally {
+          URL.revokeObjectURL(workerUrl);
+        }
 
         post({
           type: "STATUS",
