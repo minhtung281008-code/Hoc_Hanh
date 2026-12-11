@@ -33,7 +33,9 @@ function resolveFile(urlPathname) {
     return null;
   }
 
-  const normalized = path.posix.normalize(decoded);
+  if (decoded.includes("\0")) return null;
+
+  const normalized = path.posix.normalize(decoded.replace(/\\/g, "/"));
   const rel = normalized.replace(/^\/+/, "");
   const candidates = [];
 
@@ -48,7 +50,7 @@ function resolveFile(urlPathname) {
 
   for (const candidate of candidates) {
     const resolved = path.resolve(candidate);
-    if (!resolved.startsWith(OUT_DIR)) continue;
+    if (resolved !== OUT_DIR && !resolved.startsWith(OUT_DIR + path.sep)) continue;
     if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
       return resolved;
     }

@@ -1,3 +1,6 @@
+import { promises as fs } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, it, expect } from "vitest";
 import { validateAllContent } from "@/lib/content/validator";
 import { loadLesson, loadProblem } from "@/lib/content/loader";
@@ -106,5 +109,100 @@ describe("validateAllContent", () => {
     }
 
     expect(modes).toEqual(new Set(["stdin_stdout", "function_harness", "query_result", "mutation_check"]));
+  });
+
+  it("rejects track/module/relatedProblemIds mismatches and contentMdxPath traversal", async () => {
+    const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), "study-validate-test-"));
+    try {
+      const writeJson = async (rel: string, data: unknown) => {
+        const full = path.join(tmpRoot, rel);
+        await fs.mkdir(path.dirname(full), { recursive: true });
+        await fs.writeFile(full, JSON.stringify(data, null, 2), "utf8");
+      };
+      const writeText = async (rel: string, text: string) => {
+        const full = path.join(tmpRoot, rel);
+        await fs.mkdir(path.dirname(full), { recursive: true });
+        await fs.writeFile(full, text, "utf8");
+      };
+
+      await writeJson("content/tracks/python.json", {
+        id: "python",
+        title: "Python",
+        description: "Test",
+        modules: [
+          { id: "py-m1", title: "M1", order: 1, lessonIds: ["py-l1", "py-l-escape"], problemIds: ["py-p1"] },
+          { id: "py-m2", title: "M2", order: 2, lessonIds: [], problemIds: [] },
+          { id: "py-m3", title: "M3", order: 3, lessonIds: [], problemIds: [] },
+          { id: "py-m4", title: "M4", order: 4, lessonIds: [], problemIds: [] },
+          { id: "py-m5", title: "M5", order: 5, lessonIds: [], problemIds: [] },
+          { id: "py-m6", title: "M6", order: 6, lessonIds: [], problemIds: [] },
+          { id: "py-m7", title: "M7", order: 7, lessonIds: [], problemIds: [] },
+        ],
+      });
+      await writeJson("content/tracks/sql.json", {
+        id: "sql",
+        title: "SQL",
+        description: "Test",
+        modules: [
+          { id: "sql-m1", title: "M1", order: 1, lessonIds: [], problemIds: [] },
+          { id: "sql-m2", title: "M2", order: 2, lessonIds: [], problemIds: [] },
+          { id: "sql-m3", title: "M3", order: 3, lessonIds: [], problemIds: [] },
+          { id: "sql-m4", title: "M4", order: 4, lessonIds: [], problemIds: [] },
+          { id: "sql-m5", title: "M5", order: 5, lessonIds: [], problemIds: [] },
+          { id: "sql-m6", title: "M6", order: 6, lessonIds: [], problemIds: [] },
+        ],
+      });
+
+      // Lesson with wrong track, unknown relatedProblemId, and mdx path outside content/lessons/python/
+      await writeText("content/other/outside.md", "# Outside");
+      await writeJson("content/lessons/python/py-l1.json", {
+        id: "py-l1",
+        track: "sql",
+        moduleId: "py-m1",
+        title: "Bad lesson",
+        contentMdxPath: "content/other/outside.md",
+        relatedProblemIds: ["non-existent-problem"],
+      });
+
+      // Lesson attempting root-directory traversal
+      await writeJson("content/lessons/python/py-l-escape.json", {
+        id: "py-l-escape",
+        track: "python",
+        moduleId: "py-m1",
+        title: "Escape lesson",
+        contentMdxPath: "../escape.md",
+        relatedProblemIds: [],
+      });
+
+      // Problem with wrong track & wrong moduleId
+      await writeJson("content/problems/python/py-p1.json", {
+        id: "py-p1",
+        track: "sql",
+        moduleId: "py-m2",
+        title: "Bad problem",
+        difficulty: "easy",
+        tags: [],
+        statementMd: "Test",
+        starterCode: "print(1)\n",
+        timeLimitMs: 1000,
+        sampleCases: [{ id: "s1", stdin: "", expectedStdout: "1\n" }],
+        hiddenCases: [{ id: "h1", stdin: "", expectedStdout: "1\n" }],
+      });
+      await writeText("content/solutions/python/py-p1.py", "print(1)\n");
+
+      await expect(loadLesson("python", "py-l-escape", tmpRoot)).rejects.toThrow(/escapes allowed directory/i);
+
+      const res = await validateAllContent(tmpRoot);
+      expect(res.valid).toBe(false);
+      const msg = res.errors.join("\n");
+      expect(msg).toMatch(/lesson python\/py-l1: track sql != python/);
+      expect(msg).toMatch(/lesson python\/py-l1: contentMdxPath.*must stay inside content\/lessons\/python\//);
+      expect(msg).toMatch(/lesson python\/py-l1: relatedProblemId non-existent-problem not found/);
+      expect(msg).toMatch(/lesson python\/py-l-escape:.*escapes allowed directory/i);
+      expect(msg).toMatch(/problem python\/py-p1: track sql != python/);
+      expect(msg).toMatch(/problem python\/py-p1: moduleId py-m2 != py-m1/);
+    } finally {
+      await fs.rm(tmpRoot, { recursive: true, force: true });
+    }
   });
 });

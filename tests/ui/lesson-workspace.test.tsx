@@ -202,4 +202,53 @@ describe("LessonWorkspaceClient", () => {
       expect(progress["sql-m1-l1-tables-select"]?.completed).toBe(true);
     });
   });
+
+  it("resets YoutubeSegmentPlayer activeIndex to 0 when navigating to another multi-segment lesson", async () => {
+    const user = userEvent.setup();
+    const secondLesson: Lesson = {
+      ...sqlLessonWithSegments,
+      id: "sql-m1-l2-filtering-sorting",
+      title: "Lọc & Sắp xếp dữ liệu",
+      videoRefs: [
+        {
+          youtubeId: "5OdVJbNCSso",
+          startSec: 1500,
+          endSec: 2100,
+          label: "00:25–00:35 WHERE và toán tử so sánh",
+        },
+        {
+          youtubeId: "5OdVJbNCSso",
+          startSec: 2100,
+          endSec: 2700,
+          label: "00:35–00:45 ORDER BY và LIMIT",
+        },
+      ],
+    };
+
+    const { rerender } = render(
+      <LessonWorkspaceClient
+        lesson={sqlLessonWithSegments}
+        markdown={"# Lesson 1"}
+        relatedProblems={[]}
+        nextLessonHref="/tracks/sql/lessons/sql-m1-l2-filtering-sorting"
+      />,
+    );
+
+    // Select segment #2 on Lesson 1
+    await user.click(screen.getByRole("button", { name: /01:28/i }));
+    expect(screen.getByTitle(/Video tham khảo gốc/i).getAttribute("src")).toContain("start=5280");
+
+    // Navigate to Lesson 2 -> must reset to segment #1 (start=1500), not stale segment #2 (start=2100)
+    rerender(
+      <LessonWorkspaceClient
+        lesson={secondLesson}
+        markdown={"# Lesson 2"}
+        relatedProblems={[]}
+        nextLessonHref={null}
+      />,
+    );
+
+    expect(screen.getByTitle(/Video tham khảo gốc/i).getAttribute("src")).toContain("start=1500");
+    expect(screen.getByTitle(/Video tham khảo gốc/i).getAttribute("src")).toContain("end=2100");
+  });
 });

@@ -15,6 +15,15 @@ export async function loadTrack(trackId: TrackId, rootDir?: string): Promise<Tra
   return readJson<Track>(path.join(resolveRoot(rootDir), "content", "tracks", `${trackId}.json`));
 }
 
+function resolveContainedPath(baseDir: string, targetPath: string): string {
+  const normalizedBase = path.resolve(baseDir);
+  const resolved = path.resolve(normalizedBase, targetPath);
+  if (resolved === normalizedBase || !resolved.startsWith(normalizedBase + path.sep)) {
+    throw new Error(`Path "${targetPath}" escapes allowed directory`);
+  }
+  return resolved;
+}
+
 export async function loadLesson(
   trackId: TrackId,
   lessonId: string,
@@ -24,7 +33,8 @@ export async function loadLesson(
   const lesson = await readJson<Lesson>(
     path.join(root, "content", "lessons", trackId, `${lessonId}.json`),
   );
-  const markdown = await fs.readFile(path.join(root, lesson.contentMdxPath), "utf8");
+  const mdxFullPath = resolveContainedPath(root, lesson.contentMdxPath);
+  const markdown = await fs.readFile(mdxFullPath, "utf8");
   return { lesson, markdown };
 }
 

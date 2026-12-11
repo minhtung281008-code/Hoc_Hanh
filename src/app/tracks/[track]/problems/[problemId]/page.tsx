@@ -47,6 +47,7 @@ export default async function ProblemWorkspacePage({
 
   return (
     <ProblemSplitView
+      key={problem.id}
       problem={problem}
       trackTitle={track.title}
       moduleTitle={moduleObj?.title ?? problem.moduleId}

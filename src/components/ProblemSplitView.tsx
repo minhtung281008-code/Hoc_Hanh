@@ -197,6 +197,9 @@ export function ProblemSplitView({
   useEffect(() => {
     let active = true;
     userEditedRef.current = false;
+    setActiveTab("statement");
+    setResult(null);
+    setLastRunMode(undefined);
 
     savePrefs({
       lastVisitedPath: `/tracks/${problem.track}/problems/${problem.id}`,
@@ -220,6 +223,20 @@ export function ProblemSplitView({
     })();
 
     const manager = getJudgeManager();
+    const existingStatus = manager.getStatus?.(problem.track);
+    if (existingStatus) {
+      setRuntimeStatus(existingStatus);
+    } else {
+      setRuntimeStatus({
+        track: problem.track,
+        phase: "idle",
+        message:
+          problem.track === "sql"
+            ? "Đang chuẩn bị DuckDB SQL..."
+            : "Đang chuẩn bị Python runtime...",
+      });
+    }
+
     const unsubscribe = manager.subscribeStatus((status) => {
       if (status.track === problem.track) {
         setRuntimeStatus(status);
@@ -228,6 +245,18 @@ export function ProblemSplitView({
 
     void manager
       .preload(problem.track, problem.pythonConfig?.requiredPackages)
+      .then(() => {
+        if (!active) return;
+        setRuntimeStatus((prev) =>
+          prev.phase === "ready"
+            ? prev
+            : {
+                track: problem.track,
+                phase: "ready",
+                message: "Sẵn sàng",
+              },
+        );
+      })
       .catch(() => {
         // Error status is already broadcast via subscribeStatus
       });

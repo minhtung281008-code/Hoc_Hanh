@@ -65,6 +65,9 @@ export async function validateAllContent(rootDir?: string): Promise<ValidationRe
     if (new Set(ids).size !== ids.length) errors.push(`track ${trackId}: duplicate module ids`);
     stats.modules += track.modules.length;
 
+    const trackProblemIds = new Set(track.modules.flatMap((m) => m.problemIds));
+    const trackLessonsDir = path.resolve(root, "content", "lessons", trackId);
+
     for (const mod of track.modules) {
       for (const lessonId of mod.lessonIds) {
         stats.lessons++;
@@ -72,7 +75,22 @@ export async function validateAllContent(rootDir?: string): Promise<ValidationRe
         try {
           const { lesson } = await loadLesson(trackId, lessonId, root);
           if (lesson.id !== lessonId) errors.push(`${label}: id mismatch (${lesson.id})`);
+          if (lesson.track !== trackId) errors.push(`${label}: track ${lesson.track} != ${trackId}`);
           if (lesson.moduleId !== mod.id) errors.push(`${label}: moduleId ${lesson.moduleId} != ${mod.id}`);
+          const resolvedMdx = path.resolve(root, lesson.contentMdxPath);
+          if (
+            resolvedMdx === trackLessonsDir ||
+            !resolvedMdx.startsWith(trackLessonsDir + path.sep)
+          ) {
+            errors.push(
+              `${label}: contentMdxPath (${lesson.contentMdxPath}) must stay inside content/lessons/${trackId}/`,
+            );
+          }
+          for (const relatedId of lesson.relatedProblemIds ?? []) {
+            if (!trackProblemIds.has(relatedId)) {
+              errors.push(`${label}: relatedProblemId ${relatedId} not found in track ${trackId}`);
+            }
+          }
           for (const v of lesson.videoRefs ?? []) {
             if (!(v.startSec >= 0 && v.startSec < v.endSec)) {
               errors.push(`${label}: invalid range 0 <= startSec(${v.startSec}) < endSec(${v.endSec})`);
@@ -92,6 +110,8 @@ export async function validateAllContent(rootDir?: string): Promise<ValidationRe
         try {
           const p = await loadProblem(trackId, problemId, root);
           if (p.id !== problemId) errors.push(`${label}: id mismatch (${p.id})`);
+          if (p.track !== trackId) errors.push(`${label}: track ${p.track} != ${trackId}`);
+          if (p.moduleId !== mod.id) errors.push(`${label}: moduleId ${p.moduleId} != ${mod.id}`);
           checkCases(p, errors, label);
         } catch (e) {
           errors.push(`${label}: cannot load json (${(e as Error).message})`);

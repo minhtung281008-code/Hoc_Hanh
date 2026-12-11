@@ -160,7 +160,7 @@ export function LessonWorkspaceClient({
         </div>
       </header>
 
-      <YoutubeSegmentPlayer videoRefs={lesson.videoRefs} lessonTitle={lesson.title} />
+      <YoutubeSegmentPlayer key={lesson.id} videoRefs={lesson.videoRefs} lessonTitle={lesson.title} />
 
       <MarkdownArticle markdown={markdown} />
 

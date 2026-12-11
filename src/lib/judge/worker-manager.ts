@@ -54,6 +54,7 @@ export class JudgeWorkerManager {
   private readonly factory: WorkerFactory;
   private readonly workers = new Map<JudgeTrack, ManagedWorker>();
   private readonly statusListeners = new Set<(s: RuntimeStatus) => void>();
+  private readonly lastStatus = new Map<JudgeTrack, RuntimeStatus>();
   private readonly activeRuns = new Map<JudgeTrack, ActiveRun>();
   private readonly pendingPreloads = new Map<string, PendingPreload>();
   private readonly trackQueues = new Map<JudgeTrack, Promise<unknown>>();
@@ -69,6 +70,10 @@ export class JudgeWorkerManager {
     return () => {
       this.statusListeners.delete(cb);
     };
+  }
+
+  getStatus(track: JudgeTrack): RuntimeStatus | undefined {
+    return this.lastStatus.get(track);
   }
 
   preload(track: JudgeTrack, packages?: ("numpy" | "pandas")[]): Promise<void> {
@@ -120,6 +125,7 @@ export class JudgeWorkerManager {
       this.teardownWorker(track, managed);
     }
     this.workers.clear();
+    this.lastStatus.clear();
     this.statusListeners.clear();
   }
 
@@ -159,6 +165,7 @@ export class JudgeWorkerManager {
   }
 
   private spawnWorker(track: JudgeTrack): ManagedWorker {
+    this.lastStatus.delete(track);
     const worker = this.factory(track);
 
     const onMessage = (ev: { data: unknown }) => {
@@ -329,6 +336,7 @@ export class JudgeWorkerManager {
   }
 
   private emitStatus(status: RuntimeStatus): void {
+    this.lastStatus.set(status.track, status);
     for (const cb of this.statusListeners) {
       cb(status);
     }

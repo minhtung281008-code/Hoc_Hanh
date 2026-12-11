@@ -4,9 +4,12 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Problem } from "@/types/curriculum";
 import { addSubmission, resetDbConnection } from "@/lib/storage/db";
+import * as workerManagerModule from "@/lib/judge/worker-manager";
 import { VerdictPanel } from "@/components/VerdictPanel";
 import { SubmissionsTab } from "@/components/SubmissionsTab";
+import { ProblemSplitView } from "@/components/ProblemSplitView";
 
 beforeEach(async () => {
   await resetDbConnection();
@@ -190,5 +193,75 @@ describe("SubmissionsTab", () => {
     expect(onRestoreCode).toHaveBeenCalledWith(
       "SELECT id, full_name, gpa FROM students WHERE is_active = TRUE AND gpa >= 3.0 ORDER BY gpa DESC, id ASC;",
     );
+  });
+});
+
+describe("ProblemSplitView navigation & warm-worker status", () => {
+  const makeProblem = (id: string, title: string): Problem => ({
+    id,
+    track: "python",
+    moduleId: "py-m1",
+    title,
+    difficulty: "easy",
+    tags: ["basics"],
+    statementMd: `# ${title}`,
+    starterCode: `print("${id}")\n`,
+    timeLimitMs: 2000,
+    pythonConfig: { gradingMode: "stdin_stdout", requiredPackages: [] },
+    sampleCases: [{ id: "s1", stdin: "", expectedStdout: `${id}\n` }],
+    hiddenCases: [{ id: "h1", stdin: "", expectedStdout: `${id}\n` }],
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("resets activeTab/result and shows ready status when navigating to a 2nd problem on an already-warm worker", async () => {
+    const user = userEvent.setup();
+    const preloadMock = vi.fn().mockResolvedValue(undefined);
+    const runMock = vi.fn().mockResolvedValue({
+      verdict: "AC" as const,
+      runtimeMs: 11,
+      passedCount: 1,
+      totalCount: 1,
+      caseDetails: [],
+    });
+
+    vi.spyOn(workerManagerModule, "getJudgeManager").mockReturnValue({
+      subscribeStatus: () => () => {},
+      getStatus: () => undefined,
+      preload: preloadMock,
+      run: runMock,
+      dispose: () => {},
+    } as unknown as workerManagerModule.JudgeWorkerManager);
+
+    const p1 = makeProblem("py-m1-p1-first", "Bài 1");
+    const p2 = makeProblem("py-m1-p2-second", "Bài 2");
+
+    const { rerender } = render(<ProblemSplitView key={p1.id} problem={p1} />);
+
+    // Warm preload resolves without emitting STATUS -> runtimeStatus must still reach ready
+    await waitFor(() => {
+      expect(screen.getByTestId("runtime-status")).toHaveAttribute("data-phase", "ready");
+    });
+
+    // Run sample on Problem 1 -> switches to Verdict tab with AC badge
+    await user.click(screen.getByRole("button", { name: /Run Sample/i }));
+    await waitFor(() => {
+      expect(screen.getByRole("tab", { name: /Kết quả chạy/i })).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+      expect(screen.getAllByText("AC").length).toBeGreaterThan(0);
+    });
+
+    // Navigate to Problem 2 -> resets tab to statement, clears AC result, and restores ready status
+    rerender(<ProblemSplitView key={p2.id} problem={p2} />);
+
+    expect(screen.getByRole("tab", { name: /Đề bài/i })).toHaveAttribute("aria-selected", "true");
+    expect(screen.queryByText("AC")).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByTestId("runtime-status")).toHaveAttribute("data-phase", "ready");
+    });
   });
 });

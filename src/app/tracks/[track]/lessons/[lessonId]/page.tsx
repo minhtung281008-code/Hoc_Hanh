@@ -65,6 +65,7 @@ export default async function LessonWorkspacePage({
 
   return (
     <LessonWorkspaceClient
+      key={lesson.id}
       lesson={lesson}
       markdown={markdown}
       relatedProblems={relatedProblems}
