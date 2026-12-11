@@ -1,0 +1,30 @@
+{
+  "id": "sql-m1-l1-tables-select",
+  "track": "sql",
+  "moduleId": "sql-m1",
+  "title": "Khởi tạo bảng & Truy vấn SELECT nền tảng",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 600,
+      "endSec": 1500,
+      "label": "00:10–00:25 Tạo bảng CREATE TABLE, INSERT và SELECT cơ bản"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Giới hạn số dòng trả về (LIMIT vs TOP)",
+      "duckdb": "SELECT * FROM students LIMIT 10;",
+      "mysql": "SELECT * FROM students LIMIT 10;",
+      "tsql": "SELECT TOP 10 * FROM students;"
+    },
+    {
+      "topic": "Trích dẫn tên cột / bảng (Identifier Quoting)",
+      "duckdb": "Dùng dấu nháy kép chuẩn ANSI: \"student_name\"",
+      "mysql": "Mặc định dùng backtick: `student_name`",
+      "tsql": "Dùng ngoặc vuông hoặc nháy kép: [student_name]"
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m1-l1-tables-select.md",
+  "relatedProblemIds": ["sql-m1-p1-active-students"]
+}

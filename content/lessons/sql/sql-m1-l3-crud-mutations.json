@@ -1,0 +1,30 @@
+{
+  "id": "sql-m1-l3-crud-mutations",
+  "track": "sql",
+  "moduleId": "sql-m1",
+  "title": "Cập nhật & Xóa dữ liệu an toàn với UPDATE / DELETE",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 5280,
+      "endSec": 6240,
+      "label": "01:28–01:44 Cập nhật UPDATE, xóa DELETE và an toàn dữ liệu"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Gộp chuỗi theo nhóm (STRING_AGG vs GROUP_CONCAT)",
+      "duckdb": "STRING_AGG(name, ', ' ORDER BY id)",
+      "mysql": "GROUP_CONCAT(name ORDER BY id SEPARATOR ', ')",
+      "tsql": "STRING_AGG(name, ', ') WITHIN GROUP (ORDER BY id)"
+    },
+    {
+      "topic": "Chế độ bảo vệ UPDATE không có WHERE",
+      "duckdb": "Cho phép UPDATE/DELETE không có WHERE trực tiếp; cần tự kiểm tra điều kiện cẩn thận",
+      "mysql": "MySQL Workbench có SQL_SAFE_UPDATES chặn UPDATE không lọc theo cột khóa",
+      "tsql": "Cho phép trực tiếp; thực tế thường bọc trong BEGIN TRAN ... ROLLBACK/COMMIT để kiểm chứng"
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m1-l3-crud-mutations.md",
+  "relatedProblemIds": ["sql-m1-p2-fix-negative-prices"]
+}

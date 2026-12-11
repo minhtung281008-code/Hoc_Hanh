@@ -1,0 +1,81 @@
+{
+  "id": "sql-m6-p1-top-department-salaries",
+  "track": "sql",
+  "moduleId": "sql-m6",
+  "title": "Top 2 bậc lương cao nhất theo phòng ban (DENSE_RANK)",
+  "difficulty": "challenge",
+  "tags": ["window_functions", "dense_rank", "cte", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng `employees(dept VARCHAR, emp_name VARCHAR, salary INTEGER)`.\n\nHãy tìm tất cả nhân viên nằm trong **Top 2 bậc lương cao nhất** của từng phòng ban bằng hàm cửa sổ `DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk` (giữ toàn bộ nhân viên đồng hạng nếu có nhiều người cùng mức lương).\n\nTrả về 4 cột `(dept, emp_name, salary, rnk)` với `rnk <= 2`, sắp xếp theo `dept ASC, rnk ASC, emp_name ASC`.\n\n> **Gợi ý:** Sử dụng `ROW_NUMBER()` hoặc `RANK()` sẽ nhận `WA` ở các test case có nhân viên đồng hạng mức lương!\n",
+  "starterCode": "-- TODO: Dung DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk\nSELECT dept, emp_name, salary, 1 AS rnk\nFROM employees\nLIMIT 0;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE employees (dept VARCHAR, emp_name VARCHAR, salary INTEGER);\nINSERT INTO employees VALUES\n  ('Engineering', 'An', 120),\n  ('Engineering', 'Binh', 100),\n  ('Engineering', 'Chi', 80),\n  ('Sales', 'Dung', 95),\n  ('Sales', 'Em', 70);",
+      "expectedTable": {
+        "columns": ["dept", "emp_name", "salary", "rnk"],
+        "rows": [
+          ["Engineering", "An", 120, 1],
+          ["Engineering", "Binh", 100, 2],
+          ["Sales", "Dung", 95, 1],
+          ["Sales", "Em", 70, 2]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE employees (dept VARCHAR, emp_name VARCHAR, salary INTEGER);\nINSERT INTO employees VALUES\n  ('Data', 'Alice', 120),\n  ('Data', 'Bob', 120),\n  ('Data', 'Carol', 100),\n  ('Data', 'Dave', 90);",
+      "expectedTable": {
+        "columns": ["dept", "emp_name", "salary", "rnk"],
+        "rows": [
+          ["Data", "Alice", 120, 1],
+          ["Data", "Bob", 120, 1],
+          ["Data", "Carol", 100, 2]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE employees (dept VARCHAR, emp_name VARCHAR, salary INTEGER);\nINSERT INTO employees VALUES\n  ('Eng', 'Zoe', 150),\n  ('Eng', 'Adam', 150),\n  ('Eng', 'Mia', 130),\n  ('Eng', 'Noah', 130),\n  ('Eng', 'Liam', 110),\n  ('HR', 'Lan', 90),\n  ('HR', 'Mai', 90),\n  ('HR', 'Nam', 80),\n  ('HR', 'Oanh', 70);",
+      "expectedTable": {
+        "columns": ["dept", "emp_name", "salary", "rnk"],
+        "rows": [
+          ["Eng", "Adam", 150, 1],
+          ["Eng", "Zoe", 150, 1],
+          ["Eng", "Mia", 130, 2],
+          ["Eng", "Noah", 130, 2],
+          ["HR", "Lan", 90, 1],
+          ["HR", "Mai", 90, 1],
+          ["HR", "Nam", 80, 2]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE employees (dept VARCHAR, emp_name VARCHAR, salary INTEGER);\nINSERT INTO employees VALUES\n  ('Ops', 'Kien', 60),\n  ('QA', 'Binh', 75),\n  ('QA', 'An', 75),\n  ('QA', 'Chi', 75);",
+      "expectedTable": {
+        "columns": ["dept", "emp_name", "salary", "rnk"],
+        "rows": [
+          ["Ops", "Kien", 60, 1],
+          ["QA", "An", 75, 1],
+          ["QA", "Binh", 75, 1],
+          ["QA", "Chi", 75, 1]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE employees (dept VARCHAR, emp_name VARCHAR, salary INTEGER);",
+      "expectedTable": {
+        "columns": ["dept", "emp_name", "salary", "rnk"],
+        "rows": []
+      }
+    }
+  ]
+}

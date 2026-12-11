@@ -1,0 +1,23 @@
+{
+  "id": "sql-m5-l1-cte-basics",
+  "track": "sql",
+  "moduleId": "sql-m5",
+  "title": "Common Table Expressions (CTE / WITH) & Truy vấn đa tầng",
+  "videoRefs": [],
+  "dialectNotes": [
+    {
+      "topic": "Chuỗi nhiều CTE với mệnh đề WITH",
+      "duckdb": "WITH cte1 AS (...), cte2 AS (...) SELECT ... (chuẩn ANSI, hỗ trợ MATERIALIZED)",
+      "mysql": "Hỗ trợ chuẩn từ MySQL 8.0+; bản 5.7 cũ không hỗ trợ WITH",
+      "tsql": "Hỗ trợ chuẩn ANSI; nếu trước WITH có lệnh khác cần kết thúc bằng dấu chấm phẩy (;WITH ...)"
+    },
+    {
+      "topic": "Phép chia số nguyên trong tính tỷ trọng",
+      "duckdb": "1 / 4 trả về 0.25 (tự chuyển số thực) nhưng vẫn nên ép kiểu CAST(... AS DOUBLE) để tương thích",
+      "mysql": "1 / 4 trả về 0.2500 (DECIMAL)",
+      "tsql": "1 / 4 trả về 0 (chia nguyên); bắt buộc nhân 1.0 hoặc CAST(x AS FLOAT)"
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m5-l1-cte-basics.md",
+  "relatedProblemIds": ["sql-m5-p1-customer-revenue-share"]
+}

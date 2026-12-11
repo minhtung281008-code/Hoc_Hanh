@@ -3,11 +3,39 @@
   "title": "SQL Track",
   "description": "Từ con số 0 đến CTEs và Window Functions, chạy trên DuckDB-Wasm.",
   "modules": [
-    { "id": "sql-m1", "order": 1, "title": "SQL Cơ bản, Bảng & CRUD", "summary": "CREATE TABLE, INSERT, SELECT, WHERE, ORDER BY, LIMIT, UPDATE, DELETE.", "lessonIds": [], "problemIds": [] },
+    {
+      "id": "sql-m1",
+      "order": 1,
+      "title": "SQL Cơ bản, Bảng & CRUD",
+      "summary": "CREATE TABLE, INSERT, SELECT, WHERE, ORDER BY, LIMIT, UPDATE, DELETE.",
+      "lessonIds": [
+        "sql-m1-l1-tables-select",
+        "sql-m1-l2-filtering-sorting",
+        "sql-m1-l3-crud-mutations"
+      ],
+      "problemIds": [
+        "sql-m1-p1-active-students",
+        "sql-m1-p2-fix-negative-prices"
+      ]
+    },
     { "id": "sql-m2", "order": 2, "title": "Ràng buộc, Khóa & Mô hình Quan hệ", "summary": "UNIQUE, NOT NULL, CHECK, PRIMARY KEY, FOREIGN KEY, ON DELETE.", "lessonIds": [], "problemIds": [] },
     { "id": "sql-m3", "order": 3, "title": "JOINS, UNIONS & Subqueries", "summary": "INNER/LEFT/RIGHT/SELF JOIN, UNION, subquery, VIEW.", "lessonIds": [], "problemIds": [] },
     { "id": "sql-m4", "order": 4, "title": "Aggregations & Data Cleaning SQL", "summary": "COUNT, SUM, GROUP BY, HAVING, NULL, CASE WHEN, CAST.", "lessonIds": [], "problemIds": [] },
-    { "id": "sql-m5", "order": 5, "title": "CTEs (WITH) & Truy vấn đa tầng", "summary": "CTE không đệ quy và chuỗi nhiều CTE.", "lessonIds": [], "problemIds": [] },
-    { "id": "sql-m6", "order": 6, "title": "Window Functions (OVER / PARTITION BY)", "summary": "ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, running total.", "lessonIds": [], "problemIds": [] }
+    {
+      "id": "sql-m5",
+      "order": 5,
+      "title": "CTEs (WITH) & Truy vấn đa tầng",
+      "summary": "CTE không đệ quy và chuỗi nhiều CTE.",
+      "lessonIds": ["sql-m5-l1-cte-basics"],
+      "problemIds": ["sql-m5-p1-customer-revenue-share"]
+    },
+    {
+      "id": "sql-m6",
+      "order": 6,
+      "title": "Window Functions (OVER / PARTITION BY)",
+      "summary": "ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, running total.",
+      "lessonIds": ["sql-m6-l1-window-ranking"],
+      "problemIds": ["sql-m6-p1-top-department-salaries"]
+    }
   ]
 }

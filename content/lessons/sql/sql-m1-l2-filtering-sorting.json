@@ -1,0 +1,30 @@
+{
+  "id": "sql-m1-l2-filtering-sorting",
+  "track": "sql",
+  "moduleId": "sql-m1",
+  "title": "Lọc dữ liệu WHERE, Xử lý NULL & Sắp xếp ORDER BY",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 1500,
+      "endSec": 2340,
+      "label": "00:25–00:39 Lọc điều kiện WHERE, toán tử logic và ORDER BY"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Tìm kiếm chuỗi không phân biệt hoa thường (ILIKE)",
+      "duckdb": "Hỗ trợ trực tiếp ILIKE: WHERE name ILIKE 'an%'",
+      "mysql": "Không có ILIKE; LIKE mặc định không phân biệt hoa thường tùy collation (utf8mb4_0900_ai_ci)",
+      "tsql": "Không có ILIKE; LIKE phụ thuộc collation (CI_AS mặc định) hoặc dùng LOWER(name) LIKE 'an%'"
+    },
+    {
+      "topic": "Thứ tự NULL trong ORDER BY",
+      "duckdb": "Hỗ trợ NULLS FIRST / NULLS LAST rõ ràng (mặc định NULLS LAST khi ASC)",
+      "mysql": "Không hỗ trợ NULLS LAST; dùng ORDER BY col IS NULL, col ASC",
+      "tsql": "Không hỗ trợ NULLS LAST; dùng ORDER BY CASE WHEN col IS NULL THEN 1 ELSE 0 END, col ASC"
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m1-l2-filtering-sorting.md",
+  "relatedProblemIds": ["sql-m1-p1-active-students"]
+}

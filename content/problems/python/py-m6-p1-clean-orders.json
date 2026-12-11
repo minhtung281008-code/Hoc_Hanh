@@ -1,0 +1,86 @@
+{
+  "id": "py-m6-p1-clean-orders",
+  "track": "python",
+  "moduleId": "py-m6",
+  "title": "Làm sạch bảng đơn hàng bẩn với Pandas",
+  "difficulty": "medium",
+  "tags": ["pandas", "dataframe", "cleaning", "function_harness"],
+  "timeLimitMs": 5000,
+  "statementMd": "## Đề bài\n\nHệ thống truyền vào hàm `clean_orders(df)` một Pandas `DataFrame` đọc từ file `orders.csv` gồm 4 cột: `order_id`, `customer`, `amount`, `status`.\n\nHãy làm sạch bảng theo đúng các quy tắc sau:\n1. Loại bỏ các dòng bị thiếu (`NaN` hoặc chuỗi rỗng sau khi cắt khoảng trắng) ở `order_id`, `customer`, `amount` hoặc `status`.\n2. Chuẩn hóa `order_id`: cắt khoảng trắng hai đầu (`.strip()`).\n3. Chuẩn hóa `customer`: cắt khoảng trắng hai đầu và viết hoa chữ cái đầu mỗi từ (`.strip().title()`).\n4. Ép `amount` sang kiểu số (`pd.to_numeric(..., errors=\"coerce\")`), loại bỏ các dòng có `amount` bị `NaN` hoặc `<= 0`, làm tròn 2 chữ số thập phân.\n5. Chuẩn hóa `status` (`.strip().lower()`) và chỉ giữ các đơn hàng có `status == \"completed\"`.\n6. Khử trùng lặp theo `order_id`, giữ bản ghi hợp lệ đầu tiên (`keep=\"first\"`).\n7. Trả về `DataFrame` gồm đúng 3 cột `[\"order_id\", \"customer\", \"amount\"]` (không quan trọng thứ tự dòng).\n",
+  "starterCode": "import pandas as pd\n\n\ndef clean_orders(df: pd.DataFrame) -> pd.DataFrame:\n    # TODO: Lam sach bang don hang va tra ve DataFrame gom 3 cot: order_id, customer, amount\n    return pd.DataFrame(columns=[\"order_id\", \"customer\", \"amount\"])\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": ["numpy", "pandas"],
+    "entryFunction": "clean_orders",
+    "floatTolerance": 0.01,
+    "orderSensitive": false
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "inputFiles": {
+        "orders.csv": "order_id,customer,amount,status\n ORD-1 , nguyen an ,150.5, Completed \nORD-2,tran binh,-20,completed\nORD-3,le chi,80,cancelled\nORD-1,nguyen an,200,completed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": ["order_id", "customer", "amount"],
+        "rows": [["ORD-1", "Nguyen An", 150.5]]
+      }
+    },
+    {
+      "id": "s2",
+      "inputFiles": {
+        "orders.csv": "order_id,customer,amount,status\nORD-10,  pham dung,99.99,COMPLETED\n,hoang em,50,completed\nORD-11,,75,completed\nORD-12,vu giang,42.5,completed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": ["order_id", "customer", "amount"],
+        "rows": [
+          ["ORD-10", "Pham Dung", 99.99],
+          ["ORD-12", "Vu Giang", 42.5]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "inputFiles": {
+        "orders.csv": "order_id,customer,amount,status\nORD-1,an,0,completed\nORD-2,binh,-5,completed\nORD-3,chi,abc,completed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": ["order_id", "customer", "amount"],
+        "rows": []
+      }
+    },
+    {
+      "id": "h2",
+      "inputFiles": {
+        "orders.csv": "order_id,customer,amount,status\nORD-5,  le minh ,12.345,pending\nORD-5, le minh ,12.345, completed \nORD-6,DO LAN,300,Completed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": ["order_id", "customer", "amount"],
+        "rows": [
+          ["ORD-5", "Le Minh", 12.35],
+          ["ORD-6", "Do Lan", 300.0]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "inputFiles": {
+        "orders.csv": "order_id,customer,amount,status\nORD-9,   ,100,completed\nORD-8,  bui ha ,45.1,completed\nORD-8,bui ha,99.9,completed\nORD-7,ngo nam,10,COMPLETED\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": ["order_id", "customer", "amount"],
+        "rows": [
+          ["ORD-7", "Ngo Nam", 10.0],
+          ["ORD-8", "Bui Ha", 45.1]
+        ]
+      }
+    }
+  ]
+}

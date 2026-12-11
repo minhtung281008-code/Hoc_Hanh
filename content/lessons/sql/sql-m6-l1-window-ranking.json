@@ -1,0 +1,23 @@
+{
+  "id": "sql-m6-l1-window-ranking",
+  "track": "sql",
+  "moduleId": "sql-m6",
+  "title": "Window Functions: Xếp hạng với ROW_NUMBER, RANK & DENSE_RANK",
+  "videoRefs": [],
+  "dialectNotes": [
+    {
+      "topic": "Lọc trực tiếp kết quả Window Functions (QUALIFY)",
+      "duckdb": "Hỗ trợ QUALIFY (hoặc bọc trong CTE chuẩn ANSI để tương thích mọi hệ quản trị)",
+      "mysql": "Không hỗ trợ QUALIFY; bắt buộc bọc Window Function trong CTE rồi lọc bằng WHERE",
+      "tsql": "Không hỗ trợ QUALIFY; bắt buộc bọc trong CTE hoặc subquery rồi lọc bằng WHERE"
+    },
+    {
+      "topic": "Hàm xếp hạng OVER (PARTITION BY ... ORDER BY ...)",
+      "duckdb": "Hỗ trợ đầy đủ ROW_NUMBER(), RANK(), DENSE_RANK() theo chuẩn ANSI SQL",
+      "mysql": "Hỗ trợ đầy đủ từ MySQL 8.0+",
+      "tsql": "Hỗ trợ đầy đủ trên SQL Server"
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m6-l1-window-ranking.md",
+  "relatedProblemIds": ["sql-m6-p1-top-department-salaries"]
+}

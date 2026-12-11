@@ -1,0 +1,45 @@
+{
+  "id": "py-m1-p2-pass-rate",
+  "track": "python",
+  "moduleId": "py-m1",
+  "title": "Tính tỷ lệ sinh viên đạt chuẩn",
+  "difficulty": "easy",
+  "tags": ["loops", "conditionals", "edge-case", "stdin_stdout"],
+  "timeLimitMs": 2000,
+  "statementMd": "## Đề bài\n\nCho danh sách điểm thi của `n` sinh viên (thang điểm `0.0` đến `10.0`). Một sinh viên được tính là **đạt** nếu điểm `>= 5.0`.\n\nHãy tính tỷ lệ phần trăm sinh viên đạt (từ `0.00` đến `100.00`), in ra làm tròn 2 chữ số thập phân.\n\n> **Lưu ý trường hợp biên:** Nếu `n = 0` (danh sách rỗng), chương trình không được chia cho 0 mà phải in ra `0.00`.\n\n### Đầu vào\n- Dòng 1: số nguyên không âm `n` (`0 <= n <= 10000`).\n- Dòng 2 (nếu `n > 0`): `n` số thực cách nhau bởi dấu cách.\n\n### Đầu ra\n- Một số thực biểu diễn tỷ lệ phần trăm sinh viên đạt, làm tròn 2 chữ số thập phân.\n",
+  "starterCode": "import sys\n\nlines = sys.stdin.read().splitlines()\nn = int(lines[0].strip()) if lines and lines[0].strip() else 0\n# TODO: Doc n diem va tinh ty le % diem >= 5.0 (neu n == 0 in 0.00)\nprint(\"0.00\")\n",
+  "pythonConfig": {
+    "gradingMode": "stdin_stdout",
+    "requiredPackages": [],
+    "floatTolerance": 0.01
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "5\n4.0 5.0 7.5 3.2 8.0\n",
+      "expectedStdout": "60.00\n"
+    },
+    {
+      "id": "s2",
+      "stdin": "0\n",
+      "expectedStdout": "0.00\n"
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "3\n5.0 10.0 5.01\n",
+      "expectedStdout": "100.00\n"
+    },
+    {
+      "id": "h2",
+      "stdin": "4\n0.0 4.99 2.5 1.0\n",
+      "expectedStdout": "0.00\n"
+    },
+    {
+      "id": "h3",
+      "stdin": "0\n\n",
+      "expectedStdout": "0.00\n"
+    }
+  ]
+}

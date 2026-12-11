@@ -1,0 +1,70 @@
+{
+  "id": "sql-m1-p1-active-students",
+  "track": "sql",
+  "moduleId": "sql-m1",
+  "title": "Lọc sinh viên đang hoạt động đạt GPA chuẩn",
+  "difficulty": "easy",
+  "tags": ["select", "where", "null", "order_by", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng `students(id INTEGER, full_name VARCHAR, gpa DOUBLE, is_active BOOLEAN)`.\n\nViết câu truy vấn `SELECT` trả về danh sách các sinh viên thỏa mãn đồng thời:\n- Đang hoạt động (`is_active = TRUE`)\n- Có điểm `gpa` không bị `NULL` và `gpa >= 3.0`\n\nKết quả gồm 3 cột `(id, full_name, gpa)`, sắp xếp theo `gpa DESC, id ASC`.\n",
+  "starterCode": "SELECT id, full_name, gpa\nFROM students;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE students (id INTEGER, full_name VARCHAR, gpa DOUBLE, is_active BOOLEAN);\nINSERT INTO students VALUES\n  (1, 'An', 3.6, TRUE),\n  (2, 'Binh', 2.8, TRUE),\n  (3, 'Chi', 3.9, FALSE),\n  (4, 'Dung', 3.2, TRUE);",
+      "expectedTable": {
+        "columns": ["id", "full_name", "gpa"],
+        "rows": [
+          [1, "An", 3.6],
+          [4, "Dung", 3.2]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE students (id INTEGER, full_name VARCHAR, gpa DOUBLE, is_active BOOLEAN);\nINSERT INTO students VALUES\n  (10, 'Lan', 3.5, TRUE),\n  (5, 'Minh', 3.5, TRUE),\n  (7, 'Nam', 3.0, TRUE);",
+      "expectedTable": {
+        "columns": ["id", "full_name", "gpa"],
+        "rows": [
+          [5, "Minh", 3.5],
+          [10, "Lan", 3.5],
+          [7, "Nam", 3.0]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE students (id INTEGER, full_name VARCHAR, gpa DOUBLE, is_active BOOLEAN);\nINSERT INTO students VALUES\n  (1, 'Ha', NULL, TRUE),\n  (2, 'Khanh', 3.8, NULL),\n  (3, 'Linh', 3.4, TRUE),\n  (4, 'Phuc', NULL, FALSE);",
+      "expectedTable": {
+        "columns": ["id", "full_name", "gpa"],
+        "rows": [[3, "Linh", 3.4]]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE students (id INTEGER, full_name VARCHAR, gpa DOUBLE, is_active BOOLEAN);\nINSERT INTO students VALUES\n  (1, 'Quang', 2.99, TRUE),\n  (2, 'Trang', 3.7, FALSE),\n  (3, 'Vy', NULL, TRUE);",
+      "expectedTable": {
+        "columns": ["id", "full_name", "gpa"],
+        "rows": []
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE students (id INTEGER, full_name VARCHAR, gpa DOUBLE, is_active BOOLEAN);\nINSERT INTO students VALUES\n  (3, 'Son', 3.0, TRUE),\n  (1, 'Tam', 3.0, TRUE),\n  (2, 'Uyen', 2.99, TRUE),\n  (4, 'Xuan', 4.0, TRUE);",
+      "expectedTable": {
+        "columns": ["id", "full_name", "gpa"],
+        "rows": [
+          [4, "Xuan", 4.0],
+          [1, "Tam", 3.0],
+          [3, "Son", 3.0]
+        ]
+      }
+    }
+  ]
+}

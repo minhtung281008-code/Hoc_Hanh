@@ -1,0 +1,45 @@
+{
+  "id": "py-m1-p1-celsius-fahrenheit",
+  "track": "python",
+  "moduleId": "py-m1",
+  "title": "Chuyển đổi nhiệt độ Celsius sang Fahrenheit",
+  "difficulty": "easy",
+  "tags": ["variables", "float", "stdin_stdout"],
+  "timeLimitMs": 2000,
+  "statementMd": "## Đề bài\n\nViết chương trình đọc một số thực `C` (nhiệt độ theo độ Celsius) từ `stdin`, chuyển sang độ Fahrenheit theo công thức:\n\n$$F = C \\times \\frac{9}{5} + 32$$\n\nIn kết quả `F` ra `stdout` (làm tròn 2 chữ số thập phân; hệ thống chấp nhận sai số tuyệt đối `1e-2`).\n\n### Đầu vào\n- Một dòng duy nhất chứa số thực `C` (`-273.15 <= C <= 10000`).\n\n### Đầu ra\n- Một số thực biểu diễn nhiệt độ `F`.\n",
+  "starterCode": "c = float(input().strip())\n# TODO: Tinh nhiet do Fahrenheit va in ra ket qua\nprint(0.0)\n",
+  "pythonConfig": {
+    "gradingMode": "stdin_stdout",
+    "requiredPackages": [],
+    "floatTolerance": 0.01
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "0\n",
+      "expectedStdout": "32.00\n"
+    },
+    {
+      "id": "s2",
+      "stdin": "100\n",
+      "expectedStdout": "212.00\n"
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "-40\n",
+      "expectedStdout": "-40.00\n"
+    },
+    {
+      "id": "h2",
+      "stdin": "36.6\n",
+      "expectedStdout": "97.88\n"
+    },
+    {
+      "id": "h3",
+      "stdin": "-17.778\n",
+      "expectedStdout": "0.00\n"
+    }
+  ]
+}

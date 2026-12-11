@@ -1,0 +1,9 @@
+{
+  "id": "py-m5-l1-numpy-arrays-stats",
+  "track": "python",
+  "moduleId": "py-m5",
+  "title": "NumPy ndarray, Vectorization & Thống kê mô tả xử lý NaN",
+  "videoRefs": [],
+  "contentMdxPath": "content/lessons/python/py-m5-l1-numpy-arrays-stats.md",
+  "relatedProblemIds": ["py-m5-p1-zscore-filter"]
+}

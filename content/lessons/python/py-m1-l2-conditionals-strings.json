@@ -1,0 +1,22 @@
+{
+  "id": "py-m1-l2-conditionals-strings",
+  "track": "python",
+  "moduleId": "py-m1",
+  "title": "Cấu trúc rẽ nhánh if/elif/else, match-case & Xử lý chuỗi",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 3000,
+      "endSec": 6000,
+      "label": "50:00–01:40 Rẽ nhánh if/elif/else và xử lý chuỗi"
+    },
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 18120,
+      "endSec": 19080,
+      "label": "05:02–05:18 Cấu trúc match-case trong Python 3.10+"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m1-l2-conditionals-strings.md",
+  "relatedProblemIds": ["py-m1-p1-celsius-fahrenheit", "py-m1-p2-pass-rate"]
+}

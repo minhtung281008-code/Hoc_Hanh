@@ -1,0 +1,67 @@
+{
+  "id": "py-m5-p1-zscore-filter",
+  "track": "python",
+  "moduleId": "py-m5",
+  "title": "Lọc ngoại lai bằng Z-Score với NumPy",
+  "difficulty": "medium",
+  "tags": ["numpy", "nan", "zscore", "function_harness"],
+  "timeLimitMs": 5000,
+  "statementMd": "## Đề bài\n\nViết hàm `zscore_filter(values, threshold=2.0)` sử dụng **NumPy** để làm sạch mảng số một chiều:\n\n1. Chuyển `values` sang `np.ndarray` kiểu `float` (`None` sẽ trở thành `np.nan`).\n2. Loại bỏ toàn bộ các phần tử `np.nan`.\n3. Nếu không còn phần tử hợp lệ nào, trả về mảng rỗng `np.array([], dtype=float)`.\n4. Tính giá trị trung bình $\\mu$ và độ lệch chuẩn tổng thể $\\sigma$ (`ddof=0`) trên các phần tử hợp lệ.\n5. Nếu $\\sigma == 0$ (mảng hằng số), giữ nguyên toàn bộ các phần tử hợp lệ theo đúng thứ tự ban đầu.\n6. Ngược lại, chỉ giữ lại các phần tử thỏa mãn $\\left|\\frac{x - \\mu}{\\sigma}\\right| \\le \\text{threshold}$, bảo toàn thứ tự gốc và trả về `np.ndarray` 1 chiều kiểu `float`.\n",
+  "starterCode": "import numpy as np\n\n\ndef zscore_filter(values, threshold=2.0):\n    # TODO: Loai bo NaN va cac diem ngoai lai theo Z-score\n    return np.array([], dtype=float)\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": ["numpy"],
+    "entryFunction": "zscore_filter",
+    "floatTolerance": 0.0001,
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"values\": [10, 12, 12, 13, 12, 100], \"threshold\": 1.5}",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [5],
+        "data": [10.0, 12.0, 12.0, 13.0, 12.0]
+      }
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"values\": [5, null, 5, 5, null], \"threshold\": 2.0}",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [3],
+        "data": [5.0, 5.0, 5.0]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"values\": [null, null], \"threshold\": 2.0}",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [0],
+        "data": []
+      }
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"values\": [], \"threshold\": 1.0}",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [0],
+        "data": []
+      }
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"values\": [-100, 10, null, 11, 10, 9, 10, null], \"threshold\": 1.5}",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [5],
+        "data": [10.0, 11.0, 10.0, 9.0, 10.0]
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "sql-m5-p1-customer-revenue-share",
+  "track": "sql",
+  "moduleId": "sql-m5",
+  "title": "Tính tỷ trọng doanh thu từng khách hàng với CTE đa tầng",
+  "difficulty": "medium",
+  "tags": ["cte", "with", "aggregation", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng `orders(order_id INTEGER, customer_id INTEGER, amount DOUBLE, status VARCHAR)`.\n\nHãy viết câu truy vấn sử dụng chuỗi **CTE (`WITH`)** đa tầng để:\n1. Chỉ xét các đơn hàng có `status = 'completed'`.\n2. Tính tổng doanh thu `total_revenue` cho từng `customer_id`.\n3. Tính tỷ trọng đóng góp `revenue_share = total_revenue / overall_revenue` (giá trị trong đoạn `[0, 1]`, sai số cho phép `1e-4`).\n\nTrả về 3 cột `(customer_id, total_revenue, revenue_share)`, sắp xếp theo `revenue_share DESC, customer_id ASC`.\n",
+  "starterCode": "-- TODO: Dung WITH CTE da tang de tinh total_revenue va revenue_share cho don hang 'completed'\nSELECT customer_id, 0.0 AS total_revenue, 0.0 AS revenue_share\nFROM orders\nLIMIT 0;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true,
+    "floatTolerance": 0.0001
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE orders (order_id INTEGER, customer_id INTEGER, amount DOUBLE, status VARCHAR);\nINSERT INTO orders VALUES\n  (1, 101, 200.0, 'completed'),\n  (2, 101, 100.0, 'completed'),\n  (3, 102, 100.0, 'completed'),\n  (4, 103, 500.0, 'cancelled');",
+      "expectedTable": {
+        "columns": ["customer_id", "total_revenue", "revenue_share"],
+        "rows": [
+          [101, 300.0, 0.75],
+          [102, 100.0, 0.25]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE orders (order_id INTEGER, customer_id INTEGER, amount DOUBLE, status VARCHAR);\nINSERT INTO orders VALUES\n  (1, 202, 50.0, 'completed'),\n  (2, 201, 50.0, 'completed');",
+      "expectedTable": {
+        "columns": ["customer_id", "total_revenue", "revenue_share"],
+        "rows": [
+          [201, 50.0, 0.5],
+          [202, 50.0, 0.5]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE orders (order_id INTEGER, customer_id INTEGER, amount DOUBLE, status VARCHAR);\nINSERT INTO orders VALUES\n  (1, 1, 100.0, 'cancelled'),\n  (2, 2, 200.0, 'pending');",
+      "expectedTable": {
+        "columns": ["customer_id", "total_revenue", "revenue_share"],
+        "rows": []
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE orders (order_id INTEGER, customer_id INTEGER, amount DOUBLE, status VARCHAR);\nINSERT INTO orders VALUES\n  (1, 7, 45.0, 'completed'),\n  (2, 7, 55.0, 'completed');",
+      "expectedTable": {
+        "columns": ["customer_id", "total_revenue", "revenue_share"],
+        "rows": [[7, 100.0, 1.0]]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE orders (order_id INTEGER, customer_id INTEGER, amount DOUBLE, status VARCHAR);\nINSERT INTO orders VALUES\n  (1, 10, 100.0, 'completed'),\n  (2, 20, 100.0, 'completed'),\n  (3, 20, 100.0, 'completed'),\n  (4, 30, 999.0, 'refunded');",
+      "expectedTable": {
+        "columns": ["customer_id", "total_revenue", "revenue_share"],
+        "rows": [
+          [20, 200.0, 0.666667],
+          [10, 100.0, 0.333333]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "py-m6-l1-pandas-cleaning",
+  "track": "python",
+  "moduleId": "py-m6",
+  "title": "Làm sạch dữ liệu bảng với Pandas DataFrame",
+  "videoRefs": [],
+  "contentMdxPath": "content/lessons/python/py-m6-l1-pandas-cleaning.md",
+  "relatedProblemIds": ["py-m6-p1-clean-orders"]
+}

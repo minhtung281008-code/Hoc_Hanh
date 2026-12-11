@@ -1,0 +1,74 @@
+{
+  "id": "sql-m1-p2-fix-negative-prices",
+  "track": "sql",
+  "moduleId": "sql-m1",
+  "title": "Chuẩn hóa giá sản phẩm bị âm bằng UPDATE",
+  "difficulty": "easy",
+  "tags": ["update", "mutation_check", "null", "crud"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng `products(id INTEGER, name VARCHAR, price DOUBLE)`.\n\nDo lỗi đồng bộ kho, một số sản phẩm đang bị lưu giá âm (`price < 0`). Hãy viết câu lệnh `UPDATE` đặt `price = 0` cho các sản phẩm có `price < 0`, giữ nguyên các sản phẩm có giá không âm (`>= 0`) và các dòng có `price IS NULL`.\n\nHệ thống chấm bằng chế độ `mutation_check`: chạy lệnh `UPDATE` của bạn rồi kiểm tra toàn bộ bảng theo `id ASC`.\n",
+  "starterCode": "-- TODO: Cap nhat price = 0 cho cac san pham co gia am\nUPDATE products SET price = price WHERE 1 = 0;\n",
+  "sqlConfig": {
+    "gradingMode": "mutation_check",
+    "orderSensitive": true,
+    "verifyQuery": "SELECT id, name, price FROM products ORDER BY id ASC;"
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE products (id INTEGER, name VARCHAR, price DOUBLE);\nINSERT INTO products VALUES\n  (1, 'Pen', 5.0),\n  (2, 'Notebook', -12.5),\n  (3, 'Eraser', 2.0);",
+      "expectedTable": {
+        "columns": ["id", "name", "price"],
+        "rows": [
+          [1, "Pen", 5.0],
+          [2, "Notebook", 0.0],
+          [3, "Eraser", 2.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE products (id INTEGER, name VARCHAR, price DOUBLE);\nINSERT INTO products VALUES\n  (1, 'Ruler', 0.0),\n  (2, 'Folder', -0.01);",
+      "expectedTable": {
+        "columns": ["id", "name", "price"],
+        "rows": [
+          [1, "Ruler", 0.0],
+          [2, "Folder", 0.0]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE products (id INTEGER, name VARCHAR, price DOUBLE);\nINSERT INTO products VALUES\n  (1, 'Lamp', NULL),\n  (2, 'Cable', -99.0),\n  (3, 'Mouse', 15.0);",
+      "expectedTable": {
+        "columns": ["id", "name", "price"],
+        "rows": [
+          [1, "Lamp", null],
+          [2, "Cable", 0.0],
+          [3, "Mouse", 15.0]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE products (id INTEGER, name VARCHAR, price DOUBLE);\nINSERT INTO products VALUES\n  (1, 'Desk', 120.0),\n  (2, 'Chair', 85.5);",
+      "expectedTable": {
+        "columns": ["id", "name", "price"],
+        "rows": [
+          [1, "Desk", 120.0],
+          [2, "Chair", 85.5]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE products (id INTEGER, name VARCHAR, price DOUBLE);",
+      "expectedTable": {
+        "columns": ["id", "name", "price"],
+        "rows": []
+      }
+    }
+  ]
+}

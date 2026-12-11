@@ -1,0 +1,22 @@
+{
+  "id": "py-m1-l1-variables-types",
+  "track": "python",
+  "moduleId": "py-m1",
+  "title": "Biến, Kiểu dữ liệu & Toán tử cơ bản trong Python",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 0,
+      "endSec": 1800,
+      "label": "00:00–30:00 Biến, kiểu dữ liệu và ép kiểu cơ bản"
+    },
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 1800,
+      "endSec": 3000,
+      "label": "30:00–50:00 Nhập dữ liệu input() và toán tử số học"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m1-l1-variables-types.md",
+  "relatedProblemIds": ["py-m1-p1-celsius-fahrenheit"]
+}
