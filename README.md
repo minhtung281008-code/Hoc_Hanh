@@ -5,11 +5,12 @@
 ![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Pyodide](https://img.shields.io/badge/Python%20Judge-Pyodide%20WASM-3776AB?logo=python&logoColor=white)
 ![DuckDB-Wasm](https://img.shields.io/badge/SQL%20Judge-DuckDB--Wasm-FFF000?logo=duckdb&logoColor=black)
+![Graphify](https://img.shields.io/badge/Knowledge%20Graph-826%20Nodes%20%C2%B7%201458%20Edges-38BDF8)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)
 
 > Nền tảng web tự học **Python** và **SQL** dành cho sinh viên IT năm nhất ngành **Khoa học Dữ liệu (Data Science)**: kết hợp giáo trình tiếng Việt cô đọng, video hướng dẫn phân đoạn theo mốc thời gian (Bro Code) và **hệ thống chấm bài tự động kiểu Codeforces (`AC` / `WA` / `RE` / `TLE`) chạy 100% trên trình duyệt bằng WebAssembly**.
 
-[**Hướng dẫn sử dụng**](docs/USAGE.md) · [**Skills & Quy trình SDLC**](SKILLS.md) · [**Hướng dẫn cho AI Agent**](AGENTS.md) · [**Tài liệu Thiết kế**](docs/superpowers/specs/2026-12-10-python-sql-study-site-design.md) · [**GitHub Project #3**](https://github.com/users/minhtung281008-code/projects/3)
+[**Hướng dẫn sử dụng**](docs/USAGE.md) · [**Skills & Quy trình SDLC**](SKILLS.md) · [**Knowledge Graph**](graphify-out/GRAPH_REPORT.md) · [**Tài liệu Thiết kế**](docs/superpowers/specs/2026-12-10-python-sql-study-site-design.md) · [**GitHub Project #3**](https://github.com/users/minhtung281008-code/projects/3)
 
 ---
 
@@ -40,6 +41,20 @@ flowchart LR
   M <--> PY
   M <--> SQL
 ```
+
+---
+
+## Bản đồ Tri thức Codebase (Graphify Knowledge Graph)
+
+![Hoc_Hanh Knowledge Graph](graphify-out/graph.svg)
+
+| Chỉ số | Giá trị | Tài nguyên |
+| :--- | :--- | :--- |
+| **Tổng quy mô** | `826` nodes · `1,458` edges · `74` communities | [Báo cáo kiến trúc (`GRAPH_REPORT.md`)](graphify-out/GRAPH_REPORT.md) |
+| **Độ tin cậy trích xuất** | `95% EXTRACTED` · `5% INFERRED` (avg `0.86`) · `0% AMBIGUOUS` | [Biểu đồ tương tác (`graph.html`)](graphify-out/graph.html) |
+| **Phạm vi quét** | `294` files (`212` code AST + `82` docs Markdown) | [Dữ liệu GraphRAG (`graph.json`)](graphify-out/graph.json) |
+
+> **Mẹo dùng nhanh trong IDE:** Dùng `/graphify query "<câu hỏi>"`, `/graphify path "<A>" "<B>"`, hoặc chạy `graphify update .` sau khi sửa code để cập nhật đồ thị tăng dần.
 
 ---
 
