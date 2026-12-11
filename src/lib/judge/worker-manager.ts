@@ -20,6 +20,11 @@ const defaultWorkerFactory: WorkerFactory = (track) => {
       type: "module",
     }) as unknown as WorkerLike;
   }
+  if (track === "sql") {
+    return new Worker(new URL("./sql-worker.ts", import.meta.url), {
+      type: "module",
+    }) as unknown as WorkerLike;
+  }
   throw new Error(`Worker for track "${track}" is not implemented yet`);
 };
 
