@@ -1,0 +1,140 @@
+{
+  "videos": {
+    "ix9cRaBkVe0": {
+      "youtubeId": "ix9cRaBkVe0",
+      "track": "python",
+      "title": "Bro Code - Python Full Course for free (12 Hours)",
+      "maxAllowedSec": 33720,
+      "excludedNote": "Forbids PyQt5 GUI sections (>= 33720s / 09:22)",
+      "modules": {
+        "py-m1": [
+          {
+            "startSec": 0,
+            "endSec": 8580,
+            "label": "00:00–02:23 Basics, variables, types, conditionals, strings, loops"
+          },
+          {
+            "startSec": 18120,
+            "endSec": 19080,
+            "label": "05:02–05:18 match-case statements"
+          }
+        ],
+        "py-m2": [
+          {
+            "startSec": 8580,
+            "endSec": 13920,
+            "label": "02:23–03:52 Collections (lists, sets, tuples, dictionaries)"
+          },
+          {
+            "startSec": 15000,
+            "endSec": 18120,
+            "label": "04:10–05:02 Functions, arguments, comprehensions"
+          },
+          {
+            "startSec": 19080,
+            "endSec": 20100,
+            "label": "05:18–05:35 Modules & variable scope"
+          }
+        ],
+        "py-m3": [
+          {
+            "startSec": 29640,
+            "endSec": 33180,
+            "label": "08:14–09:13 Exceptions, file I/O, datetime (31680)"
+          }
+        ],
+        "py-m4": [
+          {
+            "startSec": 25200,
+            "endSec": 29640,
+            "label": "07:00–08:14 Object-Oriented Programming (OOP)"
+          },
+          {
+            "startSec": 33180,
+            "endSec": 33720,
+            "label": "09:13–09:22 API concepts"
+          }
+        ]
+      }
+    },
+    "5OdVJbNCSso": {
+      "youtubeId": "5OdVJbNCSso",
+      "track": "sql",
+      "title": "Bro Code - MySQL Full Course for free (3 Hours)",
+      "maxAllowedSec": 9240,
+      "excludedNote": "Forbids MySQL GUI install (0–600s) and Stored Procedures/Triggers (>= 9240s / 02:34)",
+      "modules": {
+        "sql-m1": [
+          {
+            "startSec": 600,
+            "endSec": 2340,
+            "label": "00:10–00:39 Tables, INSERT, SELECT, UPDATE, DELETE"
+          },
+          {
+            "startSec": 5280,
+            "endSec": 6240,
+            "label": "01:28–01:44 AND/OR/NOT, ORDER BY, LIMIT"
+          }
+        ],
+        "sql-m2": [
+          {
+            "startSec": 2520,
+            "endSec": 4740,
+            "label": "00:42–01:19 Constraints, PRIMARY KEY, FOREIGN KEY"
+          },
+          {
+            "startSec": 7440,
+            "endSec": 7860,
+            "label": "02:04–02:11 Indexes"
+          },
+          {
+            "startSec": 8760,
+            "endSec": 9240,
+            "label": "02:26–02:34 ON DELETE"
+          }
+        ],
+        "sql-m3": [
+          {
+            "startSec": 4740,
+            "endSec": 5040,
+            "label": "01:19–01:24 JOINS"
+          },
+          {
+            "startSec": 6240,
+            "endSec": 7440,
+            "label": "01:44–02:04 UNIONS, SELF JOINS, VIEWS"
+          },
+          {
+            "startSec": 7860,
+            "endSec": 8220,
+            "label": "02:11–02:17 Subqueries"
+          }
+        ],
+        "sql-m4": [
+          {
+            "startSec": 2340,
+            "endSec": 2520,
+            "label": "00:39–00:42 CURRENT_DATE / CURRENT_TIME"
+          },
+          {
+            "startSec": 5040,
+            "endSec": 5280,
+            "label": "01:24–01:28 Built-in functions"
+          },
+          {
+            "startSec": 8220,
+            "endSec": 8760,
+            "label": "02:17–02:26 GROUP BY & ROLLUP"
+          }
+        ]
+      }
+    }
+  },
+  "gapFillModules": [
+    "py-m5",
+    "py-m6",
+    "py-m7",
+    "sql-m5",
+    "sql-m6"
+  ]
+}

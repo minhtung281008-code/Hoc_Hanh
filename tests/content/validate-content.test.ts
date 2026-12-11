@@ -2,7 +2,7 @@ import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { validateAllContent } from "@/lib/content/validator";
+import { validateAllContent, validateVideoIndex } from "@/lib/content/validator";
 import { loadLesson, loadProblem } from "@/lib/content/loader";
 
 const EXPECTED_PYTHON_LESSONS = [
@@ -204,5 +204,80 @@ describe("validateAllContent", () => {
     } finally {
       await fs.rm(tmpRoot, { recursive: true, force: true });
     }
+  });
+
+  it("rejects videoRefs exceeding Python 33720s (09:22), SQL 9240s (02:34), reversed ranges, or refs on gap-fill modules", async () => {
+    const res = await validateVideoIndex([
+      {
+        id: "py-gui",
+        track: "python",
+        moduleId: "py-m4",
+        title: "x",
+        contentMdxPath: "x.md",
+        relatedProblemIds: [],
+        videoRefs: [{ youtubeId: "ix9cRaBkVe0", startSec: 33700, endSec: 33750, label: "PyQt5" }],
+      },
+      {
+        id: "sql-sp",
+        track: "sql",
+        moduleId: "sql-m4",
+        title: "y",
+        contentMdxPath: "y.md",
+        relatedProblemIds: [],
+        videoRefs: [{ youtubeId: "5OdVJbNCSso", startSec: 9240, endSec: 9400, label: "Triggers" }],
+      },
+      {
+        id: "gap-ref",
+        track: "python",
+        moduleId: "py-m5",
+        title: "z",
+        contentMdxPath: "z.md",
+        relatedProblemIds: [],
+        videoRefs: [{ youtubeId: "ix9cRaBkVe0", startSec: 100, endSec: 200, label: "Unexpected" }],
+      },
+    ]);
+    expect(res.valid).toBe(false);
+    expect(res.errors).toHaveLength(3);
+
+    const edgeRes = await validateVideoIndex([
+      {
+        id: "rev-range",
+        track: "python",
+        moduleId: "py-m1",
+        title: "reversed",
+        contentMdxPath: "r.md",
+        relatedProblemIds: [],
+        videoRefs: [{ youtubeId: "ix9cRaBkVe0", startSec: 500, endSec: 500, label: "Equal" }],
+      },
+      {
+        id: "wrong-mod",
+        track: "python",
+        moduleId: "py-m4",
+        title: "wrong module range",
+        contentMdxPath: "w.md",
+        relatedProblemIds: [],
+        videoRefs: [{ youtubeId: "ix9cRaBkVe0", startSec: 100, endSec: 500, label: "py-m1 ref in py-m4" }],
+      },
+      {
+        id: "sql-install-gui",
+        track: "sql",
+        moduleId: "sql-m1",
+        title: "mysql gui install",
+        contentMdxPath: "g.md",
+        relatedProblemIds: [],
+        videoRefs: [{ youtubeId: "5OdVJbNCSso", startSec: 0, endSec: 600, label: "Excluded install" }],
+      },
+      {
+        id: "sql-gap-ref",
+        track: "sql",
+        moduleId: "sql-m6",
+        title: "sql gap",
+        contentMdxPath: "sg.md",
+        relatedProblemIds: [],
+        videoRefs: [{ youtubeId: "5OdVJbNCSso", startSec: 600, endSec: 900, label: "Unexpected SQL" }],
+      },
+    ]);
+    expect(edgeRes.valid).toBe(false);
+    expect(edgeRes.errors).toHaveLength(4);
   });
 });

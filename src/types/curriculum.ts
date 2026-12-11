@@ -7,6 +7,26 @@ export interface VideoRef {
   label: string;
 }
 
+export interface VideoSegmentRange {
+  startSec: number;
+  endSec: number;
+  label?: string;
+}
+
+export interface VideoIndexEntry {
+  youtubeId: string;
+  track: TrackId;
+  title: string;
+  maxAllowedSec: number;
+  excludedNote: string;
+  modules: Record<string, VideoSegmentRange[]>;
+}
+
+export interface VideoIndexCatalog {
+  videos: Record<string, VideoIndexEntry>;
+  gapFillModules: string[];
+}
+
 export interface DialectNote {
   topic: string;
   duckdb: string;
