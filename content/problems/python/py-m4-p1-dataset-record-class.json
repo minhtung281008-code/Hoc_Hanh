@@ -1,0 +1,106 @@
+{
+  "id": "py-m4-p1-dataset-record-class",
+  "track": "python",
+  "moduleId": "py-m4",
+  "title": "Thiết kế lớp DatasetRecord cho bản ghi dữ liệu",
+  "difficulty": "easy",
+  "tags": [
+    "oop",
+    "class",
+    "validation",
+    "function_harness"
+  ],
+  "timeLimitMs": 2500,
+  "statementMd": "## Đề bài\n\nXây dựng lớp `DatasetRecord` biểu diễn một bản ghi dữ liệu số:\n\n1. `__init__(self, record_id: str, value: float, label: str = \"unlabeled\")`: lưu `self.record_id = str(record_id).strip()`, `self.value = float(value)`, và `self.label = str(label).strip() or \"unlabeled\"`.\n2. `is_valid(self) -> bool`: trả về `True` khi `self.record_id != \"\"` và `self.value >= 0.0`, ngược lại `False`.\n3. `normalized(self, scale: float) -> float`: nếu `scale <= 0`, ném `ValueError`; ngược lại trả về `round(self.value / scale, 4)`.\n4. `to_dict(self) -> dict`: trả về `{\"record_id\": self.record_id, \"value\": self.value, \"label\": self.label}`.\n",
+  "starterCode": "class DatasetRecord:\n    def __init__(self, record_id: str, value: float, label: str = \"unlabeled\"):\n        self.record_id = \"\"\n        self.value = 0.0\n        self.label = \"unlabeled\"\n\n    def is_valid(self) -> bool:\n        return False\n\n    def normalized(self, scale: float) -> float:\n        return 0.0\n\n    def to_dict(self) -> dict:\n        return {}\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [],
+    "floatTolerance": 0.000001,
+    "harnessCode": "import json\nwith open('case.json', 'r', encoding='utf-8') as _f:\n    _p = json.load(_f)\n_rec = DatasetRecord(_p['record_id'], _p['value'], _p.get('label', 'unlabeled'))\n_scale = _p['scale']\ntry:\n    _norm = _rec.normalized(_scale)\n    _err = False\nexcept ValueError:\n    _norm = None\n    _err = True\n__result__ = {'valid': _rec.is_valid(), 'norm': _norm, 'raised': _err, 'dict': _rec.to_dict()}\n"
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "expectedJson": {
+        "valid": true,
+        "norm": 0.25,
+        "raised": false,
+        "dict": {
+          "record_id": "R-01",
+          "value": 25,
+          "label": "train"
+        }
+      },
+      "inputFiles": {
+        "case.json": "{\"record_id\": \" R-01 \", \"value\": 25, \"label\": \" train \", \"scale\": 100}"
+      }
+    },
+    {
+      "id": "s2",
+      "expectedJson": {
+        "valid": false,
+        "norm": null,
+        "raised": true,
+        "dict": {
+          "record_id": "",
+          "value": 10,
+          "label": "unlabeled"
+        }
+      },
+      "inputFiles": {
+        "case.json": "{\"record_id\": \"   \", \"value\": 10, \"scale\": 0}"
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "expectedJson": {
+        "valid": false,
+        "norm": -0.5,
+        "raised": false,
+        "dict": {
+          "record_id": "R-02",
+          "value": -5,
+          "label": "unlabeled"
+        }
+      },
+      "inputFiles": {
+        "case.json": "{\"record_id\": \"R-02\", \"value\": -5, \"label\": \"\", \"scale\": 10}"
+      }
+    },
+    {
+      "id": "h2",
+      "expectedJson": {
+        "valid": true,
+        "norm": 0,
+        "raised": false,
+        "dict": {
+          "record_id": "R-03",
+          "value": 0,
+          "label": "val"
+        }
+      },
+      "inputFiles": {
+        "case.json": "{\"record_id\": \"R-03\", \"value\": 0, \"label\": \"val\", \"scale\": 3}"
+      }
+    },
+    {
+      "id": "h3",
+      "expectedJson": {
+        "valid": true,
+        "norm": null,
+        "raised": true,
+        "dict": {
+          "record_id": "R-04",
+          "value": 1,
+          "label": "test"
+        }
+      },
+      "inputFiles": {
+        "case.json": "{\"record_id\": \"R-04\", \"value\": 1, \"label\": \"test\", \"scale\": -2}"
+      }
+    }
+  ]
+}

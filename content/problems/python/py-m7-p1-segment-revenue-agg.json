@@ -1,0 +1,162 @@
+{
+  "id": "py-m7-p1-segment-revenue-agg",
+  "track": "python",
+  "moduleId": "py-m7",
+  "title": "Tổng hợp doanh thu theo phân khúc khách hàng (GroupBy)",
+  "difficulty": "medium",
+  "tags": [
+    "pandas",
+    "groupby",
+    "aggregation",
+    "function_harness"
+  ],
+  "timeLimitMs": 5000,
+  "statementMd": "## Đề bài\n\nViết hàm `summarize_segments(df: pd.DataFrame) -> pd.DataFrame` nhận vào bảng `orders.csv` gồm 4 cột `order_id`, `segment`, `revenue`, `status`:\n\n1. Chuẩn hóa `status` (`.astype(str).str.strip().str.lower()`) và chỉ giữ các đơn hàng có `status == \"completed\"`.\n2. Ép `revenue` sang số (`pd.to_numeric(..., errors=\"coerce\")`) và bỏ dòng có `revenue` là `NaN`.\n3. Nhóm theo `segment` và tính:\n   - `order_count`: số lượng đơn hàng hoàn thành (`int`)\n   - `total_revenue`: tổng doanh thu làm tròn 2 chữ số thập phân\n   - `avg_revenue`: doanh thu trung bình làm tròn 2 chữ số thập phân\n4. Trả về `DataFrame` gồm 4 cột `[\"segment\", \"order_count\", \"total_revenue\", \"avg_revenue\"]` (không quan trọng thứ tự dòng — `orderSensitive: false`).\n",
+  "starterCode": "import pandas as pd\n\n\ndef summarize_segments(df: pd.DataFrame) -> pd.DataFrame:\n    # TODO: Loc don completed va tong hop theo segment\n    return pd.DataFrame(columns=[\"segment\", \"order_count\", \"total_revenue\", \"avg_revenue\"])\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [
+      "numpy",
+      "pandas"
+    ],
+    "entryFunction": "summarize_segments",
+    "floatTolerance": 0.000001,
+    "orderSensitive": false
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "inputFiles": {
+        "orders.csv": "order_id,segment,revenue,status\nO1,SMB,100,completed\nO2,SMB,200,completed\nO3,Enterprise,500,completed\nO4,SMB,999,cancelled\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "segment",
+          "order_count",
+          "total_revenue",
+          "avg_revenue"
+        ],
+        "rows": [
+          [
+            "Enterprise",
+            1,
+            500,
+            500
+          ],
+          [
+            "SMB",
+            2,
+            300,
+            150
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "inputFiles": {
+        "orders.csv": "order_id,segment,revenue,status\nO1,Retail,10.5,Completed\nO2,Retail,20.5,completed\nO3,VIP,100,COMPLETED\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "segment",
+          "order_count",
+          "total_revenue",
+          "avg_revenue"
+        ],
+        "rows": [
+          [
+            "Retail",
+            2,
+            31,
+            15.5
+          ],
+          [
+            "VIP",
+            1,
+            100,
+            100
+          ]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "inputFiles": {
+        "orders.csv": "order_id,segment,revenue,status\nO1,SMB,100,pending\nO2,VIP,200,refunded\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "segment",
+          "order_count",
+          "total_revenue",
+          "avg_revenue"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "h2",
+      "inputFiles": {
+        "orders.csv": "order_id,segment,revenue,status\nO1,A,10,completed\nO2,A,20,completed\nO3,A,25,completed\nO4,B,7.5,completed\nO5,B,bad,completed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "segment",
+          "order_count",
+          "total_revenue",
+          "avg_revenue"
+        ],
+        "rows": [
+          [
+            "A",
+            3,
+            55,
+            18.33
+          ],
+          [
+            "B",
+            1,
+            7.5,
+            7.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "inputFiles": {
+        "orders.csv": "order_id,segment,revenue,status\nO1,Pro,120,completed\nO2,Basic,40,completed\nO3,Basic,60,completed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "segment",
+          "order_count",
+          "total_revenue",
+          "avg_revenue"
+        ],
+        "rows": [
+          [
+            "Basic",
+            2,
+            100,
+            50
+          ],
+          [
+            "Pro",
+            1,
+            120,
+            120
+          ]
+        ]
+      }
+    }
+  ]
+}

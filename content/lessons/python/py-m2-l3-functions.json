@@ -1,0 +1,18 @@
+{
+  "id": "py-m2-l3-functions",
+  "track": "python",
+  "moduleId": "py-m2",
+  "title": "Hàm, Tham số mặc định, *args, **kwargs và Lambda",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 15000,
+      "endSec": 16920,
+      "label": "04:10–04:42 Định nghĩa hàm, tham số mặc định, *args và **kwargs"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m2-l3-functions.md",
+  "relatedProblemIds": [
+    "py-m2-p5-kwargs-metric-aggregator"
+  ]
+}

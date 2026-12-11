@@ -1,0 +1,18 @@
+{
+  "id": "py-m2-l2-dicts",
+  "track": "python",
+  "moduleId": "py-m2",
+  "title": "Dictionary (Từ điển) và Đếm tần suất dữ liệu",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 11220,
+      "endSec": 13920,
+      "label": "03:07–03:52 Dictionary, truy cập khóa và duyệt cặp key-value"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m2-l2-dicts.md",
+  "relatedProblemIds": [
+    "py-m2-p3-word-freq-top-k"
+  ]
+}

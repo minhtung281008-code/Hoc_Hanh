@@ -1,0 +1,49 @@
+{
+  "id": "py-m3-p1-safe-date-diff",
+  "track": "python",
+  "moduleId": "py-m3",
+  "title": "Tính khoảng cách ngày an toàn với try/except và datetime",
+  "difficulty": "easy",
+  "tags": [
+    "exceptions",
+    "datetime",
+    "function_harness"
+  ],
+  "timeLimitMs": 2500,
+  "statementMd": "## Đề bài\n\nViết hàm `safe_date_diff(start_str: str, end_str: str) -> int | None`:\n\n1. Phân tích `start_str` và `end_str` theo đúng định dạng `YYYY-MM-DD` (độ dài 10 ký tự sau khi `.strip()`, dùng `datetime.strptime(..., \"%Y-%m-%d\")` bên trong `try/except`).\n2. Xử lý chính xác năm nhuận (ví dụ `2024-02-29` hợp lệ, còn `2023-02-29` không hợp lệ).\n3. Nếu một trong hai đầu vào không phải chuỗi hoặc sai định dạng / ngày không tồn tại, trả về `None`.\n4. Ngược lại, trả về số ngày chênh lệch `(end_date - start_date).days` (có thể âm hoặc bằng `0`).\n",
+  "starterCode": "from datetime import datetime\n\n\ndef safe_date_diff(start_str, end_str):\n    # TODO: Phan tich ngay an toan va tra ve (end - start).days hoac None\n    return None\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [],
+    "entryFunction": "safe_date_diff"
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"start_str\": \"2024-02-28\", \"end_str\": \"2024-03-01\"}",
+      "expectedJson": 2
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"start_str\": \"2023-02-29\", \"end_str\": \"2023-03-01\"}",
+      "expectedJson": null
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"start_str\": \"2024-02-29\", \"end_str\": \"2024-02-29\"}",
+      "expectedJson": 0
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"start_str\": \"2026-05-10\", \"end_str\": \"2026-05-01\"}",
+      "expectedJson": -9
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"start_str\": \"not-a-date\", \"end_str\": \"2026-01-01\"}",
+      "expectedJson": null
+    }
+  ]
+}

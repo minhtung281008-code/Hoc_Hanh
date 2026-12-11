@@ -1,0 +1,11 @@
+{
+  "id": "py-m7-l2-merge-join-concat",
+  "track": "python",
+  "moduleId": "py-m7",
+  "title": "Kết hợp bảng với Merge, Join và Kiểm toán Dữ liệu không khớp",
+  "videoRefs": [],
+  "contentMdxPath": "content/lessons/python/py-m7-l2-merge-join-concat.md",
+  "relatedProblemIds": [
+    "py-m7-p3-left-merge-unmatched-audit"
+  ]
+}

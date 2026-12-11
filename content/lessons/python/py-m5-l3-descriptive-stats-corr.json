@@ -1,0 +1,11 @@
+{
+  "id": "py-m5-l3-descriptive-stats-corr",
+  "track": "python",
+  "moduleId": "py-m5",
+  "title": "Thống kê mô tả an toàn với NaN và Hệ số tương quan Pearson",
+  "videoRefs": [],
+  "contentMdxPath": "content/lessons/python/py-m5-l3-descriptive-stats-corr.md",
+  "relatedProblemIds": [
+    "py-m5-p4-feature-corr-summary"
+  ]
+}

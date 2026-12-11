@@ -1,0 +1,12 @@
+{
+  "id": "py-m7-l1-groupby-agg-pivot",
+  "track": "python",
+  "moduleId": "py-m7",
+  "title": "Tổng hợp dữ liệu với GroupBy, Named Aggregations và Pivot Table",
+  "videoRefs": [],
+  "contentMdxPath": "content/lessons/python/py-m7-l1-groupby-agg-pivot.md",
+  "relatedProblemIds": [
+    "py-m7-p1-segment-revenue-agg",
+    "py-m7-p2-monthly-pivot-fill"
+  ]
+}

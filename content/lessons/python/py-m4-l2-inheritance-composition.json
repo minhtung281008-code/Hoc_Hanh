@@ -1,0 +1,18 @@
+{
+  "id": "py-m4-l2-inheritance-composition",
+  "track": "python",
+  "moduleId": "py-m4",
+  "title": "Đóng gói, Kế thừa và Kết hợp (Composition) trong Thiết kế Class",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 27000,
+      "endSec": 29640,
+      "label": "07:30–08:14 Kế thừa, đa hình, đóng gói và phương thức đặc biệt"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m4-l2-inheritance-composition.md",
+  "relatedProblemIds": [
+    "py-m4-p2-rolling-stats-tracker"
+  ]
+}

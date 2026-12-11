@@ -15,27 +15,95 @@
       ],
       "problemIds": [
         "sql-m1-p1-active-students",
-        "sql-m1-p2-fix-negative-prices"
+        "sql-m1-p2-fix-negative-prices",
+        "sql-m1-p3-top-recent-orders",
+        "sql-m1-p4-purge-cancelled-drafts"
       ]
     },
-    { "id": "sql-m2", "order": 2, "title": "Ràng buộc, Khóa & Mô hình Quan hệ", "summary": "UNIQUE, NOT NULL, CHECK, PRIMARY KEY, FOREIGN KEY, ON DELETE.", "lessonIds": [], "problemIds": [] },
-    { "id": "sql-m3", "order": 3, "title": "JOINS, UNIONS & Subqueries", "summary": "INNER/LEFT/RIGHT/SELF JOIN, UNION, subquery, VIEW.", "lessonIds": [], "problemIds": [] },
-    { "id": "sql-m4", "order": 4, "title": "Aggregations & Data Cleaning SQL", "summary": "COUNT, SUM, GROUP BY, HAVING, NULL, CASE WHEN, CAST.", "lessonIds": [], "problemIds": [] },
+    {
+      "id": "sql-m2",
+      "order": 2,
+      "title": "Ràng buộc, Khóa & Mô hình Quan hệ",
+      "summary": "UNIQUE, NOT NULL, CHECK, PRIMARY KEY, FOREIGN KEY, ON DELETE.",
+      "lessonIds": [
+        "sql-m2-l1-constraints-integrity",
+        "sql-m2-l2-keys-relationships",
+        "sql-m2-l3-on-delete-indexes"
+      ],
+      "problemIds": [
+        "sql-m2-p1-orphan-foreign-keys",
+        "sql-m2-p2-duplicate-natural-keys",
+        "sql-m2-p3-check-violation-audit",
+        "sql-m2-p4-valid-relational-records"
+      ]
+    },
+    {
+      "id": "sql-m3",
+      "order": 3,
+      "title": "JOINS, UNIONS & Subqueries",
+      "summary": "INNER/LEFT/RIGHT/SELF JOIN, UNION, subquery, VIEW.",
+      "lessonIds": [
+        "sql-m3-l1-inner-left-right-joins",
+        "sql-m3-l2-self-join-unions",
+        "sql-m3-l3-subqueries-views"
+      ],
+      "problemIds": [
+        "sql-m3-p1-customers-never-ordered",
+        "sql-m3-p2-category-revenue-join",
+        "sql-m3-p3-manager-salary-comparison",
+        "sql-m3-p4-active-inactive-union-audit"
+      ]
+    },
+    {
+      "id": "sql-m4",
+      "order": 4,
+      "title": "Aggregations & Data Cleaning SQL",
+      "summary": "COUNT, SUM, GROUP BY, HAVING, NULL, CASE WHEN, CAST.",
+      "lessonIds": [
+        "sql-m4-l1-aggregations-groupby-rollup",
+        "sql-m4-l2-nulls-duplicates-cleaning",
+        "sql-m4-l3-string-date-normalization"
+      ],
+      "problemIds": [
+        "sql-m4-p1-null-trap-count-avg",
+        "sql-m4-p2-clean-email-phone-records",
+        "sql-m4-p3-dedup-customer-profiles",
+        "sql-m4-p4-monthly-category-rollup"
+      ]
+    },
     {
       "id": "sql-m5",
       "order": 5,
       "title": "CTEs (WITH) & Truy vấn đa tầng",
       "summary": "CTE không đệ quy và chuỗi nhiều CTE.",
-      "lessonIds": ["sql-m5-l1-cte-basics"],
-      "problemIds": ["sql-m5-p1-customer-revenue-share"]
+      "lessonIds": [
+        "sql-m5-l1-cte-basics",
+        "sql-m5-l2-chained-ctes",
+        "sql-m5-l3-cte-cleaning-funnel"
+      ],
+      "problemIds": [
+        "sql-m5-p1-customer-revenue-share",
+        "sql-m5-p2-clean-then-aggregate-cte",
+        "sql-m5-p3-above-category-avg",
+        "sql-m5-p4-funnel-conversion-stages"
+      ]
     },
     {
       "id": "sql-m6",
       "order": 6,
       "title": "Window Functions (OVER / PARTITION BY)",
       "summary": "ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, running total.",
-      "lessonIds": ["sql-m6-l1-window-ranking"],
-      "problemIds": ["sql-m6-p1-top-department-salaries"]
+      "lessonIds": [
+        "sql-m6-l1-window-ranking",
+        "sql-m6-l2-window-partitions-frames",
+        "sql-m6-l3-lag-lead-running-totals"
+      ],
+      "problemIds": [
+        "sql-m6-p1-top-department-salaries",
+        "sql-m6-p2-dedup-latest-row-number",
+        "sql-m6-p3-mom-revenue-growth-lag",
+        "sql-m6-p4-running-total-pareto"
+      ]
     }
   ]
 }

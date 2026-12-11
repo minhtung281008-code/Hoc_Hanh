@@ -1,0 +1,26 @@
+{
+  "id": "sql-m5-l2-chained-ctes",
+  "track": "sql",
+  "moduleId": "sql-m5",
+  "title": "Chuỗi nhiều CTE liên hoàn (Chained CTEs) & So sánh với Trung bình Nhóm",
+  "videoRefs": [],
+  "dialectNotes": [
+    {
+      "topic": "Tối ưu hóa chuỗi nhiều CTE (Inlining vs Materialization)",
+      "duckdb": "Hỗ trợ gợi ý AS MATERIALIZED / AS NOT MATERIALIZED; mặc định trình tối ưu tự chọn phương án nhanh nhất.",
+      "mysql": "MySQL 8.0+ hỗ trợ nhiều CTE liên hoàn trong cùng một khối WITH; thường materialize khi CTE được tham chiếu nhiều lần.",
+      "tsql": "Không có từ khóa MATERIALIZED; trình tối ưu luôn inline định nghĩa CTE vào câu truy vấn chính."
+    },
+    {
+      "topic": "Phép chia số nguyên khi tính tỷ lệ trong CTE",
+      "duckdb": "Toán tử / luôn trả về DOUBLE (ví dụ 3 / 4 = 0.75); dùng // cho chia lấy phần nguyên.",
+      "mysql": "Toán tử / trả về DECIMAL (3 / 4 = 0.7500); dùng DIV cho chia lấy phần nguyên.",
+      "tsql": "Toán tử / giữa hai số nguyên trả về số nguyên (3 / 4 = 0); cần nhân 1.0 hoặc CAST(... AS FLOAT)."
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m5-l2-chained-ctes.md",
+  "relatedProblemIds": [
+    "sql-m5-p2-clean-then-aggregate-cte",
+    "sql-m5-p3-above-category-avg"
+  ]
+}

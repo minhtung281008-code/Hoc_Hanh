@@ -15,28 +15,114 @@
       ],
       "problemIds": [
         "py-m1-p1-celsius-fahrenheit",
-        "py-m1-p2-pass-rate"
+        "py-m1-p2-pass-rate",
+        "py-m1-p3-string-slug-normalizer",
+        "py-m1-p4-match-grade-classifier"
       ]
     },
-    { "id": "py-m2", "order": 2, "title": "Cấu trúc dữ liệu & Hàm", "summary": "list, tuple, set, dict, slicing, hàm, comprehension, lambda.", "lessonIds": [], "problemIds": [] },
-    { "id": "py-m3", "order": 3, "title": "Xử lý lỗi, Ngày giờ & File / Data Formats", "summary": "try/except, datetime, regex cơ bản, đọc ghi txt, CSV, JSON.", "lessonIds": [], "problemIds": [] },
-    { "id": "py-m4", "order": 4, "title": "OOP Nền tảng & Thu thập dữ liệu (Web Scraping)", "summary": "Class/Object cơ bản và parse HTML tĩnh.", "lessonIds": [], "problemIds": [] },
+    {
+      "id": "py-m2",
+      "order": 2,
+      "title": "Cấu trúc dữ liệu & Hàm",
+      "summary": "list, tuple, set, dict, slicing, hàm, comprehension, lambda.",
+      "lessonIds": [
+        "py-m2-l1-collections",
+        "py-m2-l2-dicts",
+        "py-m2-l3-functions",
+        "py-m2-l4-comprehensions-modules"
+      ],
+      "problemIds": [
+        "py-m2-p1-dedup-preserve-order",
+        "py-m2-p2-matrix-window-sum",
+        "py-m2-p3-word-freq-top-k",
+        "py-m2-p4-comprehension-filter-records",
+        "py-m2-p5-kwargs-metric-aggregator"
+      ]
+    },
+    {
+      "id": "py-m3",
+      "order": 3,
+      "title": "Xử lý lỗi, Ngày giờ & File / Data Formats",
+      "summary": "try/except, datetime, regex cơ bản, đọc ghi txt, CSV, JSON.",
+      "lessonIds": [
+        "py-m3-l1-exceptions-datetime",
+        "py-m3-l2-regex-text",
+        "py-m3-l3-files-csv-json"
+      ],
+      "problemIds": [
+        "py-m3-p1-safe-date-diff",
+        "py-m3-p2-regex-log-extractor",
+        "py-m3-p3-json-to-csv-memfs",
+        "py-m3-p4-text-stats-memfs"
+      ]
+    },
+    {
+      "id": "py-m4",
+      "order": 4,
+      "title": "OOP Nền tảng & Thu thập dữ liệu (Web Scraping)",
+      "summary": "Class/Object cơ bản và parse HTML tĩnh.",
+      "lessonIds": [
+        "py-m4-l1-oop-basics",
+        "py-m4-l2-inheritance-composition",
+        "py-m4-l3-html-parsing"
+      ],
+      "problemIds": [
+        "py-m4-p1-dataset-record-class",
+        "py-m4-p2-rolling-stats-tracker",
+        "py-m4-p3-html-table-to-dicts",
+        "py-m4-p4-html-link-catalog"
+      ]
+    },
     {
       "id": "py-m5",
       "order": 5,
       "title": "NumPy & Thống kê mô tả",
       "summary": "ndarray, vectorization, broadcasting, masking, thống kê mô tả.",
-      "lessonIds": ["py-m5-l1-numpy-arrays-stats"],
-      "problemIds": ["py-m5-p1-zscore-filter"]
+      "lessonIds": [
+        "py-m5-l1-numpy-arrays-stats",
+        "py-m5-l2-broadcasting-masking",
+        "py-m5-l3-descriptive-stats-corr"
+      ],
+      "problemIds": [
+        "py-m5-p1-zscore-filter",
+        "py-m5-p2-iqr-outlier-mask",
+        "py-m5-p3-broadcast-distance-matrix",
+        "py-m5-p4-feature-corr-summary"
+      ]
     },
     {
       "id": "py-m6",
       "order": 6,
       "title": "Pandas EDA Cốt lõi",
       "summary": "Series, DataFrame, loc/iloc, lọc, xử lý NaN, sort_values.",
-      "lessonIds": ["py-m6-l1-pandas-cleaning"],
-      "problemIds": ["py-m6-p1-clean-orders"]
+      "lessonIds": [
+        "py-m6-l1-pandas-cleaning",
+        "py-m6-l2-indexing-filtering",
+        "py-m6-l3-missing-types-sorting"
+      ],
+      "problemIds": [
+        "py-m6-p1-clean-orders",
+        "py-m6-p2-impute-category-median",
+        "py-m6-p3-dedup-latest-event",
+        "py-m6-p4-filter-anomaly-txns"
+      ]
     },
-    { "id": "py-m7", "order": 7, "title": "Pandas Tổng hợp & Kết hợp bảng", "summary": "groupby, pivot_table, merge, concat, biến đổi cột.", "lessonIds": [], "problemIds": [] }
+    {
+      "id": "py-m7",
+      "order": 7,
+      "title": "Pandas Tổng hợp & Kết hợp bảng",
+      "summary": "groupby, pivot_table, merge, concat, biến đổi cột.",
+      "lessonIds": [
+        "py-m7-l1-groupby-agg-pivot",
+        "py-m7-l2-merge-join-concat",
+        "py-m7-l3-eda-capstone-workflow"
+      ],
+      "problemIds": [
+        "py-m7-p1-segment-revenue-agg",
+        "py-m7-p2-monthly-pivot-fill",
+        "py-m7-p3-left-merge-unmatched-audit",
+        "py-m7-p4-cohort-retention-capstone"
+      ]
+    }
   ]
 }

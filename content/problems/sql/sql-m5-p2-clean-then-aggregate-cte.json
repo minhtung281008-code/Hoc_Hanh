@@ -1,0 +1,69 @@
+{
+  "id": "sql-m5-p2-clean-then-aggregate-cte",
+  "track": "sql",
+  "moduleId": "sql-m5",
+  "title": "Làm sạch dữ liệu rồi tổng hợp doanh thu khu vực bằng chuỗi CTE",
+  "difficulty": "medium",
+  "tags": ["cte", "data_cleaning", "group_by", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng đơn hàng thô `raw_orders(order_id INTEGER, region VARCHAR, status VARCHAR, amount DOUBLE)`.\n\nViết truy vấn dùng **CTE** thực hiện theo 2 bước:\n1. **Làm sạch:** Chuẩn hóa `region = UPPER(TRIM(region))` và `status = LOWER(TRIM(status))`; chỉ giữ các đơn hàng có `status = 'completed'`, `amount > 0` và `region` không rỗng (`NULLIF(TRIM(region), '') IS NOT NULL`).\n2. **Tổng hợp:** Với mỗi `region` đã chuẩn hóa, tính `order_count` (số đơn hợp lệ) và `total_amount` (tổng `amount`, làm tròn 2 chữ số thập phân).\n\nTrả về 3 cột `(region, order_count, total_amount)`, sắp xếp theo `total_amount DESC, region ASC`.\n",
+  "starterCode": "SELECT region, COUNT(*) AS order_count, SUM(amount) AS total_amount\nFROM raw_orders\nGROUP BY region;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true,
+    "floatTolerance": 0.0001
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE raw_orders (order_id INTEGER, region VARCHAR, status VARCHAR, amount DOUBLE);\nINSERT INTO raw_orders VALUES\n  (1, ' north ', 'Completed', 100.0),\n  (2, 'NORTH', ' completed ', 50.5),\n  (3, 'south', 'cancelled', 200.0),\n  (4, 'South', 'COMPLETED', 80.0),\n  (5, 'east', 'completed', -10.0),\n  (6, '   ', 'completed', 500.0);",
+      "expectedTable": {
+        "columns": ["region", "order_count", "total_amount"],
+        "rows": [
+          ["NORTH", 2, 150.5],
+          ["SOUTH", 1, 80.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE raw_orders (order_id INTEGER, region VARCHAR, status VARCHAR, amount DOUBLE);\nINSERT INTO raw_orders VALUES\n  (1, 'west', 'completed', 100.0),\n  (2, 'east', 'completed', 100.0);",
+      "expectedTable": {
+        "columns": ["region", "order_count", "total_amount"],
+        "rows": [
+          ["EAST", 1, 100.0],
+          ["WEST", 1, 100.0]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE raw_orders (order_id INTEGER, region VARCHAR, status VARCHAR, amount DOUBLE);\nINSERT INTO raw_orders VALUES\n  (1, NULL, 'completed', 100.0),\n  (2, 'APAC', NULL, 100.0),\n  (3, 'APAC', 'completed', NULL),\n  (4, 'APAC', 'completed', 0.0),\n  (5, ' apac ', 'COMPLETED ', 45.25),\n  (6, 'emea', 'completed', 45.25);",
+      "expectedTable": {
+        "columns": ["region", "order_count", "total_amount"],
+        "rows": [
+          ["APAC", 1, 45.25],
+          ["EMEA", 1, 45.25]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE raw_orders (order_id INTEGER, region VARCHAR, status VARCHAR, amount DOUBLE);\nINSERT INTO raw_orders VALUES\n  (1, 'NA', 'refunded', 50.0),\n  (2, 'EU', 'pending', 75.0);",
+      "expectedTable": {
+        "columns": ["region", "order_count", "total_amount"],
+        "rows": []
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE raw_orders (order_id INTEGER, region VARCHAR, status VARCHAR, amount DOUBLE);",
+      "expectedTable": {
+        "columns": ["region", "order_count", "total_amount"],
+        "rows": []
+      }
+    }
+  ]
+}

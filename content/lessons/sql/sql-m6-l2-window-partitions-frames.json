@@ -1,0 +1,26 @@
+{
+  "id": "sql-m6-l2-window-partitions-frames",
+  "track": "sql",
+  "moduleId": "sql-m6",
+  "title": "Phân vùng (PARTITION BY), Khung cửa sổ (ROWS BETWEEN) & Khử trùng lặp bằng ROW_NUMBER",
+  "videoRefs": [],
+  "dialectNotes": [
+    {
+      "topic": "Lọc trực tiếp kết quả Window Function (QUALIFY vs CTE)",
+      "duckdb": "Hỗ trợ mệnh đề QUALIFY ROW_NUMBER() OVER (...) = 1 rất gọn (giống Snowflake/BigQuery).",
+      "mysql": "Không hỗ trợ QUALIFY; bắt buộc bọc Window Function trong CTE hoặc subquery rồi lọc ở WHERE bên ngoài.",
+      "tsql": "Không hỗ trợ QUALIFY; bắt buộc bọc trong CTE hoặc subquery rồi lọc ở WHERE bên ngoài."
+    },
+    {
+      "topic": "Khung cửa sổ mặc định khi có ORDER BY",
+      "duckdb": "Mặc định là RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW (gộp các dòng đồng giá trị ORDER BY).",
+      "mysql": "Mặc định RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW; dùng ROWS BETWEEN để tính chính xác từng dòng.",
+      "tsql": "Mặc định RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW; ROWS BETWEEN thường nhanh hơn vì tránh spool trên đĩa."
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m6-l2-window-partitions-frames.md",
+  "relatedProblemIds": [
+    "sql-m6-p1-top-department-salaries",
+    "sql-m6-p2-dedup-latest-row-number"
+  ]
+}

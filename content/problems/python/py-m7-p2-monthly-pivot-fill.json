@@ -1,0 +1,147 @@
+{
+  "id": "py-m7-p2-monthly-pivot-fill",
+  "track": "python",
+  "moduleId": "py-m7",
+  "title": "Bảng xoay doanh số theo tháng và danh mục (Pivot Table)",
+  "difficulty": "medium",
+  "tags": [
+    "pandas",
+    "pivot_table",
+    "function_harness"
+  ],
+  "timeLimitMs": 5000,
+  "statementMd": "## Đề bài\n\nViết hàm `monthly_category_pivot(df: pd.DataFrame) -> pd.DataFrame` nhận vào bảng `sales.csv` gồm 3 cột `month`, `category`, `amount`:\n\n1. Tạo bảng pivot với hàng là `month`, cột là `category`, giá trị là tổng `amount`, và điền `fill_value=0.0` cho các ô không có giao dịch.\n2. Sắp xếp các hàng tăng dần theo `month` và các cột danh mục tăng dần theo thứ tự từ điển.\n3. Đưa `month` về thành cột đầu tiên (`reset_index()`) và trả về `DataFrame` phẳng.\n",
+  "starterCode": "import pandas as pd\n\n\ndef monthly_category_pivot(df: pd.DataFrame) -> pd.DataFrame:\n    # TODO: Dung pivot_table voi fill_value=0.0 va sap xep month, category\n    return pd.DataFrame(columns=[\"month\"])\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [
+      "numpy",
+      "pandas"
+    ],
+    "entryFunction": "monthly_category_pivot",
+    "floatTolerance": 0.000001,
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "inputFiles": {
+        "sales.csv": "month,category,amount\n2026-02,books,20\n2026-01,tech,100\n2026-01,tech,50\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "month",
+          "books",
+          "tech"
+        ],
+        "rows": [
+          [
+            "2026-01",
+            0,
+            150
+          ],
+          [
+            "2026-02",
+            20,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "inputFiles": {
+        "sales.csv": "month,category,amount\n2026-01,food,12.5\n2026-01,drink,7.5\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "month",
+          "drink",
+          "food"
+        ],
+        "rows": [
+          [
+            "2026-01",
+            7.5,
+            12.5
+          ]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "inputFiles": {
+        "sales.csv": "month,category,amount\n2026-03,b,10\n2026-01,a,5\n2026-02,c,15\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "month",
+          "a",
+          "b",
+          "c"
+        ],
+        "rows": [
+          [
+            "2026-01",
+            5,
+            0,
+            0
+          ],
+          [
+            "2026-02",
+            0,
+            0,
+            15
+          ],
+          [
+            "2026-03",
+            0,
+            10,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "inputFiles": {
+        "sales.csv": "month,category,amount\n2026-01,x,10\n2026-01,x,20\n2026-02,x,5\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "month",
+          "x"
+        ],
+        "rows": [
+          [
+            "2026-01",
+            30
+          ],
+          [
+            "2026-02",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "inputFiles": {
+        "sales.csv": "month,category,amount\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "month"
+        ],
+        "rows": []
+      }
+    }
+  ]
+}

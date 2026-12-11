@@ -1,0 +1,74 @@
+{
+  "id": "py-m3-p3-json-to-csv-memfs",
+  "track": "python",
+  "moduleId": "py-m3",
+  "title": "Chuyển đổi file JSON sang chuỗi CSV (MEMFS)",
+  "difficulty": "medium",
+  "tags": [
+    "files",
+    "json",
+    "csv",
+    "memfs",
+    "mini-project-adapted",
+    "function_harness"
+  ],
+  "timeLimitMs": 3000,
+  "attributions": [
+    {
+      "label": "Python-World/python-mini-projects (MIT)",
+      "url": "https://github.com/Python-World/python-mini-projects",
+      "license": "MIT"
+    }
+  ],
+  "statementMd": "## Đề bài\n\nViết hàm `convert_json_to_csv(json_path: str) -> str` đọc một file JSON (chứa mảng các đối tượng phẳng `list[dict]`) từ hệ thống file ảo (MEMFS) và trả về chuỗi CSV chuẩn:\n\n1. Nếu mảng JSON rỗng (`[]`), trả về chuỗi rỗng `\"\"`.\n2. Tập tên cột là **hợp của tất cả các khóa** xuất hiện trong mảng, được sắp xếp tăng dần theo thứ tự từ điển.\n3. Dùng `csv.DictWriter` với `restval=\"\"` và `lineterminator=\"\\n\"` để ghi dòng tiêu đề và các dòng dữ liệu; khóa có giá trị `None` cũng được xuất thành chuỗi rỗng `\"\"`.\n4. Trả về toàn bộ chuỗi CSV (bao gồm ký tự xuống dòng cuối).\n",
+  "starterCode": "import csv\nimport io\nimport json\n\n\ndef convert_json_to_csv(json_path: str) -> str:\n    # TODO: Doc file JSON tai json_path va tra ve chuoi CSV\n    return \"\"\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [],
+    "entryFunction": "convert_json_to_csv"
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"json_path\": \"users.json\"}",
+      "inputFiles": {
+        "users.json": "[{\"name\": \"An\", \"age\": 22}, {\"name\": \"Binh\", \"age\": 25}]"
+      },
+      "expectedJson": "age,name\n22,An\n25,Binh\n"
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"json_path\": \"sparse.json\"}",
+      "inputFiles": {
+        "sparse.json": "[{\"id\": 1, \"city\": \"Ha Noi, VN\"}, {\"id\": 2, \"role\": \"analyst\"}]"
+      },
+      "expectedJson": "city,id,role\n\"Ha Noi, VN\",1,\n,2,analyst\n"
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"json_path\": \"empty.json\"}",
+      "inputFiles": {
+        "empty.json": "[]"
+      },
+      "expectedJson": ""
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"json_path\": \"nulls.json\"}",
+      "inputFiles": {
+        "nulls.json": "[{\"a\": 1, \"b\": null}, {\"a\": null, \"b\": \"ok\"}]"
+      },
+      "expectedJson": "a,b\n1,\n,ok\n"
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"json_path\": \"quoted.json\"}",
+      "inputFiles": {
+        "quoted.json": "[{\"k\": \"x\", \"v\": \"say \\\"hi\\\"\"}]"
+      },
+      "expectedJson": "k,v\nx,\"say \"\"hi\"\"\"\n"
+    }
+  ]
+}

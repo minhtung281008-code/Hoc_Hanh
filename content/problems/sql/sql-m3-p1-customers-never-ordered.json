@@ -1,0 +1,75 @@
+{
+  "id": "sql-m3-p1-customers-never-ordered",
+  "track": "sql",
+  "moduleId": "sql-m3",
+  "title": "Tìm khách hàng chưa từng đặt đơn (Anti-Join an toàn với NULL)",
+  "difficulty": "medium",
+  "tags": ["left_join", "anti_join", "not_exists", "null", "northwind-adapted", "query_result"],
+  "timeLimitMs": 3000,
+  "attributions": [
+    {
+      "label": "Microsoft SQL Server Samples (Northwind schema concepts)",
+      "url": "https://github.com/microsoft/sql-server-samples",
+      "license": "MIT"
+    }
+  ],
+  "statementMd": "## Đề bài\n\nCho hai bảng lấy cảm hứng từ lược đồ Northwind:\n- `customers(customer_id VARCHAR, company_name VARCHAR)`\n- `orders(order_id INTEGER, customer_id VARCHAR, order_date DATE)`\n\nViết truy vấn `SELECT` tìm tất cả các khách hàng **chưa từng có đơn hàng nào** trong bảng `orders`.\n\nTrả về 2 cột `(customer_id, company_name)`, sắp xếp theo `customer_id ASC`.\n\n> **Cảnh báo:** Bảng `orders` có thể chứa đơn hàng vãng lai có `customer_id IS NULL`. Truy vấn dùng `WHERE customer_id NOT IN (SELECT customer_id FROM orders)` sẽ nhận `WA`!\n",
+  "starterCode": "SELECT customer_id, company_name\nFROM customers\nORDER BY customer_id ASC;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE customers (customer_id VARCHAR, company_name VARCHAR);\nCREATE TABLE orders (order_id INTEGER, customer_id VARCHAR, order_date DATE);\nINSERT INTO customers VALUES\n  ('ALFKI', 'Alfreds Futterkiste'),\n  ('FISSA', 'FISSA Fabrica'),\n  ('PARIS', 'Paris Specialites');\nINSERT INTO orders VALUES\n  (10248, 'ALFKI', DATE '2025-01-10'),\n  (10249, 'ALFKI', DATE '2025-01-15');",
+      "expectedTable": {
+        "columns": ["customer_id", "company_name"],
+        "rows": [
+          ["FISSA", "FISSA Fabrica"],
+          ["PARIS", "Paris Specialites"]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE customers (customer_id VARCHAR, company_name VARCHAR);\nCREATE TABLE orders (order_id INTEGER, customer_id VARCHAR, order_date DATE);\nINSERT INTO customers VALUES\n  ('ANATR', 'Ana Trujillo'),\n  ('ANTON', 'Antonio Moreno');\nINSERT INTO orders VALUES\n  (10300, 'ANATR', DATE '2025-02-01'),\n  (10301, 'ANTON', DATE '2025-02-02');",
+      "expectedTable": {
+        "columns": ["customer_id", "company_name"],
+        "rows": []
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE customers (customer_id VARCHAR, company_name VARCHAR);\nCREATE TABLE orders (order_id INTEGER, customer_id VARCHAR, order_date DATE);\nINSERT INTO customers VALUES\n  ('C01', 'Alpha Trading'),\n  ('C02', 'Beta Logistics'),\n  ('C03', 'Gamma Retail');\nINSERT INTO orders VALUES\n  (1, 'C01', DATE '2025-03-01'),\n  (2, NULL, DATE '2025-03-02');",
+      "expectedTable": {
+        "columns": ["customer_id", "company_name"],
+        "rows": [
+          ["C02", "Beta Logistics"],
+          ["C03", "Gamma Retail"]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE customers (customer_id VARCHAR, company_name VARCHAR);\nCREATE TABLE orders (order_id INTEGER, customer_id VARCHAR, order_date DATE);\nINSERT INTO customers VALUES ('C10', 'Solo Corp');\nINSERT INTO orders VALUES (9, 'C10', DATE '2025-04-01'), (10, NULL, DATE '2025-04-02');",
+      "expectedTable": {
+        "columns": ["customer_id", "company_name"],
+        "rows": []
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE customers (customer_id VARCHAR, company_name VARCHAR);\nCREATE TABLE orders (order_id INTEGER, customer_id VARCHAR, order_date DATE);\nINSERT INTO customers VALUES ('B2', 'Bravo'), ('A1', 'Apex');",
+      "expectedTable": {
+        "columns": ["customer_id", "company_name"],
+        "rows": [
+          ["A1", "Apex"],
+          ["B2", "Bravo"]
+        ]
+      }
+    }
+  ]
+}

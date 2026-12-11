@@ -1,0 +1,40 @@
+{
+  "id": "sql-m3-l3-subqueries-views",
+  "track": "sql",
+  "moduleId": "sql-m3",
+  "title": "Truy vấn con (Subqueries), EXISTS & Khung nhìn (VIEWS)",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 7080,
+      "endSec": 7440,
+      "label": "01:58–02:04 VIEWS (Khung nhìn ảo)"
+    },
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 7860,
+      "endSec": 8220,
+      "label": "02:11–02:17 Subqueries (Truy vấn lồng nhau)"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Tối ưu hóa Correlated Subquery & EXISTS",
+      "duckdb": "Trình tối ưu tự động khử tương quan (unnesting) hầu hết correlated subquery thành hash semi-join/anti-join.",
+      "mysql": "MySQL 8.0+ tự chuyển đổi nhiều IN/EXISTS thành semi-join; bản 5.7 cũ thường chạy chậm với correlated subquery.",
+      "tsql": "Query Optimizer chuyển tốt EXISTS/NOT EXISTS thành Left Semi/Anti Semi Join; khuyên dùng NOT EXISTS thay vì NOT IN khi cột có thể NULL."
+    }
+  ],
+  "attributions": [
+    {
+      "label": "Microsoft SQL Server Samples (Northwind schema concepts)",
+      "url": "https://github.com/microsoft/sql-server-samples",
+      "license": "MIT"
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m3-l3-subqueries-views.md",
+  "relatedProblemIds": [
+    "sql-m3-p1-customers-never-ordered",
+    "sql-m3-p2-category-revenue-join"
+  ]
+}

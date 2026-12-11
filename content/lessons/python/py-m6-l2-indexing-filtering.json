@@ -1,0 +1,11 @@
+{
+  "id": "py-m6-l2-indexing-filtering",
+  "track": "python",
+  "moduleId": "py-m6",
+  "title": "Truy vấn DataFrame với loc, iloc và Lọc đa điều kiện",
+  "videoRefs": [],
+  "contentMdxPath": "content/lessons/python/py-m6-l2-indexing-filtering.md",
+  "relatedProblemIds": [
+    "py-m6-p4-filter-anomaly-txns"
+  ]
+}

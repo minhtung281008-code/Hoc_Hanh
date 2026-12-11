@@ -1,0 +1,70 @@
+{
+  "id": "sql-m2-p3-check-violation-audit",
+  "track": "sql",
+  "moduleId": "sql-m2",
+  "title": "Kiểm toán vi phạm ràng buộc CHECK (ngày giao & giá trị âm)",
+  "difficulty": "medium",
+  "tags": ["check", "constraints", "data_quality", "null", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng `raw_shipments(shipment_id INTEGER, order_date DATE, ship_date DATE, unit_price DOUBLE, quantity INTEGER)` chưa gắn ràng buộc `CHECK`.\n\nMột bản ghi bị coi là **vi phạm quy tắc `CHECK`** nếu thỏa mãn **ít nhất một** trong các lỗi sau:\n- `unit_price IS NULL` hoặc `unit_price <= 0`\n- `quantity IS NULL` hoặc `quantity <= 0`\n- `order_date IS NULL`\n- `ship_date IS NOT NULL AND order_date IS NOT NULL AND ship_date < order_date` (giao trước ngày đặt)\n\nViết truy vấn `SELECT` liệt kê tất cả các bản ghi vi phạm gồm 5 cột `(shipment_id, order_date, ship_date, unit_price, quantity)`, sắp xếp theo `shipment_id ASC`.\n",
+  "starterCode": "SELECT shipment_id, order_date, ship_date, unit_price, quantity\nFROM raw_shipments\nORDER BY shipment_id ASC;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE raw_shipments (shipment_id INTEGER, order_date DATE, ship_date DATE, unit_price DOUBLE, quantity INTEGER);\nINSERT INTO raw_shipments VALUES\n  (1, DATE '2025-03-01', DATE '2025-03-03', 25.0, 2),\n  (2, DATE '2025-03-05', DATE '2025-03-04', 25.0, 2),\n  (3, DATE '2025-03-02', NULL, -10.0, 1),\n  (4, DATE '2025-03-02', NULL, 15.0, 0);",
+      "expectedTable": {
+        "columns": ["shipment_id", "order_date", "ship_date", "unit_price", "quantity"],
+        "rows": [
+          [2, "2025-03-05", "2025-03-04", 25.0, 2],
+          [3, "2025-03-02", null, -10.0, 1],
+          [4, "2025-03-02", null, 15.0, 0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE raw_shipments (shipment_id INTEGER, order_date DATE, ship_date DATE, unit_price DOUBLE, quantity INTEGER);\nINSERT INTO raw_shipments VALUES\n  (10, DATE '2025-05-01', DATE '2025-05-01', 100.0, 1),\n  (11, DATE '2025-05-02', NULL, 50.0, 3);",
+      "expectedTable": {
+        "columns": ["shipment_id", "order_date", "ship_date", "unit_price", "quantity"],
+        "rows": []
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE raw_shipments (shipment_id INTEGER, order_date DATE, ship_date DATE, unit_price DOUBLE, quantity INTEGER);\nINSERT INTO raw_shipments VALUES\n  (1, NULL, DATE '2025-01-10', 10.0, 1),\n  (2, DATE '2025-01-10', DATE '2025-01-11', NULL, 1),\n  (3, DATE '2025-01-10', DATE '2025-01-11', 10.0, NULL),\n  (4, DATE '2025-01-10', DATE '2025-01-10', 0.0, 5),\n  (5, DATE '2025-01-10', DATE '2025-01-12', 12.5, 2);",
+      "expectedTable": {
+        "columns": ["shipment_id", "order_date", "ship_date", "unit_price", "quantity"],
+        "rows": [
+          [1, null, "2025-01-10", 10.0, 1],
+          [2, "2025-01-10", "2025-01-11", null, 1],
+          [3, "2025-01-10", "2025-01-11", 10.0, null],
+          [4, "2025-01-10", "2025-01-10", 0.0, 5]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE raw_shipments (shipment_id INTEGER, order_date DATE, ship_date DATE, unit_price DOUBLE, quantity INTEGER);\nINSERT INTO raw_shipments VALUES\n  (1, DATE '2025-02-10', DATE '2025-02-09', 10.0, -2);",
+      "expectedTable": {
+        "columns": ["shipment_id", "order_date", "ship_date", "unit_price", "quantity"],
+        "rows": [
+          [1, "2025-02-10", "2025-02-09", 10.0, -2]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE raw_shipments (shipment_id INTEGER, order_date DATE, ship_date DATE, unit_price DOUBLE, quantity INTEGER);",
+      "expectedTable": {
+        "columns": ["shipment_id", "order_date", "ship_date", "unit_price", "quantity"],
+        "rows": []
+      }
+    }
+  ]
+}

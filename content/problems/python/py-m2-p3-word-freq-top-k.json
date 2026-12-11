@@ -1,0 +1,82 @@
+{
+  "id": "py-m2-p3-word-freq-top-k",
+  "track": "python",
+  "moduleId": "py-m2",
+  "title": "Thống kê Top-K từ xuất hiện nhiều nhất",
+  "difficulty": "easy",
+  "tags": [
+    "dict",
+    "sorting",
+    "strings",
+    "function_harness"
+  ],
+  "timeLimitMs": 2500,
+  "statementMd": "## Đề bài\n\nViết hàm `top_k_words(text: str, k: int) -> list[list]`:\n\n1. Trích xuất toàn bộ các từ chỉ gồm chữ cái ASCII (`[a-zA-Z]+`) và chuyển về chữ thường.\n2. Đếm tần suất xuất hiện của từng từ bằng `dict`.\n3. Sắp xếp các từ theo **tần suất giảm dần**; nếu cùng tần suất thì sắp xếp **tăng dần theo thứ tự từ điển**.\n4. Trả về tối đa `k` phần tử đầu tiên dưới dạng danh sách các cặp `[word, count]` (nếu `k <= 0` hoặc không có từ nào, trả về `[]`).\n",
+  "starterCode": "def top_k_words(text: str, k: int):\n    # TODO: Dem tan suat tu va tra ve top k cap [word, count]\n    return []\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [],
+    "entryFunction": "top_k_words",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"text\": \"Python, data! python & SQL; data, python.\", \"k\": 2}",
+      "expectedJson": [
+        [
+          "python",
+          3
+        ],
+        [
+          "data",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"text\": \"beta alpha gamma alpha beta\", \"k\": 3}",
+      "expectedJson": [
+        [
+          "alpha",
+          2
+        ],
+        [
+          "beta",
+          2
+        ],
+        [
+          "gamma",
+          1
+        ]
+      ]
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"text\": \"12345 !!! ---\", \"k\": 5}",
+      "expectedJson": []
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"text\": \"cat dog bird\", \"k\": 0}",
+      "expectedJson": []
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"text\": \"Zebra apple Mango apple zebra mango\", \"k\": 2}",
+      "expectedJson": [
+        [
+          "apple",
+          2
+        ],
+        [
+          "mango",
+          2
+        ]
+      ]
+    }
+  ]
+}

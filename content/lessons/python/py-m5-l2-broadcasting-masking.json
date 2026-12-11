@@ -1,0 +1,12 @@
+{
+  "id": "py-m5-l2-broadcasting-masking",
+  "track": "python",
+  "moduleId": "py-m5",
+  "title": "NumPy Broadcasting, Boolean Masking và Lọc Ngoại lai IQR",
+  "videoRefs": [],
+  "contentMdxPath": "content/lessons/python/py-m5-l2-broadcasting-masking.md",
+  "relatedProblemIds": [
+    "py-m5-p2-iqr-outlier-mask",
+    "py-m5-p3-broadcast-distance-matrix"
+  ]
+}

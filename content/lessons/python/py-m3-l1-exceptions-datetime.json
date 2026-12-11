@@ -1,0 +1,24 @@
+{
+  "id": "py-m3-l1-exceptions-datetime",
+  "track": "python",
+  "moduleId": "py-m3",
+  "title": "Xử lý ngoại lệ (try/except) và Ngày giờ (datetime)",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 29640,
+      "endSec": 30360,
+      "label": "08:14–08:26 Xử lý ngoại lệ với try, except, else, finally"
+    },
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 31680,
+      "endSec": 32400,
+      "label": "08:48–09:00 Làm việc với module datetime và timedelta"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m3-l1-exceptions-datetime.md",
+  "relatedProblemIds": [
+    "py-m3-p1-safe-date-diff"
+  ]
+}

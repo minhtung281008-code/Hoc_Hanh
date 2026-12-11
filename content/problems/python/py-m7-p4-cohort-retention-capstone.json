@@ -1,0 +1,178 @@
+{
+  "id": "py-m7-p4-cohort-retention-capstone",
+  "track": "python",
+  "moduleId": "py-m7",
+  "title": "Mini-Capstone EDA: Phân tích Giữ chân Khách hàng theo Cohort",
+  "difficulty": "challenge",
+  "tags": [
+    "pandas",
+    "capstone",
+    "cohort",
+    "memfs",
+    "function_harness"
+  ],
+  "timeLimitMs": 5000,
+  "statementMd": "## Đề bài\n\nViết hàm `compute_cohort_retention(users_path: str, orders_path: str) -> pd.DataFrame` đọc hai file CSV từ MEMFS:\n- `users.csv`: cột `user_id`, `signup_date` (`YYYY-MM-DD`)\n- `orders.csv`: cột `order_id`, `user_id`, `order_date` (`YYYY-MM-DD`), `status`\n\nQuy trình phân tích:\n1. Tính `cohort_month` (chuỗi `YYYY-MM`) cho từng người dùng từ `signup_date`, và tính `cohort_size` = tổng số `user_id` duy nhất thuộc mỗi `cohort_month`.\n2. Chỉ giữ các đơn hàng có `status` (chuẩn hóa `.strip().lower()`) bằng `\"completed\"` và ghép với bảng người dùng theo `user_id` (`inner`).\n3. Tính `month_offset = (order_year - cohort_year) * 12 + (order_month - cohort_month)` và loại bỏ các dòng có `month_offset < 0`.\n4. Nhóm theo `[\"cohort_month\", \"month_offset\"]` tính `active_users` = số `user_id` duy nhất (`nunique`), ghép thêm `cohort_size`, và tính `retention_rate = round(active_users / cohort_size, 4)`.\n5. Sắp xếp tăng dần theo `[\"cohort_month\", \"month_offset\"]` và trả về `DataFrame` gồm 5 cột: `[\"cohort_month\", \"month_offset\", \"active_users\", \"cohort_size\", \"retention_rate\"]`.\n",
+  "starterCode": "import pandas as pd\n\n\ndef compute_cohort_retention(users_path: str, orders_path: str) -> pd.DataFrame:\n    # TODO: Doc users_path, orders_path va tinh bang giu chan theo cohort\n    return pd.DataFrame(columns=[\"cohort_month\", \"month_offset\", \"active_users\", \"cohort_size\", \"retention_rate\"])\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [
+      "numpy",
+      "pandas"
+    ],
+    "entryFunction": "compute_cohort_retention",
+    "floatTolerance": 0.000001,
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"users_path\": \"users.csv\", \"orders_path\": \"orders.csv\"}",
+      "inputFiles": {
+        "users.csv": "user_id,signup_date\nU1,2026-01-05\nU2,2026-01-12\nU3,2026-02-01\n",
+        "orders.csv": "order_id,user_id,order_date,status\nO1,U1,2026-01-10,completed\nO2,U1,2026-01-20,completed\nO3,U1,2026-02-05,completed\nO4,U2,2026-01-15,cancelled\nO5,U3,2026-02-10,completed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "cohort_month",
+          "month_offset",
+          "active_users",
+          "cohort_size",
+          "retention_rate"
+        ],
+        "rows": [
+          [
+            "2026-01",
+            0,
+            1,
+            2,
+            0.5
+          ],
+          [
+            "2026-01",
+            1,
+            1,
+            2,
+            0.5
+          ],
+          [
+            "2026-02",
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"users_path\": \"users.csv\", \"orders_path\": \"orders.csv\"}",
+      "inputFiles": {
+        "users.csv": "user_id,signup_date\nU1,2025-12-10\nU2,2025-12-20\n",
+        "orders.csv": "order_id,user_id,order_date,status\nO1,U1,2025-12-15,completed\nO2,U2,2026-01-03,completed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "cohort_month",
+          "month_offset",
+          "active_users",
+          "cohort_size",
+          "retention_rate"
+        ],
+        "rows": [
+          [
+            "2025-12",
+            0,
+            1,
+            2,
+            0.5
+          ],
+          [
+            "2025-12",
+            1,
+            1,
+            2,
+            0.5
+          ]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"users_path\": \"users.csv\", \"orders_path\": \"orders.csv\"}",
+      "inputFiles": {
+        "users.csv": "user_id,signup_date\nU1,2026-03-10\n",
+        "orders.csv": "order_id,user_id,order_date,status\nO1,U1,2026-02-01,completed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "cohort_month",
+          "month_offset",
+          "active_users",
+          "cohort_size",
+          "retention_rate"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"users_path\": \"users.csv\", \"orders_path\": \"orders.csv\"}",
+      "inputFiles": {
+        "users.csv": "user_id,signup_date\nU1,2026-01-01\nU2,2026-01-02\nU3,2026-01-03\n",
+        "orders.csv": "order_id,user_id,order_date,status\nO1,U1,2026-01-05,completed\nO2,U2,2026-01-06,completed\nO3,U3,2026-03-01,completed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "cohort_month",
+          "month_offset",
+          "active_users",
+          "cohort_size",
+          "retention_rate"
+        ],
+        "rows": [
+          [
+            "2026-01",
+            0,
+            2,
+            3,
+            0.6667
+          ],
+          [
+            "2026-01",
+            2,
+            1,
+            3,
+            0.3333
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"users_path\": \"users.csv\", \"orders_path\": \"orders.csv\"}",
+      "inputFiles": {
+        "users.csv": "user_id,signup_date\nU1,2026-04-01\n",
+        "orders.csv": "order_id,user_id,order_date,status\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "cohort_month",
+          "month_offset",
+          "active_users",
+          "cohort_size",
+          "retention_rate"
+        ],
+        "rows": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "py-m3-p4-text-stats-memfs",
+  "track": "python",
+  "moduleId": "py-m3",
+  "title": "Thống kê dòng, từ và ký tự từ file văn bản (MEMFS)",
+  "difficulty": "easy",
+  "tags": [
+    "files",
+    "text",
+    "memfs",
+    "mini-project-adapted",
+    "function_harness"
+  ],
+  "timeLimitMs": 3000,
+  "attributions": [
+    {
+      "label": "Python-World/python-mini-projects (MIT)",
+      "url": "https://github.com/Python-World/python-mini-projects",
+      "license": "MIT"
+    }
+  ],
+  "statementMd": "## Đề bài\n\nViết hàm `analyze_text_file(txt_path: str) -> dict` đọc file văn bản UTF-8 tại `txt_path` (MEMFS) và trả về thống kê gồm 4 khóa:\n\n- `\"lines\"`: tổng số dòng (`len(text.splitlines())`, bằng `0` nếu file rỗng).\n- `\"non_empty_lines\"`: số dòng còn ít nhất 1 ký tự sau khi `.strip()`.\n- `\"words\"`: tổng số từ tách theo khoảng trắng (`len(text.split())`).\n- `\"chars\"`: tổng số ký tự sau khi loại bỏ `\\r` (`len(text.replace(\"\\r\", \"\"))`).\n",
+  "starterCode": "def analyze_text_file(txt_path: str) -> dict:\n    # TODO: Doc file tai txt_path va tra ve dict thong ke\n    return {\"lines\": 0, \"non_empty_lines\": 0, \"words\": 0, \"chars\": 0}\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [],
+    "entryFunction": "analyze_text_file"
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"txt_path\": \"note.txt\"}",
+      "inputFiles": {
+        "note.txt": "Hello Python\n\nData Science 101\n"
+      },
+      "expectedJson": {
+        "lines": 3,
+        "non_empty_lines": 2,
+        "words": 5,
+        "chars": 31
+      }
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"txt_path\": \"empty.txt\"}",
+      "inputFiles": {
+        "empty.txt": ""
+      },
+      "expectedJson": {
+        "lines": 0,
+        "non_empty_lines": 0,
+        "words": 0,
+        "chars": 0
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"txt_path\": \"crlf.txt\"}",
+      "inputFiles": {
+        "crlf.txt": "line one\r\n   \r\nline two"
+      },
+      "expectedJson": {
+        "lines": 3,
+        "non_empty_lines": 2,
+        "words": 4,
+        "chars": 21
+      }
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"txt_path\": \"spaces.txt\"}",
+      "inputFiles": {
+        "spaces.txt": "   \n\t\n"
+      },
+      "expectedJson": {
+        "lines": 2,
+        "non_empty_lines": 0,
+        "words": 0,
+        "chars": 6
+      }
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"txt_path\": \"single.txt\"}",
+      "inputFiles": {
+        "single.txt": "alpha beta gamma"
+      },
+      "expectedJson": {
+        "lines": 1,
+        "non_empty_lines": 1,
+        "words": 3,
+        "chars": 16
+      }
+    }
+  ]
+}

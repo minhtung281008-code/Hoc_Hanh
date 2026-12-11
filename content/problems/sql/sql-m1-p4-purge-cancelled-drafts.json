@@ -1,0 +1,71 @@
+{
+  "id": "sql-m1-p4-purge-cancelled-drafts",
+  "track": "sql",
+  "moduleId": "sql-m1",
+  "title": "Dọn dẹp đơn nháp bị hủy bằng DELETE",
+  "difficulty": "easy",
+  "tags": ["delete", "mutation_check", "where", "crud"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng `draft_orders(id INTEGER, status VARCHAR, total_amount DOUBLE, created_year INTEGER)`.\n\nViết câu lệnh `DELETE` xóa khỏi bảng `draft_orders` tất cả các bản ghi thỏa mãn **một trong hai điều kiện sau**:\n- `status = 'cancelled'`\n- HOẶC (`status = 'draft'` VÀ `created_year < 2024`)\n\nCác bản ghi khác (bao gồm các dòng có `status IS NULL` hoặc `status = 'draft'` từ năm `2024` trở đi) phải được **giữ nguyên**.\n\nHệ thống chấm bằng `mutation_check`: chạy câu lệnh `DELETE` của bạn rồi kiểm tra toàn bộ các dòng còn lại theo `id ASC`.\n",
+  "starterCode": "-- TODO: Xoa cac ban ghi cancelled hoac draft truoc nam 2024\nDELETE FROM draft_orders WHERE 1 = 0;\n",
+  "sqlConfig": {
+    "gradingMode": "mutation_check",
+    "orderSensitive": true,
+    "verifyQuery": "SELECT id, status, total_amount, created_year FROM draft_orders ORDER BY id ASC;"
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE draft_orders (id INTEGER, status VARCHAR, total_amount DOUBLE, created_year INTEGER);\nINSERT INTO draft_orders VALUES\n  (1, 'paid', 120.0, 2022),\n  (2, 'cancelled', 50.0, 2025),\n  (3, 'draft', 80.0, 2023),\n  (4, 'draft', 90.0, 2024);",
+      "expectedTable": {
+        "columns": ["id", "status", "total_amount", "created_year"],
+        "rows": [
+          [1, "paid", 120.0, 2022],
+          [4, "draft", 90.0, 2024]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE draft_orders (id INTEGER, status VARCHAR, total_amount DOUBLE, created_year INTEGER);\nINSERT INTO draft_orders VALUES\n  (1, 'draft', 10.0, 2020),\n  (2, 'cancelled', 0.0, 2024),\n  (3, 'pending', 40.0, 2021);",
+      "expectedTable": {
+        "columns": ["id", "status", "total_amount", "created_year"],
+        "rows": [
+          [3, "pending", 40.0, 2021]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE draft_orders (id INTEGER, status VARCHAR, total_amount DOUBLE, created_year INTEGER);\nINSERT INTO draft_orders VALUES\n  (1, NULL, 100.0, 2020),\n  (2, 'draft', 50.0, NULL),\n  (3, 'cancelled', NULL, NULL),\n  (4, 'draft', 70.0, 2023);",
+      "expectedTable": {
+        "columns": ["id", "status", "total_amount", "created_year"],
+        "rows": [
+          [1, null, 100.0, 2020],
+          [2, "draft", 50.0, null]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE draft_orders (id INTEGER, status VARCHAR, total_amount DOUBLE, created_year INTEGER);\nINSERT INTO draft_orders VALUES\n  (1, 'cancelled', 10.0, 2025),\n  (2, 'draft', 20.0, 2021);",
+      "expectedTable": {
+        "columns": ["id", "status", "total_amount", "created_year"],
+        "rows": []
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE draft_orders (id INTEGER, status VARCHAR, total_amount DOUBLE, created_year INTEGER);\nINSERT INTO draft_orders VALUES\n  (1, 'paid', 300.0, 2023),\n  (2, 'draft', 150.0, 2024);",
+      "expectedTable": {
+        "columns": ["id", "status", "total_amount", "created_year"],
+        "rows": [
+          [1, "paid", 300.0, 2023],
+          [2, "draft", 150.0, 2024]
+        ]
+      }
+    }
+  ]
+}

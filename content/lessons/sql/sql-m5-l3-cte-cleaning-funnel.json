@@ -1,0 +1,20 @@
+{
+  "id": "sql-m5-l3-cte-cleaning-funnel",
+  "track": "sql",
+  "moduleId": "sql-m5",
+  "title": "Xây dựng Pipeline Làm sạch & Phễu Chuyển đổi (Conversion Funnel) bằng CTE",
+  "videoRefs": [],
+  "dialectNotes": [
+    {
+      "topic": "Bảo vệ phép chia cho 0 bằng NULLIF",
+      "duckdb": "x / NULLIF(denom, 0) trả về NULL an toàn; lưu ý DuckDB trả Infinity nếu chia DOUBLE cho 0 không qua NULLIF.",
+      "mysql": "Chia cho 0 mặc định trả NULL (trừ chế độ ERROR_FOR_DIVISION_BY_ZERO), nhưng vẫn nên bọc NULLIF để chuẩn hóa.",
+      "tsql": "Chia cho 0 ném lỗi runtime 'Divide by zero error encountered'; bắt buộc dùng NULLIF(denom, 0)."
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m5-l3-cte-cleaning-funnel.md",
+  "relatedProblemIds": [
+    "sql-m5-p2-clean-then-aggregate-cte",
+    "sql-m5-p4-funnel-conversion-stages"
+  ]
+}

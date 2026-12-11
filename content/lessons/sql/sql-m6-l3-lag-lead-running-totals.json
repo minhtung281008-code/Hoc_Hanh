@@ -1,0 +1,20 @@
+{
+  "id": "sql-m6-l3-lag-lead-running-totals",
+  "track": "sql",
+  "moduleId": "sql-m6",
+  "title": "Phân tích Chuỗi thời gian với LAG / LEAD & Tổng lũy kế Pareto",
+  "videoRefs": [],
+  "dialectNotes": [
+    {
+      "topic": "Hàm LAG / LEAD với tham số mặc định và NULL",
+      "duckdb": "Hỗ trợ chuẩn LAG(col, offset, default_val) OVER (...), hỗ trợ cả IGNORE NULLS.",
+      "mysql": "Hỗ trợ LAG(col, offset, default_val) OVER (...) từ MySQL 8.0+; chưa hỗ trợ IGNORE NULLS.",
+      "tsql": "Hỗ trợ LAG(col, offset, default_val) OVER (...) từ SQL Server 2012+; hỗ trợ IGNORE NULLS từ SQL Server 2022+."
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m6-l3-lag-lead-running-totals.md",
+  "relatedProblemIds": [
+    "sql-m6-p3-mom-revenue-growth-lag",
+    "sql-m6-p4-running-total-pareto"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "py-m1-p4-match-grade-classifier",
+  "track": "python",
+  "moduleId": "py-m1",
+  "title": "Phân loại điểm chữ bằng match-case",
+  "difficulty": "easy",
+  "tags": [
+    "conditionals",
+    "match-case",
+    "stdin_stdout"
+  ],
+  "timeLimitMs": 2000,
+  "statementMd": "## Đề bài\n\nViết chương trình đọc một số nguyên `score` từ `stdin` và dùng cấu trúc **`match-case`** để phân loại thang điểm:\n\n- Nếu `score < 0` hoặc `score > 100`: in `INVALID`\n- `90 <= score <= 100`: in `A`\n- `80 <= score <= 89`: in `B`\n- `70 <= score <= 79`: in `C`\n- `60 <= score <= 69`: in `D`\n- `0 <= score <= 59`: in `F`\n\n### Đầu vào\n- Một số nguyên `score`.\n\n### Đầu ra\n- Một trong các nhãn `A`, `B`, `C`, `D`, `F`, hoặc `INVALID`.\n",
+  "starterCode": "score = int(input().strip())\n# TODO: Dung match-case de phan loai diem\nprint(\"INVALID\")\n",
+  "pythonConfig": {
+    "gradingMode": "stdin_stdout",
+    "requiredPackages": []
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "95\n",
+      "expectedStdout": "A\n"
+    },
+    {
+      "id": "s2",
+      "stdin": "105\n",
+      "expectedStdout": "INVALID\n"
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "-1\n",
+      "expectedStdout": "INVALID\n"
+    },
+    {
+      "id": "h2",
+      "stdin": "80\n",
+      "expectedStdout": "B\n"
+    },
+    {
+      "id": "h3",
+      "stdin": "60\n",
+      "expectedStdout": "D\n"
+    },
+    {
+      "id": "h4",
+      "stdin": "0\n",
+      "expectedStdout": "F\n"
+    }
+  ]
+}

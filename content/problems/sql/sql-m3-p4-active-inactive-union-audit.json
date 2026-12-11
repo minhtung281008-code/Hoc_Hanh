@@ -1,0 +1,79 @@
+{
+  "id": "sql-m3-p4-active-inactive-union-audit",
+  "track": "sql",
+  "moduleId": "sql-m3",
+  "title": "Hợp nhất danh bạ nhà cung cấp đang hoạt động & lưu trữ (UNION ALL)",
+  "difficulty": "easy",
+  "tags": ["union", "union_all", "northwind-adapted", "query_result"],
+  "timeLimitMs": 3000,
+  "attributions": [
+    {
+      "label": "Microsoft SQL Server Samples (Northwind schema concepts)",
+      "url": "https://github.com/microsoft/sql-server-samples",
+      "license": "MIT"
+    }
+  ],
+  "statementMd": "## Đề bài\n\nCho hai bảng nhà cung cấp lấy cảm hứng từ lược đồ Northwind:\n- `active_suppliers(supplier_id INTEGER, company_name VARCHAR, country VARCHAR)`\n- `archived_suppliers(supplier_id INTEGER, company_name VARCHAR, country VARCHAR)`\n\nViết truy vấn `SELECT` hợp nhất danh sách nhà cung cấp từ cả hai bảng (loại bỏ các bản ghi có `company_name IS NULL`), gắn thêm cột `status` nhận giá trị `'active'` cho nguồn `active_suppliers` và `'archived'` cho nguồn `archived_suppliers`.\n\nNếu cùng một `supplier_id` xuất hiện ở cả hai bảng (lỗi đồng bộ), cần **giữ cả hai dòng** với hai nhãn `status` khác nhau để phục vụ kiểm toán.\n\nTrả về 4 cột `(supplier_id, company_name, country, status)`, sắp xếp theo `supplier_id ASC, status ASC`.\n",
+  "starterCode": "SELECT supplier_id, company_name, country, 'active' AS status\nFROM active_suppliers\nORDER BY supplier_id ASC;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE active_suppliers (supplier_id INTEGER, company_name VARCHAR, country VARCHAR);\nCREATE TABLE archived_suppliers (supplier_id INTEGER, company_name VARCHAR, country VARCHAR);\nINSERT INTO active_suppliers VALUES\n  (1, 'Exotic Liquids', 'UK'),\n  (2, 'New Orleans Cajun', 'USA');\nINSERT INTO archived_suppliers VALUES\n  (3, 'Tokyo Traders', 'Japan'),\n  (2, 'New Orleans Cajun', 'USA');",
+      "expectedTable": {
+        "columns": ["supplier_id", "company_name", "country", "status"],
+        "rows": [
+          [1, "Exotic Liquids", "UK", "active"],
+          [2, "New Orleans Cajun", "USA", "active"],
+          [2, "New Orleans Cajun", "USA", "archived"],
+          [3, "Tokyo Traders", "Japan", "archived"]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE active_suppliers (supplier_id INTEGER, company_name VARCHAR, country VARCHAR);\nCREATE TABLE archived_suppliers (supplier_id INTEGER, company_name VARCHAR, country VARCHAR);\nINSERT INTO active_suppliers VALUES (10, 'Pavlova', 'Australia'), (11, NULL, 'UK');\nINSERT INTO archived_suppliers VALUES (5, 'Mayumi', 'Japan');",
+      "expectedTable": {
+        "columns": ["supplier_id", "company_name", "country", "status"],
+        "rows": [
+          [5, "Mayumi", "Japan", "archived"],
+          [10, "Pavlova", "Australia", "active"]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE active_suppliers (supplier_id INTEGER, company_name VARCHAR, country VARCHAR);\nCREATE TABLE archived_suppliers (supplier_id INTEGER, company_name VARCHAR, country VARCHAR);\nINSERT INTO active_suppliers VALUES (1, 'Alpha', NULL);\nINSERT INTO archived_suppliers VALUES (2, NULL, 'France'), (1, 'Alpha Old', 'Germany');",
+      "expectedTable": {
+        "columns": ["supplier_id", "company_name", "country", "status"],
+        "rows": [
+          [1, "Alpha", null, "active"],
+          [1, "Alpha Old", "Germany", "archived"]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE active_suppliers (supplier_id INTEGER, company_name VARCHAR, country VARCHAR);\nCREATE TABLE archived_suppliers (supplier_id INTEGER, company_name VARCHAR, country VARCHAR);\nINSERT INTO archived_suppliers VALUES (7, 'Legacy Co', 'Italy');",
+      "expectedTable": {
+        "columns": ["supplier_id", "company_name", "country", "status"],
+        "rows": [
+          [7, "Legacy Co", "Italy", "archived"]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE active_suppliers (supplier_id INTEGER, company_name VARCHAR, country VARCHAR);\nCREATE TABLE archived_suppliers (supplier_id INTEGER, company_name VARCHAR, country VARCHAR);",
+      "expectedTable": {
+        "columns": ["supplier_id", "company_name", "country", "status"],
+        "rows": []
+      }
+    }
+  ]
+}

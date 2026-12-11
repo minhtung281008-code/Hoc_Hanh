@@ -1,0 +1,117 @@
+{
+  "id": "py-m5-p4-feature-corr-summary",
+  "track": "python",
+  "moduleId": "py-m5",
+  "title": "Tóm tắt Mean, Std và Tương quan Pearson an toàn NaN",
+  "difficulty": "challenge",
+  "tags": [
+    "numpy",
+    "statistics",
+    "correlation",
+    "nan",
+    "function_harness"
+  ],
+  "timeLimitMs": 4000,
+  "statementMd": "## Đề bài\n\nViết hàm `feature_corr_summary(X, y)` nhận vào ma trận đặc trưng `X` kích thước `(N, M)` và vector mục tiêu `y` kích thước `(N,)` (có thể chứa `None`/`NaN` và cột hằng số):\n\nVới từng cột đặc trưng `j` ($0 \\le j < M$):\n1. `means[j]`: trung bình các giá trị hữu hạn của cột `j` (nếu cả cột là `NaN`, trả về `None`).\n2. `stds[j]`: độ lệch chuẩn tổng thể (`ddof=0`) của các giá trị hữu hạn ở cột `j` (nếu cả cột là `NaN`, trả về `None`).\n3. `corrs[j]`: hệ số tương quan Pearson giữa cột `j` và `y` tính trên các dòng mà **cả hai cùng hữu hạn**. Nếu số cặp hợp lệ `< 2`, hoặc độ lệch chuẩn của `x_valid` bằng `0`, hoặc độ lệch chuẩn của `y_valid` bằng `0`, trả về `None`.\n\nTrả về `dict` có đúng 3 khóa: `{\"means\": [...], \"stds\": [...], \"corrs\": [...]}`.\n",
+  "starterCode": "import numpy as np\n\n\ndef feature_corr_summary(X, y):\n    # TODO: Tinh means, stds (ddof=0) va he so tuong quan Pearson an toan NaN\n    return {\"means\": [], \"stds\": [], \"corrs\": []}\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [
+      "numpy"
+    ],
+    "entryFunction": "feature_corr_summary",
+    "floatTolerance": 0.000001,
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"X\": [[1, 5], [2, 5], [3, 5], [4, 5]], \"y\": [2, 4, 6, 8]}",
+      "expectedJson": {
+        "means": [
+          2.5,
+          5
+        ],
+        "stds": [
+          1.118033988749895,
+          0
+        ],
+        "corrs": [
+          1,
+          null
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"X\": [[1, 10], [2, null], [3, 30], [null, 40]], \"y\": [10, 20, 30, 40]}",
+      "expectedJson": {
+        "means": [
+          2,
+          26.666666666666668
+        ],
+        "stds": [
+          0.816496580927726,
+          12.472191289246473
+        ],
+        "corrs": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"X\": [[1, null], [2, null], [3, null]], \"y\": [3, 2, 1]}",
+      "expectedJson": {
+        "means": [
+          2,
+          null
+        ],
+        "stds": [
+          0.816496580927726,
+          null
+        ],
+        "corrs": [
+          -1,
+          null
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"X\": [[1], [2], [3]], \"y\": [5, 5, 5]}",
+      "expectedJson": {
+        "means": [
+          2
+        ],
+        "stds": [
+          0.816496580927726
+        ],
+        "corrs": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"X\": [[1, 4], [null, 2], [3, null]], \"y\": [10, 20, null]}",
+      "expectedJson": {
+        "means": [
+          2,
+          3
+        ],
+        "stds": [
+          1,
+          1
+        ],
+        "corrs": [
+          null,
+          -1
+        ]
+      }
+    }
+  ]
+}

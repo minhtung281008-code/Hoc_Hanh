@@ -1,0 +1,67 @@
+{
+  "id": "sql-m5-p3-above-category-avg",
+  "track": "sql",
+  "moduleId": "sql-m5",
+  "title": "Tìm sản phẩm có giá vượt mức trung bình danh mục (CTE + JOIN)",
+  "difficulty": "medium",
+  "tags": ["cte", "join", "group_by", "avg", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng sản phẩm `products(product_id INTEGER, product_name VARCHAR, category VARCHAR, price DOUBLE)`.\n\nViết truy vấn dùng **CTE** tính giá trung bình (`category_avg`) của từng danh mục `category` (bỏ qua sản phẩm có `price IS NULL`), sau đó trả về tất cả các sản phẩm có giá **cao hơn hẳn** (`price > category_avg`) mức trung bình của danh mục chứa nó.\n\nLàm tròn `category_avg` đến 2 chữ số thập phân (`ROUND(category_avg, 2)`). Trả về 5 cột `(product_id, product_name, category, price, category_avg)`, sắp xếp theo `category ASC, price DESC, product_id ASC`.\n",
+  "starterCode": "SELECT product_id, product_name, category, price, price AS category_avg\nFROM products\nLIMIT 0;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true,
+    "floatTolerance": 0.0001
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE products (product_id INTEGER, product_name VARCHAR, category VARCHAR, price DOUBLE);\nINSERT INTO products VALUES\n  (1, 'Pen', 'Office', 2.0),\n  (2, 'Desk', 'Office', 100.0),\n  (3, 'Lamp', 'Office', 48.0),\n  (4, 'Mouse', 'Tech', 30.0),\n  (5, 'Monitor', 'Tech', 210.0);",
+      "expectedTable": {
+        "columns": ["product_id", "product_name", "category", "price", "category_avg"],
+        "rows": [
+          [2, "Desk", "Office", 100.0, 50.0],
+          [5, "Monitor", "Tech", 210.0, 120.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE products (product_id INTEGER, product_name VARCHAR, category VARCHAR, price DOUBLE);\nINSERT INTO products VALUES\n  (1, 'A', 'Books', 20.0),\n  (2, 'B', 'Books', 20.0);",
+      "expectedTable": {
+        "columns": ["product_id", "product_name", "category", "price", "category_avg"],
+        "rows": []
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE products (product_id INTEGER, product_name VARCHAR, category VARCHAR, price DOUBLE);\nINSERT INTO products VALUES\n  (1, 'P1', 'CatA', 10.0),\n  (2, 'P2', 'CatA', 20.0),\n  (3, 'P3', 'CatA', 30.0),\n  (4, 'P4', 'CatA', NULL),\n  (5, 'P5', 'CatB', 50.0),\n  (6, 'P6', 'CatB', 100.0),\n  (7, 'P7', 'CatB', 100.0);",
+      "expectedTable": {
+        "columns": ["product_id", "product_name", "category", "price", "category_avg"],
+        "rows": [
+          [3, "P3", "CatA", 30.0, 20.0],
+          [6, "P6", "CatB", 100.0, 83.33],
+          [7, "P7", "CatB", 100.0, 83.33]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE products (product_id INTEGER, product_name VARCHAR, category VARCHAR, price DOUBLE);\nINSERT INTO products VALUES (1, 'Solo', 'Single', 99.0);",
+      "expectedTable": {
+        "columns": ["product_id", "product_name", "category", "price", "category_avg"],
+        "rows": []
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE products (product_id INTEGER, product_name VARCHAR, category VARCHAR, price DOUBLE);",
+      "expectedTable": {
+        "columns": ["product_id", "product_name", "category", "price", "category_avg"],
+        "rows": []
+      }
+    }
+  ]
+}

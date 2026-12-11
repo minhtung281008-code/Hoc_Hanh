@@ -1,0 +1,182 @@
+{
+  "id": "py-m7-p3-left-merge-unmatched-audit",
+  "track": "python",
+  "moduleId": "py-m7",
+  "title": "Kiểm toán đơn hàng mồ côi bằng Left Merge",
+  "difficulty": "medium",
+  "tags": [
+    "pandas",
+    "merge",
+    "join",
+    "audit",
+    "function_harness"
+  ],
+  "timeLimitMs": 5000,
+  "statementMd": "## Đề bài\n\nViết hàm `audit_unmatched_orders(orders_df: pd.DataFrame, customers_df: pd.DataFrame) -> pd.DataFrame`:\n\n- `orders_df` có các cột: `order_id`, `customer_id`, `amount`.\n- `customers_df` có các cột: `customer_id`, `customer_name` (có thể chứa dòng trùng `customer_id`; hãy khử trùng lặp giữ bản ghi đầu tiên trước khi ghép để tránh nhân bản dòng!).\n\nYêu cầu:\n1. Thực hiện `left merge` từ `orders_df` sang `customers_df` theo `customer_id`.\n2. Tạo cột boolean `is_matched` bằng `True` nếu tìm thấy khách hàng, ngược lại `False`.\n3. Điền giá trị `\"UNKNOWN\"` cho cột `customer_name` ở những dòng không khớp.\n4. Trả về `DataFrame` gồm 5 cột `[\"order_id\", \"customer_id\", \"customer_name\", \"amount\", \"is_matched\"]` (`orderSensitive: false`).\n",
+  "starterCode": "import pandas as pd\n\n\ndef audit_unmatched_orders(orders_df: pd.DataFrame, customers_df: pd.DataFrame) -> pd.DataFrame:\n    # TODO: Left merge orders_df voi customers_df va gan co is_matched\n    return pd.DataFrame(columns=[\"order_id\", \"customer_id\", \"customer_name\", \"amount\", \"is_matched\"])\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [
+      "numpy",
+      "pandas"
+    ],
+    "entryFunction": "audit_unmatched_orders",
+    "floatTolerance": 0.000001,
+    "orderSensitive": false,
+    "harnessCode": "_orders = pd.read_csv('orders.csv')\n_customers = pd.read_csv('customers.csv')\n__result__ = audit_unmatched_orders(_orders, _customers)\n"
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "inputFiles": {
+        "orders.csv": "order_id,customer_id,amount\nO1,C1,100\nO2,C9,250\n",
+        "customers.csv": "customer_id,customer_name\nC1,An\nC2,Binh\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "order_id",
+          "customer_id",
+          "customer_name",
+          "amount",
+          "is_matched"
+        ],
+        "rows": [
+          [
+            "O1",
+            "C1",
+            "An",
+            100,
+            true
+          ],
+          [
+            "O2",
+            "C9",
+            "UNKNOWN",
+            250,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "inputFiles": {
+        "orders.csv": "order_id,customer_id,amount\nO1,C1,50\n",
+        "customers.csv": "customer_id,customer_name\nC1,An\nC1,An Duplicate\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "order_id",
+          "customer_id",
+          "customer_name",
+          "amount",
+          "is_matched"
+        ],
+        "rows": [
+          [
+            "O1",
+            "C1",
+            "An",
+            50,
+            true
+          ]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "inputFiles": {
+        "orders.csv": "order_id,customer_id,amount\n",
+        "customers.csv": "customer_id,customer_name\nC1,An\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "order_id",
+          "customer_id",
+          "customer_name",
+          "amount",
+          "is_matched"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "h2",
+      "inputFiles": {
+        "orders.csv": "order_id,customer_id,amount\nO5,C7,15.5\nO6,C8,20.0\n",
+        "customers.csv": "customer_id,customer_name\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "order_id",
+          "customer_id",
+          "customer_name",
+          "amount",
+          "is_matched"
+        ],
+        "rows": [
+          [
+            "O5",
+            "C7",
+            "UNKNOWN",
+            15.5,
+            false
+          ],
+          [
+            "O6",
+            "C8",
+            "UNKNOWN",
+            20,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "inputFiles": {
+        "orders.csv": "order_id,customer_id,amount\nO1,C2,10\nO2,C2,20\nO3,C3,30\n",
+        "customers.csv": "customer_id,customer_name\nC2,Chi\nC3,Dung\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "order_id",
+          "customer_id",
+          "customer_name",
+          "amount",
+          "is_matched"
+        ],
+        "rows": [
+          [
+            "O1",
+            "C2",
+            "Chi",
+            10,
+            true
+          ],
+          [
+            "O2",
+            "C2",
+            "Chi",
+            20,
+            true
+          ],
+          [
+            "O3",
+            "C3",
+            "Dung",
+            30,
+            true
+          ]
+        ]
+      }
+    }
+  ]
+}

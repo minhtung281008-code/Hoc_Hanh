@@ -1,0 +1,68 @@
+{
+  "id": "sql-m2-p1-orphan-foreign-keys",
+  "track": "sql",
+  "moduleId": "sql-m2",
+  "title": "Kiểm toán khóa ngoại mồ côi (Orphan Foreign Keys)",
+  "difficulty": "easy",
+  "tags": ["foreign_key", "integrity", "left_join", "null", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho hai bảng staging chưa gắn ràng buộc khóa ngoại:\n- `customers(customer_id INTEGER, full_name VARCHAR)`\n- `orders(order_id INTEGER, customer_id INTEGER, amount DOUBLE)`\n\nMột đơn hàng được gọi là **bản ghi mồ côi (orphan)** nếu `orders.customer_id` bị `NULL` hoặc không tồn tại trong bảng `customers`.\n\nViết truy vấn `SELECT` liệt kê tất cả các đơn hàng mồ côi gồm 3 cột `(order_id, customer_id, amount)`, sắp xếp theo `order_id ASC`.\n",
+  "starterCode": "SELECT order_id, customer_id, amount\nFROM orders\nORDER BY order_id ASC;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE customers (customer_id INTEGER, full_name VARCHAR);\nCREATE TABLE orders (order_id INTEGER, customer_id INTEGER, amount DOUBLE);\nINSERT INTO customers VALUES (1, 'An'), (2, 'Binh');\nINSERT INTO orders VALUES\n  (101, 1, 50.0),\n  (102, 99, 75.0),\n  (103, NULL, 30.0),\n  (104, 2, 120.0);",
+      "expectedTable": {
+        "columns": ["order_id", "customer_id", "amount"],
+        "rows": [
+          [102, 99, 75.0],
+          [103, null, 30.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE customers (customer_id INTEGER, full_name VARCHAR);\nCREATE TABLE orders (order_id INTEGER, customer_id INTEGER, amount DOUBLE);\nINSERT INTO customers VALUES (10, 'Chi');\nINSERT INTO orders VALUES (1, 10, 200.0);",
+      "expectedTable": {
+        "columns": ["order_id", "customer_id", "amount"],
+        "rows": []
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE customers (customer_id INTEGER, full_name VARCHAR);\nCREATE TABLE orders (order_id INTEGER, customer_id INTEGER, amount DOUBLE);\nINSERT INTO customers VALUES (1, 'An'), (NULL, 'Corrupt');\nINSERT INTO orders VALUES\n  (1, 1, 10.0),\n  (2, NULL, 20.0),\n  (3, 2, 30.0);",
+      "expectedTable": {
+        "columns": ["order_id", "customer_id", "amount"],
+        "rows": [
+          [2, null, 20.0],
+          [3, 2, 30.0]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE customers (customer_id INTEGER, full_name VARCHAR);\nCREATE TABLE orders (order_id INTEGER, customer_id INTEGER, amount DOUBLE);\nINSERT INTO orders VALUES (5, 1, 15.0), (2, NULL, 25.0);",
+      "expectedTable": {
+        "columns": ["order_id", "customer_id", "amount"],
+        "rows": [
+          [2, null, 25.0],
+          [5, 1, 15.0]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE customers (customer_id INTEGER, full_name VARCHAR);\nCREATE TABLE orders (order_id INTEGER, customer_id INTEGER, amount DOUBLE);\nINSERT INTO customers VALUES (1, 'An');",
+      "expectedTable": {
+        "columns": ["order_id", "customer_id", "amount"],
+        "rows": []
+      }
+    }
+  ]
+}

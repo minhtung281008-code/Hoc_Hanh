@@ -1,0 +1,11 @@
+{
+  "id": "py-m7-l3-eda-capstone-workflow",
+  "track": "python",
+  "moduleId": "py-m7",
+  "title": "Quy trình EDA Tổng hợp và Phân tích Giữ chân Cohort",
+  "videoRefs": [],
+  "contentMdxPath": "content/lessons/python/py-m7-l3-eda-capstone-workflow.md",
+  "relatedProblemIds": [
+    "py-m7-p4-cohort-retention-capstone"
+  ]
+}

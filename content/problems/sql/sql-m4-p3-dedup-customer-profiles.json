@@ -1,0 +1,68 @@
+{
+  "id": "sql-m4-p3-dedup-customer-profiles",
+  "track": "sql",
+  "moduleId": "sql-m4",
+  "title": "Khử trùng lặp và hợp nhất hồ sơ khách hàng theo Email",
+  "difficulty": "medium",
+  "tags": ["deduplication", "group_by", "string", "data_cleaning", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng hồ sơ thô `raw_profiles(profile_id INTEGER, email VARCHAR, full_name VARCHAR, created_date DATE)` có nhiều bản ghi trùng lặp của cùng một khách hàng (email có thể thừa khoảng trắng hoặc viết hoa/thường khác nhau).\n\nViết truy vấn `SELECT` hợp nhất hồ sơ theo `clean_email = LOWER(TRIM(email))` (bỏ qua các bản ghi có `email IS NULL` hoặc sau khi `TRIM` là chuỗi rỗng):\n- `clean_email`: email đã chuẩn hóa\n- `first_seen_date`: ngày tạo sớm nhất `MIN(created_date)`\n- `record_count`: số bản ghi gốc thuộc cùng `clean_email`\n- `canonical_name`: tên đầy đủ lấy từ `MIN(TRIM(full_name))` (bỏ qua các giá trị `NULL` hoặc chuỗi rỗng sau khi `TRIM`)\n\nTrả về 4 cột `(clean_email, first_seen_date, record_count, canonical_name)`, sắp xếp theo `clean_email ASC`.\n",
+  "starterCode": "SELECT email AS clean_email, created_date AS first_seen_date, 1 AS record_count, full_name AS canonical_name\nFROM raw_profiles\nORDER BY email ASC;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE raw_profiles (profile_id INTEGER, email VARCHAR, full_name VARCHAR, created_date DATE);\nINSERT INTO raw_profiles VALUES\n  (1, 'An@Corp.VN', '  Nguyen An ', DATE '2024-05-10'),\n  (2, ' an@corp.vn ', NULL, DATE '2024-03-01'),\n  (3, 'BINH@CORP.VN', 'Tran Binh', DATE '2024-06-15'),\n  (4, '   ', 'Ghost', DATE '2024-01-01');",
+      "expectedTable": {
+        "columns": ["clean_email", "first_seen_date", "record_count", "canonical_name"],
+        "rows": [
+          ["an@corp.vn", "2024-03-01", 2, "Nguyen An"],
+          ["binh@corp.vn", "2024-06-15", 1, "Tran Binh"]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE raw_profiles (profile_id INTEGER, email VARCHAR, full_name VARCHAR, created_date DATE);\nINSERT INTO raw_profiles VALUES\n  (1, 'chi@demo.io', 'Le Chi', DATE '2025-01-02'),\n  (2, 'CHI@DEMO.IO', 'Bui Chi', DATE '2025-01-01');",
+      "expectedTable": {
+        "columns": ["clean_email", "first_seen_date", "record_count", "canonical_name"],
+        "rows": [
+          ["chi@demo.io", "2025-01-01", 2, "Bui Chi"]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE raw_profiles (profile_id INTEGER, email VARCHAR, full_name VARCHAR, created_date DATE);\nINSERT INTO raw_profiles VALUES\n  (1, 'dung@test.vn', '   ', DATE '2025-02-01'),\n  (2, 'DUNG@TEST.VN', NULL, DATE '2025-02-05'),\n  (3, NULL, 'No Email', DATE '2025-01-01');",
+      "expectedTable": {
+        "columns": ["clean_email", "first_seen_date", "record_count", "canonical_name"],
+        "rows": [
+          ["dung@test.vn", "2025-02-01", 2, null]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE raw_profiles (profile_id INTEGER, email VARCHAR, full_name VARCHAR, created_date DATE);\nINSERT INTO raw_profiles VALUES\n  (1, 'a@x.com', 'A1', DATE '2025-01-10'),\n  (2, 'A@X.COM', 'A2', DATE '2025-01-05'),\n  (3, ' a@x.com ', '', DATE '2025-01-01');",
+      "expectedTable": {
+        "columns": ["clean_email", "first_seen_date", "record_count", "canonical_name"],
+        "rows": [
+          ["a@x.com", "2025-01-01", 3, "A1"]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE raw_profiles (profile_id INTEGER, email VARCHAR, full_name VARCHAR, created_date DATE);",
+      "expectedTable": {
+        "columns": ["clean_email", "first_seen_date", "record_count", "canonical_name"],
+        "rows": []
+      }
+    }
+  ]
+}

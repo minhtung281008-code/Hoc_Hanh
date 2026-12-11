@@ -1,0 +1,18 @@
+{
+  "id": "py-m4-l1-oop-basics",
+  "track": "python",
+  "moduleId": "py-m4",
+  "title": "Lập trình Hướng đối tượng (OOP) Nền tảng: Class & Object",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 25200,
+      "endSec": 27000,
+      "label": "07:00–07:30 Class, Object, thuộc tính thực thể và phương thức"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m4-l1-oop-basics.md",
+  "relatedProblemIds": [
+    "py-m4-p1-dataset-record-class"
+  ]
+}

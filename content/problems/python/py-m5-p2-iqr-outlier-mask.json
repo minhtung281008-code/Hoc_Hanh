@@ -1,0 +1,119 @@
+{
+  "id": "py-m5-p2-iqr-outlier-mask",
+  "track": "python",
+  "moduleId": "py-m5",
+  "title": "Lọc ngoại lai theo khoảng tứ phân vị (IQR) an toàn với NaN",
+  "difficulty": "medium",
+  "tags": [
+    "numpy",
+    "iqr",
+    "nan",
+    "masking",
+    "function_harness"
+  ],
+  "timeLimitMs": 4000,
+  "statementMd": "## Đề bài\n\nViết hàm `filter_iqr_inliers(arr)` nhận vào một mảng NumPy 1 chiều kiểu `float` (có thể chứa `np.nan` hoặc là mảng hằng số):\n\n1. Chuyển `arr` sang `np.asarray(arr, dtype=float)` và loại bỏ toàn bộ phần tử `np.nan`.\n2. Nếu mảng không còn phần tử hợp lệ nào, trả về `np.array([], dtype=float)`.\n3. Tính tứ phân vị thứ nhất $Q_1$ và thứ ba $Q_3$ bằng `np.nanpercentile(valid, [25, 75])`, đặt $\\text{IQR} = Q_3 - Q_1$.\n4. Giữ lại các phần tử nằm trong đoạn $[Q_1 - 1.5 \\times \\text{IQR},\\; Q_3 + 1.5 \\times \\text{IQR}]$ theo đúng thứ tự gốc (khi $\\text{IQR} == 0$, mọi phần tử bằng $Q_1$ được giữ lại).\n",
+  "starterCode": "import numpy as np\n\n\ndef filter_iqr_inliers(arr):\n    # TODO: Loai bo NaN va loc cac diem ngoai lai theo quy tac 1.5 * IQR\n    return np.array([], dtype=float)\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [
+      "numpy"
+    ],
+    "entryFunction": "filter_iqr_inliers",
+    "floatTolerance": 0.000001,
+    "orderSensitive": true,
+    "harnessCode": "import json\nwith open('case.json', 'r', encoding='utf-8') as _f:\n    _raw = json.load(_f)\n_arr = np.array([np.nan if x is None else float(x) for x in _raw['arr']], dtype=float)\n__result__ = filter_iqr_inliers(_arr)\n"
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [
+          6
+        ],
+        "data": [
+          10,
+          12,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "inputFiles": {
+        "case.json": "{\"arr\": [10, 12, 12, 13, 14, 15, 100]}"
+      }
+    },
+    {
+      "id": "s2",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [
+          4
+        ],
+        "data": [
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "inputFiles": {
+        "case.json": "{\"arr\": [10, null, 11, 12, 13, 200, null]}"
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [
+          4
+        ],
+        "data": [
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "inputFiles": {
+        "case.json": "{\"arr\": [7, 7, 7, 7]}"
+      }
+    },
+    {
+      "id": "h2",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [
+          0
+        ],
+        "data": []
+      },
+      "inputFiles": {
+        "case.json": "{\"arr\": [null, null]}"
+      }
+    },
+    {
+      "id": "h3",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [
+          5
+        ],
+        "data": [
+          1,
+          2,
+          2,
+          3,
+          4
+        ]
+      },
+      "inputFiles": {
+        "case.json": "{\"arr\": [-50, 1, null, 2, 2, 3, 4, 80]}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "py-m3-p2-regex-log-extractor",
+  "track": "python",
+  "moduleId": "py-m3",
+  "title": "Trích xuất log lỗi bằng Biểu thức chính quy (Regex)",
+  "difficulty": "medium",
+  "tags": [
+    "regex",
+    "strings",
+    "logs",
+    "function_harness"
+  ],
+  "timeLimitMs": 2500,
+  "statementMd": "## Đề bài\n\nViết hàm `extract_error_logs(log_text: str) -> list[dict]` để lọc và trích xuất các dòng log có mức độ **`ERROR`** hoặc **`CRITICAL`**.\n\nMỗi dòng log hợp lệ tuân theo mẫu:\n```\n[YYYY-MM-DD HH:MM:SS] LEVEL (code=NNN): message\n```\nTrong đó `LEVEL` thuộc `{INFO, WARNING, ERROR, CRITICAL}` và `NNN` là một số nguyên dương.\n\nHãy bỏ qua mọi dòng không khớp mẫu hoặc có `LEVEL` là `INFO`/`WARNING`. Với mỗi dòng khớp có `LEVEL` là `ERROR` hoặc `CRITICAL`, trả về `dict` gồm đúng 4 khóa:\n- `\"timestamp\"`: chuỗi `YYYY-MM-DD HH:MM:SS`\n- `\"level\"`: `\"ERROR\"` hoặc `\"CRITICAL\"`\n- `\"code\"`: số nguyên `int`\n- `\"message\"`: phần nội dung sau `: ` đã `.strip()`\n",
+  "starterCode": "import re\n\n\ndef extract_error_logs(log_text: str):\n    # TODO: Dung regex trich xuat cac dong ERROR va CRITICAL\n    return []\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [],
+    "entryFunction": "extract_error_logs",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"log_text\": \"[2026-05-01 09:00:00] INFO (code=200): OK\\n[2026-05-01 09:05:12] ERROR (code=503): DB timeout\\nmalformed line\\n[2026-05-01 09:06:00] CRITICAL (code=500): Out of memory\"}",
+      "expectedJson": [
+        {
+          "timestamp": "2026-05-01 09:05:12",
+          "level": "ERROR",
+          "code": 503,
+          "message": "DB timeout"
+        },
+        {
+          "timestamp": "2026-05-01 09:06:00",
+          "level": "CRITICAL",
+          "code": 500,
+          "message": "Out of memory"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"log_text\": \"[2026-05-01 10:00:00] WARNING (code=429): Rate limit\"}",
+      "expectedJson": []
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"log_text\": \"\"}",
+      "expectedJson": []
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"log_text\": \"[2026-05-02 23:59:59] ERROR (code=404): Not found: /api/v1  \\n[2026-05-02 23:59:59] ERROR (code=abc): Invalid code\"}",
+      "expectedJson": [
+        {
+          "timestamp": "2026-05-02 23:59:59",
+          "level": "ERROR",
+          "code": 404,
+          "message": "Not found: /api/v1"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"log_text\": \"  [2026-05-03 00:00:01] CRITICAL (code=502): Bad gateway\\n[2026-05-03 00:00:02] INFO (code=201): Created\"}",
+      "expectedJson": [
+        {
+          "timestamp": "2026-05-03 00:00:01",
+          "level": "CRITICAL",
+          "code": 502,
+          "message": "Bad gateway"
+        }
+      ]
+    }
+  ]
+}

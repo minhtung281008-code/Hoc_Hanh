@@ -1,0 +1,69 @@
+{
+  "id": "py-m4-p4-html-link-catalog",
+  "track": "python",
+  "moduleId": "py-m4",
+  "title": "Trích xuất và chuẩn hóa danh mục liên kết HTML",
+  "difficulty": "medium",
+  "tags": [
+    "html",
+    "scraping",
+    "urls",
+    "mini-project-adapted",
+    "function_harness"
+  ],
+  "timeLimitMs": 3000,
+  "attributions": [
+    {
+      "label": "Python-World/python-mini-projects (MIT)",
+      "url": "https://github.com/Python-World/python-mini-projects",
+      "license": "MIT"
+    }
+  ],
+  "statementMd": "## Đề bài\n\nViết hàm `extract_valid_links(html: str, base_url: str) -> list[str]` sử dụng `html.parser.HTMLParser` và `urllib.parse`:\n\n1. Tìm toàn bộ thẻ `<a href=\"...\">` trong `html` (bỏ qua thẻ thiếu `href` hoặc `href` rỗng/toàn khoảng trắng).\n2. Ghép đường dẫn tương đối với `base_url` bằng `urljoin`, sau đó loại bỏ phần neo `#fragment` bằng `urldefrag`.\n3. Chỉ giữ lại các URL có giao thức (`scheme`) là `http` hoặc `https` (loại `mailto:`, `javascript:`, `tel:`, ...).\n4. Khử trùng lặp mà vẫn **giữ nguyên thứ tự xuất hiện đầu tiên**.\n",
+  "starterCode": "from html.parser import HTMLParser\nfrom urllib.parse import urldefrag, urljoin, urlparse\n\n\ndef extract_valid_links(html: str, base_url: str):\n    # TODO: Trich xuat danh sach URL http/https hop le va khu trung lap\n    return []\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [],
+    "entryFunction": "extract_valid_links",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"html\": \"<a href='/docs#intro'>Docs</a><a href='https://example.com/docs'>Dup</a><a href='mailto:a@b.com'>Mail</a>\", \"base_url\": \"https://example.com/home\"}",
+      "expectedJson": [
+        "https://example.com/docs"
+      ]
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"html\": \"<a href='about.html'>About</a><a href='javascript:void(0)'>JS</a><a href='http://other.org/x?a=1#top'>Other</a>\", \"base_url\": \"https://site.vn/blog/post\"}",
+      "expectedJson": [
+        "https://site.vn/blog/about.html",
+        "http://other.org/x?a=1"
+      ]
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"html\": \"<a>No href</a><a href='   '>Blank</a>\", \"base_url\": \"https://a.com\"}",
+      "expectedJson": []
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"html\": \"<a href='#sec1'>Same</a><a href='/p1'>P1</a><a href='/p1#end'>P1 Again</a>\", \"base_url\": \"https://a.com/index\"}",
+      "expectedJson": [
+        "https://a.com/index",
+        "https://a.com/p1"
+      ]
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"html\": \"<A HREF='https://x.io/a'>Upper</A><a href='tel:123'>Tel</a>\", \"base_url\": \"https://x.io\"}",
+      "expectedJson": [
+        "https://x.io/a"
+      ]
+    }
+  ]
+}

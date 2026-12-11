@@ -1,0 +1,195 @@
+{
+  "id": "py-m6-p2-impute-category-median",
+  "track": "python",
+  "moduleId": "py-m6",
+  "title": "Điền giá trị khuyết theo trung vị từng nhóm danh mục",
+  "difficulty": "medium",
+  "tags": [
+    "pandas",
+    "missing-values",
+    "groupby",
+    "function_harness"
+  ],
+  "timeLimitMs": 5000,
+  "statementMd": "## Đề bài\n\nViết hàm `impute_category_median(df: pd.DataFrame) -> pd.DataFrame` nhận vào bảng `items.csv` gồm 3 cột `id`, `category`, `price`:\n\n1. Ép cột `price` sang kiểu số bằng `pd.to_numeric(..., errors=\"coerce\")`.\n2. Với mỗi dòng bị thiếu `price` (`NaN`), điền bằng **trung vị (`median`) của cột `price` trong cùng `category`**.\n3. Nếu toàn bộ một `category` không có giá trị `price` hợp lệ nào, **giữ nguyên `NaN`** ở nhóm đó.\n4. Giữ nguyên thứ tự dòng ban đầu và trả về `DataFrame` gồm 3 cột `[\"id\", \"category\", \"price\"]`.\n",
+  "starterCode": "import pandas as pd\n\n\ndef impute_category_median(df: pd.DataFrame) -> pd.DataFrame:\n    # TODO: Ep kieu price va dien NaN bang trung vi cua tung category\n    return pd.DataFrame(columns=[\"id\", \"category\", \"price\"])\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [
+      "numpy",
+      "pandas"
+    ],
+    "entryFunction": "impute_category_median",
+    "floatTolerance": 0.000001,
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "inputFiles": {
+        "items.csv": "id,category,price\n1,book,10\n2,book,\n3,book,30\n4,pen,5\n5,pen,bad\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "id",
+          "category",
+          "price"
+        ],
+        "rows": [
+          [
+            1,
+            "book",
+            10
+          ],
+          [
+            2,
+            "book",
+            20
+          ],
+          [
+            3,
+            "book",
+            30
+          ],
+          [
+            4,
+            "pen",
+            5
+          ],
+          [
+            5,
+            "pen",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "inputFiles": {
+        "items.csv": "id,category,price\n1,empty_cat,\n2,empty_cat,N/A\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "id",
+          "category",
+          "price"
+        ],
+        "rows": [
+          [
+            1,
+            "empty_cat",
+            "__NaN__"
+          ],
+          [
+            2,
+            "empty_cat",
+            "__NaN__"
+          ]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "inputFiles": {
+        "items.csv": "id,category,price\n10,a,100\n11,a,200\n12,a,900\n13,a,\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "id",
+          "category",
+          "price"
+        ],
+        "rows": [
+          [
+            10,
+            "a",
+            100
+          ],
+          [
+            11,
+            "a",
+            200
+          ],
+          [
+            12,
+            "a",
+            900
+          ],
+          [
+            13,
+            "a",
+            200
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "inputFiles": {
+        "items.csv": "id,category,price\n1,x,12.5\n2,y,\n3,x,\n4,x,17.5\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "id",
+          "category",
+          "price"
+        ],
+        "rows": [
+          [
+            1,
+            "x",
+            12.5
+          ],
+          [
+            2,
+            "y",
+            "__NaN__"
+          ],
+          [
+            3,
+            "x",
+            15
+          ],
+          [
+            4,
+            "x",
+            17.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "inputFiles": {
+        "items.csv": "id,category,price\n1,z,42\n2,z,42\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "id",
+          "category",
+          "price"
+        ],
+        "rows": [
+          [
+            1,
+            "z",
+            42
+          ],
+          [
+            2,
+            "z",
+            42
+          ]
+        ]
+      }
+    }
+  ]
+}

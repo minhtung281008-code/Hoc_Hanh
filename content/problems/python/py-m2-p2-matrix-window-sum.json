@@ -1,0 +1,49 @@
+{
+  "id": "py-m2-p2-matrix-window-sum",
+  "track": "python",
+  "moduleId": "py-m2",
+  "title": "Tổng lớn nhất của ma trận con K×K",
+  "difficulty": "medium",
+  "tags": [
+    "matrix",
+    "list",
+    "sliding-window",
+    "stdin_stdout"
+  ],
+  "timeLimitMs": 2500,
+  "statementMd": "## Đề bài\n\nCho một ma trận số nguyên kích thước `R × C` (có thể chứa số âm và hỗ trợ trường hợp `1 × 1`) và số nguyên dương `K` (`1 <= K <= min(R, C)`). Hãy tìm **tổng lớn nhất** của một ma trận con liên tiếp kích thước `K × K`.\n\n### Đầu vào\n- Dòng 1: Ba số nguyên `R C K`.\n- `R` dòng tiếp theo: mỗi dòng gồm `C` số nguyên.\n\n### Đầu ra\n- Một số nguyên duy nhất là tổng lớn nhất tìm được.\n",
+  "starterCode": "r, c, k = map(int, input().split())\ngrid = [list(map(int, input().split())) for _ in range(r)]\n# TODO: Tim tong lon nhat cua cua so K x K\nprint(0)\n",
+  "pythonConfig": {
+    "gradingMode": "stdin_stdout",
+    "requiredPackages": []
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "3 3 2\n1 2 -1\n3 4 5\n-2 1 6\n",
+      "expectedStdout": "16\n"
+    },
+    {
+      "id": "s2",
+      "stdin": "1 1 1\n-7\n",
+      "expectedStdout": "-7\n"
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "2 3 2\n-5 -2 -1\n-4 -3 -2\n",
+      "expectedStdout": "-8\n"
+    },
+    {
+      "id": "h2",
+      "stdin": "3 4 3\n1 0 2 3\n4 5 6 7\n8 9 10 11\n",
+      "expectedStdout": "53\n"
+    },
+    {
+      "id": "h3",
+      "stdin": "2 2 1\n-10 -20\n-3 -50\n",
+      "expectedStdout": "-3\n"
+    }
+  ]
+}

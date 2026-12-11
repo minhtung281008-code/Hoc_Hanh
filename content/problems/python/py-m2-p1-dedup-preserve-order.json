@@ -1,0 +1,48 @@
+{
+  "id": "py-m2-p1-dedup-preserve-order",
+  "track": "python",
+  "moduleId": "py-m2",
+  "title": "Khử trùng lặp danh sách giữ nguyên thứ tự",
+  "difficulty": "easy",
+  "tags": [
+    "list",
+    "set",
+    "stdin_stdout"
+  ],
+  "timeLimitMs": 2000,
+  "statementMd": "## Đề bài\n\nCho một dãy gồm `N` số nguyên (có thể chứa số âm và phần tử trùng lặp). Hãy loại bỏ các phần tử trùng lặp nhưng **giữ nguyên thứ tự xuất hiện đầu tiên**.\n\n### Đầu vào\n- Dòng 1: Số nguyên `N` (`0 <= N <= 10000`).\n- Dòng 2 (nếu `N > 0`): `N` số nguyên cách nhau bởi khoảng trắng.\n\n### Đầu ra\n- Nếu `N == 0`, in `EMPTY`.\n- Ngược lại, in các phần tử duy nhất cách nhau bởi đúng một dấu cách.\n",
+  "starterCode": "n = int(input().strip())\n# TODO: Khu trung lap giu nguyen thu tu\nprint(\"EMPTY\")\n",
+  "pythonConfig": {
+    "gradingMode": "stdin_stdout",
+    "requiredPackages": []
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "6\n3 -1 2 3 -1 5\n",
+      "expectedStdout": "3 -1 2 5\n"
+    },
+    {
+      "id": "s2",
+      "stdin": "0\n",
+      "expectedStdout": "EMPTY\n"
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "4\n-5 -5 -5 -5\n",
+      "expectedStdout": "-5\n"
+    },
+    {
+      "id": "h2",
+      "stdin": "5\n10 20 30 40 50\n",
+      "expectedStdout": "10 20 30 40 50\n"
+    },
+    {
+      "id": "h3",
+      "stdin": "7\n0 -2 0 4 -2 4 9\n",
+      "expectedStdout": "0 -2 4 9\n"
+    }
+  ]
+}

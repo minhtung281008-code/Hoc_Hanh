@@ -1,0 +1,33 @@
+{
+  "id": "sql-m4-l1-aggregations-groupby-rollup",
+  "track": "sql",
+  "moduleId": "sql-m4",
+  "title": "Tổng hợp dữ liệu: GROUP BY, HAVING & ROLLUP đa cấp",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 8220,
+      "endSec": 8760,
+      "label": "02:17–02:26 GROUP BY, HAVING và ROLLUP"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Cú pháp ROLLUP cho tổng phụ và tổng cộng",
+      "duckdb": "Chuẩn ANSI: GROUP BY ROLLUP(month, category) (hỗ trợ cả CUBE và GROUPING SETS).",
+      "mysql": "Cú pháp riêng: GROUP BY month, category WITH ROLLUP (không hỗ trợ GROUPING SETS).",
+      "tsql": "Chuẩn ANSI: GROUP BY ROLLUP(month, category), hỗ trợ CUBE và GROUPING SETS."
+    },
+    {
+      "topic": "Nối chuỗi trong nhóm (String Aggregation)",
+      "duckdb": "STRING_AGG(col, ', ' ORDER BY col)",
+      "mysql": "GROUP_CONCAT(col ORDER BY col SEPARATOR ', ')",
+      "tsql": "STRING_AGG(col, ', ') WITHIN GROUP (ORDER BY col) (từ SQL Server 2017+)"
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m4-l1-aggregations-groupby-rollup.md",
+  "relatedProblemIds": [
+    "sql-m4-p1-null-trap-count-avg",
+    "sql-m4-p4-monthly-category-rollup"
+  ]
+}

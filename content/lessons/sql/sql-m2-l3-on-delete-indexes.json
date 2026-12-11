@@ -1,0 +1,39 @@
+{
+  "id": "sql-m2-l3-on-delete-indexes",
+  "track": "sql",
+  "moduleId": "sql-m2",
+  "title": "Chính sách ON DELETE & Nguyên lý Chỉ mục (Indexes)",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 7440,
+      "endSec": 7860,
+      "label": "02:04–02:11 Indexes tăng tốc truy vấn tìm kiếm"
+    },
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 8760,
+      "endSec": 9240,
+      "label": "02:26–02:34 ON DELETE SET NULL và ON DELETE CASCADE"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Hành vi ON DELETE CASCADE / SET NULL",
+      "duckdb": "DuckDB chưa hỗ trợ ON DELETE CASCADE và ON DELETE SET NULL trên FOREIGN KEY; cần tự xóa hoặc cập nhật bảng con trước.",
+      "mysql": "InnoDB hỗ trợ đầy đủ ON DELETE RESTRICT, CASCADE, SET NULL và NO ACTION.",
+      "tsql": "Hỗ trợ CASCADE, SET NULL, SET DEFAULT, NO ACTION; từ chối nhiều đường dẫn cascade trùng lặp (multiple cascade paths)."
+    },
+    {
+      "topic": "Kiến trúc lưu trữ & Index (B-Tree vs Columnar / ART)",
+      "duckdb": "Lưu trữ theo cột (columnar) kèm zonemaps tự động; hỗ trợ ART index cho truy vấn điểm nhưng hiếm khi cần tạo nhiều B-Tree index.",
+      "mysql": "InnoDB dùng Clustered B-Tree theo PRIMARY KEY và Secondary B-Tree index cho các cột tìm kiếm.",
+      "tsql": "Phân biệt rõ Clustered Index (tối đa 1/bảng) và Non-Clustered Index (hỗ trợ INCLUDE columns)."
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m2-l3-on-delete-indexes.md",
+  "relatedProblemIds": [
+    "sql-m2-p1-orphan-foreign-keys",
+    "sql-m2-p4-valid-relational-records"
+  ]
+}

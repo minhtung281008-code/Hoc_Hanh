@@ -1,0 +1,74 @@
+{
+  "id": "sql-m3-p3-manager-salary-comparison",
+  "track": "sql",
+  "moduleId": "sql-m3",
+  "title": "So sánh lương nhân viên vượt quản lý trực tiếp (SELF JOIN)",
+  "difficulty": "medium",
+  "tags": ["self_join", "inner_join", "northwind-adapted", "query_result"],
+  "timeLimitMs": 3000,
+  "attributions": [
+    {
+      "label": "Microsoft SQL Server Samples (Northwind schema concepts)",
+      "url": "https://github.com/microsoft/sql-server-samples",
+      "license": "MIT"
+    }
+  ],
+  "statementMd": "## Đề bài\n\nCho bảng nhân sự phân cấp lấy cảm hứng từ lược đồ Northwind: `employees(employee_id INTEGER, emp_name VARCHAR, reports_to INTEGER, salary DOUBLE)`.\n\nTrong đó `reports_to` là `employee_id` của quản lý trực tiếp (CEO có `reports_to IS NULL`).\n\nViết truy vấn `SELECT` sử dụng **SELF JOIN** tìm tất cả các nhân viên có mức lương **cao hơn hẳn** (`e.salary > m.salary`) quản lý trực tiếp của họ.\n\nTrả về 5 cột `(employee_id, employee_name, manager_name, employee_salary, manager_salary)`, sắp xếp theo `employee_id ASC`.\n",
+  "starterCode": "SELECT employee_id, emp_name AS employee_name, emp_name AS manager_name, salary AS employee_salary, salary AS manager_salary\nFROM employees\nLIMIT 0;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE employees (employee_id INTEGER, emp_name VARCHAR, reports_to INTEGER, salary DOUBLE);\nINSERT INTO employees VALUES\n  (1, 'Andrew', NULL, 9000.0),\n  (2, 'Nancy', 1, 7000.0),\n  (3, 'Janet', 2, 7500.0),\n  (4, 'Margaret', 2, 6500.0),\n  (5, 'Steven', 1, 9500.0);",
+      "expectedTable": {
+        "columns": ["employee_id", "employee_name", "manager_name", "employee_salary", "manager_salary"],
+        "rows": [
+          [3, "Janet", "Nancy", 7500.0, 7000.0],
+          [5, "Steven", "Andrew", 9500.0, 9000.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE employees (employee_id INTEGER, emp_name VARCHAR, reports_to INTEGER, salary DOUBLE);\nINSERT INTO employees VALUES\n  (1, 'CEO', NULL, 10000.0),\n  (2, 'Lead', 1, 10000.0),\n  (3, 'Dev', 2, 8000.0);",
+      "expectedTable": {
+        "columns": ["employee_id", "employee_name", "manager_name", "employee_salary", "manager_salary"],
+        "rows": []
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE employees (employee_id INTEGER, emp_name VARCHAR, reports_to INTEGER, salary DOUBLE);\nINSERT INTO employees VALUES\n  (10, 'Boss', NULL, 5000.0),\n  (20, 'Mid', 10, NULL),\n  (30, 'StaffA', 20, 6000.0),\n  (40, 'StaffB', 10, 5000.01),\n  (50, 'Orphan', 999, 9999.0);",
+      "expectedTable": {
+        "columns": ["employee_id", "employee_name", "manager_name", "employee_salary", "manager_salary"],
+        "rows": [
+          [40, "StaffB", "Boss", 5000.01, 5000.0]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE employees (employee_id INTEGER, emp_name VARCHAR, reports_to INTEGER, salary DOUBLE);\nINSERT INTO employees VALUES\n  (1, 'M1', NULL, 100.0),\n  (2, 'M2', 1, 200.0),\n  (3, 'M3', 2, 300.0);",
+      "expectedTable": {
+        "columns": ["employee_id", "employee_name", "manager_name", "employee_salary", "manager_salary"],
+        "rows": [
+          [2, "M2", "M1", 200.0, 100.0],
+          [3, "M3", "M2", 300.0, 200.0]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE employees (employee_id INTEGER, emp_name VARCHAR, reports_to INTEGER, salary DOUBLE);",
+      "expectedTable": {
+        "columns": ["employee_id", "employee_name", "manager_name", "employee_salary", "manager_salary"],
+        "rows": []
+      }
+    }
+  ]
+}

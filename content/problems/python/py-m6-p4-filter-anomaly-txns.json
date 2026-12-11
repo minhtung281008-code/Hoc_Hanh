@@ -1,0 +1,139 @@
+{
+  "id": "py-m6-p4-filter-anomaly-txns",
+  "track": "python",
+  "moduleId": "py-m6",
+  "title": "Lọc giao dịch bất thường theo đa điều kiện với loc",
+  "difficulty": "easy",
+  "tags": [
+    "pandas",
+    "loc",
+    "filtering",
+    "function_harness"
+  ],
+  "timeLimitMs": 5000,
+  "statementMd": "## Đề bài\n\nViết hàm `filter_anomaly_txns(df: pd.DataFrame) -> pd.DataFrame` nhận vào bảng `txns.csv` gồm 4 cột `txn_id`, `channel`, `amount`, `is_flagged`:\n\n1. Chuẩn hóa `channel` (`.astype(str).str.strip().str.lower()`) và ép `amount` sang số (`pd.to_numeric(..., errors=\"coerce\")`), loại bỏ các dòng có `amount` là `NaN`.\n2. Chuẩn hóa `is_flagged` thành boolean (`True` khi giá trị là `True` hoặc chuỗi `\"true\"`/`\"1\"` không phân biệt hoa thường).\n3. Giữ lại các giao dịch thỏa **ít nhất một** trong hai điều kiện:\n   - `amount >= 1000` và `channel` thuộc `{\"web\", \"mobile\"}`\n   - `is_flagged == True` và `amount > 0`\n4. Trả về `DataFrame` gồm 3 cột `[\"txn_id\", \"channel\", \"amount\"]` (`orderSensitive: false`).\n",
+  "starterCode": "import pandas as pd\n\n\ndef filter_anomaly_txns(df: pd.DataFrame) -> pd.DataFrame:\n    # TODO: Loc cac giao dich bat thuong theo dieu kien de bai\n    return pd.DataFrame(columns=[\"txn_id\", \"channel\", \"amount\"])\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [
+      "numpy",
+      "pandas"
+    ],
+    "entryFunction": "filter_anomaly_txns",
+    "floatTolerance": 0.000001,
+    "orderSensitive": false
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "inputFiles": {
+        "txns.csv": "txn_id,channel,amount,is_flagged\nT1,Web,1500,False\nT2,pos,2000,False\nT3,pos,50,True\nT4,mobile,500,False\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "txn_id",
+          "channel",
+          "amount"
+        ],
+        "rows": [
+          [
+            "T1",
+            "web",
+            1500
+          ],
+          [
+            "T3",
+            "pos",
+            50
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "inputFiles": {
+        "txns.csv": "txn_id,channel,amount,is_flagged\nT5,mobile,1000,false\nT6,web,-10,true\nT7,web,bad,true\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "txn_id",
+          "channel",
+          "amount"
+        ],
+        "rows": [
+          [
+            "T5",
+            "mobile",
+            1000
+          ]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "inputFiles": {
+        "txns.csv": "txn_id,channel,amount,is_flagged\nT1,atm,5000,False\nT2,web,0,True\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "txn_id",
+          "channel",
+          "amount"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "h2",
+      "inputFiles": {
+        "txns.csv": "txn_id,channel,amount,is_flagged\nT8, MOBILE ,1200.5,False\nT9,branch,10.25,True\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "txn_id",
+          "channel",
+          "amount"
+        ],
+        "rows": [
+          [
+            "T8",
+            "mobile",
+            1200.5
+          ],
+          [
+            "T9",
+            "branch",
+            10.25
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "inputFiles": {
+        "txns.csv": "txn_id,channel,amount,is_flagged\nT10,web,999.99,False\nT11,web,1000.0,True\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "txn_id",
+          "channel",
+          "amount"
+        ],
+        "rows": [
+          [
+            "T11",
+            "web",
+            1000
+          ]
+        ]
+      }
+    }
+  ]
+}

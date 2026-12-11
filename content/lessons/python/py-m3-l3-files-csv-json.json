@@ -1,0 +1,26 @@
+{
+  "id": "py-m3-l3-files-csv-json",
+  "track": "python",
+  "moduleId": "py-m3",
+  "title": "Đọc ghi File văn bản, CSV và JSON với Context Manager",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 30840,
+      "endSec": 31680,
+      "label": "08:34–08:48 Đọc ghi file văn bản, CSV và JSON trong Python"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m3-l3-files-csv-json.md",
+  "attributions": [
+    {
+      "label": "Python-World/python-mini-projects (MIT)",
+      "url": "https://github.com/Python-World/python-mini-projects",
+      "license": "MIT"
+    }
+  ],
+  "relatedProblemIds": [
+    "py-m3-p3-json-to-csv-memfs",
+    "py-m3-p4-text-stats-memfs"
+  ]
+}

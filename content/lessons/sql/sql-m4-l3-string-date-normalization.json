@@ -1,0 +1,39 @@
+{
+  "id": "sql-m4-l3-string-date-normalization",
+  "track": "sql",
+  "moduleId": "sql-m4",
+  "title": "Chuẩn hóa Chuỗi, Ngày tháng & Biểu thức Điều kiện CASE WHEN",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 2340,
+      "endSec": 2520,
+      "label": "00:39–00:42 CURRENT_DATE và CURRENT_TIME"
+    },
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 5040,
+      "endSec": 5280,
+      "label": "01:24–01:28 Các hàm xử lý chuỗi và ngày tích hợp"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Cắt tròn & Định dạng ngày tháng (DATE_TRUNC / STRFTIME)",
+      "duckdb": "DATE_TRUNC('month', order_date) và STRFTIME(order_date, '%Y-%m').",
+      "mysql": "DATE_FORMAT(order_date, '%Y-%m') (không có hàm DATE_TRUNC gốc).",
+      "tsql": "DATETRUNC(month, order_date) (SQL Server 2022+), FORMAT(order_date, 'yyyy-MM') hoặc DATEADD(month, DATEDIFF(month, 0, order_date), 0)."
+    },
+    {
+      "topic": "So khớp chuỗi không phân biệt hoa thường (ILIKE vs LIKE)",
+      "duckdb": "Hỗ trợ toán tử ILIKE không phân biệt hoa thường (tương tự PostgreSQL); LIKE phân biệt hoa thường.",
+      "mysql": "LIKE mặc định không phân biệt hoa thường trên collation *_ci (case-insensitive).",
+      "tsql": "LIKE mặc định không phân biệt hoa thường trên collation CI; không có toán tử ILIKE."
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m4-l3-string-date-normalization.md",
+  "relatedProblemIds": [
+    "sql-m4-p2-clean-email-phone-records",
+    "sql-m4-p4-monthly-category-rollup"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "sql-m2-p4-valid-relational-records",
+  "track": "sql",
+  "moduleId": "sql-m2",
+  "title": "Lọc tập bản ghi quan hệ đạt chuẩn toàn vẹn",
+  "difficulty": "medium",
+  "tags": ["foreign_key", "constraints", "inner_join", "data_quality", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho hai bảng staging:\n- `accounts(account_id INTEGER, owner_name VARCHAR, is_active BOOLEAN)`\n- `transactions(tx_id INTEGER, account_id INTEGER, amount DOUBLE, tx_type VARCHAR)`\n\nViết truy vấn `SELECT` trích xuất các giao dịch **hoàn toàn hợp lệ** thỏa mãn đồng thời mọi quy tắc toàn vẹn sau:\n1. `tx_id IS NOT NULL`\n2. `account_id` tồn tại trong bảng `accounts` và tài khoản đó đang hoạt động (`is_active = TRUE`)\n3. `amount IS NOT NULL AND amount > 0`\n4. `tx_type IN ('credit', 'debit')`\n\nTrả về 4 cột `(tx_id, account_id, owner_name, amount)`, sắp xếp theo `tx_id ASC`.\n",
+  "starterCode": "SELECT t.tx_id, t.account_id, a.owner_name, t.amount\nFROM transactions AS t\nINNER JOIN accounts AS a ON t.account_id = a.account_id;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE accounts (account_id INTEGER, owner_name VARCHAR, is_active BOOLEAN);\nCREATE TABLE transactions (tx_id INTEGER, account_id INTEGER, amount DOUBLE, tx_type VARCHAR);\nINSERT INTO accounts VALUES\n  (1, 'An', TRUE),\n  (2, 'Binh', FALSE);\nINSERT INTO transactions VALUES\n  (10, 1, 250.0, 'credit'),\n  (11, 2, 100.0, 'debit'),\n  (12, 99, 50.0, 'credit'),\n  (13, 1, -20.0, 'debit'),\n  (14, 1, 75.0, 'unknown');",
+      "expectedTable": {
+        "columns": ["tx_id", "account_id", "owner_name", "amount"],
+        "rows": [
+          [10, 1, "An", 250.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE accounts (account_id INTEGER, owner_name VARCHAR, is_active BOOLEAN);\nCREATE TABLE transactions (tx_id INTEGER, account_id INTEGER, amount DOUBLE, tx_type VARCHAR);\nINSERT INTO accounts VALUES (5, 'Chi', TRUE), (6, 'Dung', TRUE);\nINSERT INTO transactions VALUES\n  (2, 6, 40.0, 'debit'),\n  (1, 5, 80.0, 'credit');",
+      "expectedTable": {
+        "columns": ["tx_id", "account_id", "owner_name", "amount"],
+        "rows": [
+          [1, 5, "Chi", 80.0],
+          [2, 6, "Dung", 40.0]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE accounts (account_id INTEGER, owner_name VARCHAR, is_active BOOLEAN);\nCREATE TABLE transactions (tx_id INTEGER, account_id INTEGER, amount DOUBLE, tx_type VARCHAR);\nINSERT INTO accounts VALUES (1, 'An', TRUE), (2, 'Binh', NULL);\nINSERT INTO transactions VALUES\n  (NULL, 1, 50.0, 'credit'),\n  (1, NULL, 50.0, 'credit'),\n  (2, 1, NULL, 'credit'),\n  (3, 1, 0.0, 'debit'),\n  (4, 2, 50.0, 'credit'),\n  (5, 1, 10.0, NULL),\n  (6, 1, 99.5, 'debit');",
+      "expectedTable": {
+        "columns": ["tx_id", "account_id", "owner_name", "amount"],
+        "rows": [
+          [6, 1, "An", 99.5]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE accounts (account_id INTEGER, owner_name VARCHAR, is_active BOOLEAN);\nCREATE TABLE transactions (tx_id INTEGER, account_id INTEGER, amount DOUBLE, tx_type VARCHAR);\nINSERT INTO accounts VALUES (1, 'An', FALSE);\nINSERT INTO transactions VALUES (1, 1, 100.0, 'credit');",
+      "expectedTable": {
+        "columns": ["tx_id", "account_id", "owner_name", "amount"],
+        "rows": []
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE accounts (account_id INTEGER, owner_name VARCHAR, is_active BOOLEAN);\nCREATE TABLE transactions (tx_id INTEGER, account_id INTEGER, amount DOUBLE, tx_type VARCHAR);",
+      "expectedTable": {
+        "columns": ["tx_id", "account_id", "owner_name", "amount"],
+        "rows": []
+      }
+    }
+  ]
+}

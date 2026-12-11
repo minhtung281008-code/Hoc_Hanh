@@ -1,0 +1,18 @@
+{
+  "id": "py-m3-l2-regex-text",
+  "track": "python",
+  "moduleId": "py-m3",
+  "title": "Biểu thức chính quy (Regex) và Trích xuất Văn bản Log",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 30360,
+      "endSec": 30840,
+      "label": "08:26–08:34 Xử lý chuỗi, mẫu văn bản và đọc dữ liệu thô"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m3-l2-regex-text.md",
+  "relatedProblemIds": [
+    "py-m3-p2-regex-log-extractor"
+  ]
+}

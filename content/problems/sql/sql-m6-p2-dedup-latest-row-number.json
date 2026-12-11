@@ -1,0 +1,69 @@
+{
+  "id": "sql-m6-p2-dedup-latest-row-number",
+  "track": "sql",
+  "moduleId": "sql-m6",
+  "title": "Khử trùng lặp giữ bản ghi mới nhất bằng ROW_NUMBER()",
+  "difficulty": "medium",
+  "tags": ["window_functions", "row_number", "deduplication", "cte", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng nhật ký trạng thái người dùng `user_events(event_id INTEGER, user_id INTEGER, event_time TIMESTAMP, status VARCHAR)`.\n\nMỗi người dùng có thể có nhiều sự kiện, thậm chí có hai sự kiện xảy ra ở **cùng một mốc `event_time`**. Hãy dùng hàm cửa sổ `ROW_NUMBER()` để giữ lại **duy nhất 1 bản ghi mới nhất** cho mỗi `user_id`, ưu tiên theo:\n1. `event_time DESC` (mới nhất trước)\n2. `event_id DESC` (tie-breaker khi cùng `event_time`)\n\nTrả về 4 cột `(user_id, event_id, event_time, status)`, sắp xếp theo `user_id ASC`.\n",
+  "starterCode": "SELECT user_id, event_id, event_time, status\nFROM user_events\nORDER BY user_id ASC;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE user_events (event_id INTEGER, user_id INTEGER, event_time TIMESTAMP, status VARCHAR);\nINSERT INTO user_events VALUES\n  (1, 10, TIMESTAMP '2025-01-01 08:00:00', 'signup'),\n  (2, 10, TIMESTAMP '2025-01-02 09:00:00', 'active'),\n  (3, 20, TIMESTAMP '2025-01-03 10:00:00', 'signup'),\n  (4, 20, TIMESTAMP '2025-01-03 10:00:00', 'verified');",
+      "expectedTable": {
+        "columns": ["user_id", "event_id", "event_time", "status"],
+        "rows": [
+          [10, 2, "2025-01-02T09:00:00.000Z", "active"],
+          [20, 4, "2025-01-03T10:00:00.000Z", "verified"]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE user_events (event_id INTEGER, user_id INTEGER, event_time TIMESTAMP, status VARCHAR);\nINSERT INTO user_events VALUES\n  (5, 1, TIMESTAMP '2025-02-01 12:00:00', 'trial');",
+      "expectedTable": {
+        "columns": ["user_id", "event_id", "event_time", "status"],
+        "rows": [
+          [1, 5, "2025-02-01T12:00:00.000Z", "trial"]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE user_events (event_id INTEGER, user_id INTEGER, event_time TIMESTAMP, status VARCHAR);\nINSERT INTO user_events VALUES\n  (10, 5, TIMESTAMP '2025-03-01 00:00:00', 'a'),\n  (12, 5, TIMESTAMP '2025-03-01 00:00:00', 'b'),\n  (11, 5, TIMESTAMP '2025-03-01 00:00:00', 'c'),\n  (1, 2, TIMESTAMP '2025-03-02 00:00:00', 'new'),\n  (99, 2, TIMESTAMP '2025-03-01 23:59:59', 'old');",
+      "expectedTable": {
+        "columns": ["user_id", "event_id", "event_time", "status"],
+        "rows": [
+          [2, 1, "2025-03-02T00:00:00.000Z", "new"],
+          [5, 12, "2025-03-01T00:00:00.000Z", "b"]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE user_events (event_id INTEGER, user_id INTEGER, event_time TIMESTAMP, status VARCHAR);\nINSERT INTO user_events VALUES\n  (1, 100, TIMESTAMP '2025-04-01 01:00:00', 's1'),\n  (2, 100, TIMESTAMP '2025-04-01 02:00:00', 's2'),\n  (3, 100, TIMESTAMP '2025-04-01 03:00:00', 's3');",
+      "expectedTable": {
+        "columns": ["user_id", "event_id", "event_time", "status"],
+        "rows": [
+          [100, 3, "2025-04-01T03:00:00.000Z", "s3"]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE user_events (event_id INTEGER, user_id INTEGER, event_time TIMESTAMP, status VARCHAR);",
+      "expectedTable": {
+        "columns": ["user_id", "event_id", "event_time", "status"],
+        "rows": []
+      }
+    }
+  ]
+}

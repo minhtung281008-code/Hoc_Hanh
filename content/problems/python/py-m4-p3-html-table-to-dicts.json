@@ -1,0 +1,85 @@
+{
+  "id": "py-m4-p3-html-table-to-dicts",
+  "track": "python",
+  "moduleId": "py-m4",
+  "title": "Chuyển đổi bảng HTML tĩnh sang danh sách Dictionary",
+  "difficulty": "medium",
+  "tags": [
+    "html",
+    "scraping",
+    "oop",
+    "mini-project-adapted",
+    "function_harness"
+  ],
+  "timeLimitMs": 3000,
+  "attributions": [
+    {
+      "label": "Python-World/python-mini-projects (MIT)",
+      "url": "https://github.com/Python-World/python-mini-projects",
+      "license": "MIT"
+    }
+  ],
+  "statementMd": "## Đề bài\n\nSử dụng module chuẩn `html.parser.HTMLParser` (không cần mạng), viết hàm `parse_html_table(html: str) -> list[dict[str, str]]` để phân tích **bảng `<table>` đầu tiên** trong chuỗi `html`:\n\n1. Lấy danh sách tên cột từ các thẻ `<th>` (cắt khoảng trắng hai đầu bằng `.strip()`).\n2. Với mỗi hàng `<tr>` chứa các thẻ `<td>`, ghép từng tên cột với nội dung ô tương ứng đã `.strip()` (nếu thiếu ô thì điền `\"\"`).\n3. Nếu không có `<table>`, không có `<th>` hoặc không có hàng `<td>`, trả về `[]`.\n",
+  "starterCode": "from html.parser import HTMLParser\n\n\ndef parse_html_table(html: str):\n    # TODO: Phan tich bang HTML dau tien thanh list[dict[str, str]]\n    return []\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [],
+    "entryFunction": "parse_html_table",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"html\": \"<table><tr><th>Name</th><th>Score</th></tr><tr><td> An </td><td>95</td></tr><tr><td>Binh</td><td>88</td></tr></table>\"}",
+      "expectedJson": [
+        {
+          "Name": "An",
+          "Score": "95"
+        },
+        {
+          "Name": "Binh",
+          "Score": "88"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"html\": \"<div><p>No table here</p></div>\"}",
+      "expectedJson": []
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"html\": \"<table><thead><tr><th>SKU</th><th>Price</th></tr></thead><tbody><tr><td>A1</td><td>12.5</td></tr><tr><td>B2</td></tr></tbody></table>\"}",
+      "expectedJson": [
+        {
+          "SKU": "A1",
+          "Price": "12.5"
+        },
+        {
+          "SKU": "B2",
+          "Price": ""
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"html\": \"<table><tr><th>K</th></tr><tr><td>v1</td></tr></table><table><tr><th>Other</th></tr><tr><td>v2</td></tr></table>\"}",
+      "expectedJson": [
+        {
+          "K": "v1"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"html\": \"<table><tr><th>Col</th></tr><tr><td><b>Bold</b> text</td></tr></table>\"}",
+      "expectedJson": [
+        {
+          "Col": "Bold text"
+        }
+      ]
+    }
+  ]
+}

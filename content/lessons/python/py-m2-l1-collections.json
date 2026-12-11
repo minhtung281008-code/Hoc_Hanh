@@ -1,0 +1,19 @@
+{
+  "id": "py-m2-l1-collections",
+  "track": "python",
+  "moduleId": "py-m2",
+  "title": "List, Tuple, Set và Kỹ thuật Slicing trong Python",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 8580,
+      "endSec": 11220,
+      "label": "02:23–03:07 List, Set, Tuple và duyệt bộ sưu tập"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m2-l1-collections.md",
+  "relatedProblemIds": [
+    "py-m2-p1-dedup-preserve-order",
+    "py-m2-p2-matrix-window-sum"
+  ]
+}

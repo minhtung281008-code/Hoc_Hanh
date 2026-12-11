@@ -1,0 +1,62 @@
+{
+  "id": "py-m2-p5-kwargs-metric-aggregator",
+  "track": "python",
+  "moduleId": "py-m2",
+  "title": "Bộ tổng hợp chỉ số linh hoạt với *args và **kwargs",
+  "difficulty": "medium",
+  "tags": [
+    "functions",
+    "args-kwargs",
+    "float",
+    "function_harness"
+  ],
+  "timeLimitMs": 2500,
+  "statementMd": "## Đề bài\n\nViết hàm `aggregate_metrics(*values, **options)`:\n\n1. Bỏ qua các phần tử `None` trong `values`; chuyển các phần tử còn lại sang `float`.\n2. Nếu không còn giá trị hợp lệ nào, trả về `None`.\n3. Đọc tùy chọn `mode = options.get(\"mode\", \"mean\")` hỗ trợ 4 chế độ:\n   - `\"mean\"`: trung bình cộng\n   - `\"sum\"`: tổng\n   - `\"min\"`: giá trị nhỏ nhất\n   - `\"max\"`: giá trị lớn nhất\n   - Nếu `mode` không thuộc 4 giá trị trên, ném `ValueError`.\n4. Đọc tùy chọn `round_digits = options.get(\"round_digits\", None)`: nếu khác `None`, làm tròn kết quả bằng `round(res, round_digits)`.\n",
+  "starterCode": "def aggregate_metrics(*values, **options):\n    # TODO: Tong hop cac gia tri khac None theo mode va round_digits\n    return None\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [],
+    "entryFunction": "aggregate_metrics",
+    "floatTolerance": 0.000001,
+    "harnessCode": "import json\nwith open('case.json', 'r', encoding='utf-8') as _f:\n    _p = json.load(_f)\n__result__ = aggregate_metrics(*_p['args'], **_p.get('kwargs', {}))\n"
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "expectedJson": 20,
+      "inputFiles": {
+        "case.json": "{\"args\": [10, null, 20, 30], \"kwargs\": {\"mode\": \"mean\"}}"
+      }
+    },
+    {
+      "id": "s2",
+      "expectedJson": 3.58,
+      "inputFiles": {
+        "case.json": "{\"args\": [1.234, 2.345], \"kwargs\": {\"mode\": \"sum\", \"round_digits\": 2}}"
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "expectedJson": null,
+      "inputFiles": {
+        "case.json": "{\"args\": [null, null], \"kwargs\": {}}"
+      }
+    },
+    {
+      "id": "h2",
+      "expectedJson": -1,
+      "inputFiles": {
+        "case.json": "{\"args\": [-5, -1, -9], \"kwargs\": {\"mode\": \"max\"}}"
+      }
+    },
+    {
+      "id": "h3",
+      "expectedJson": 2.3333,
+      "inputFiles": {
+        "case.json": "{\"args\": [1, 2, 4], \"kwargs\": {\"mode\": \"mean\", \"round_digits\": 4}}"
+      }
+    }
+  ]
+}

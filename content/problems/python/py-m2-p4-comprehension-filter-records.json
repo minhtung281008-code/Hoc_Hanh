@@ -1,0 +1,58 @@
+{
+  "id": "py-m2-p4-comprehension-filter-records",
+  "track": "python",
+  "moduleId": "py-m2",
+  "title": "Lọc bản ghi đạt chuẩn bằng List Comprehension",
+  "difficulty": "easy",
+  "tags": [
+    "comprehension",
+    "dict",
+    "filtering",
+    "function_harness"
+  ],
+  "timeLimitMs": 2500,
+  "statementMd": "## Đề bài\n\nViết hàm `filter_valid_records(records: list[dict], min_score: float) -> list[str]`:\n\nMỗi phần tử trong `records` là một `dict` có thể chứa các khóa `\"name\"`, `\"score\"`, `\"active\"`. Hãy dùng list comprehension để giữ lại các bản ghi thỏa đồng thời:\n\n1. `active` đúng là `True`.\n2. `score` không phải `None` và `score >= min_score`.\n3. `name` là chuỗi không rỗng sau khi cắt khoảng trắng hai đầu (`.strip()`).\n\nTrả về danh sách tên đã `.strip().upper()` giữ nguyên thứ tự gốc.\n",
+  "starterCode": "def filter_valid_records(records, min_score):\n    # TODO: Loc ban ghi hop le va tra ve danh sach ten in hoa\n    return []\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [],
+    "entryFunction": "filter_valid_records",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"records\": [{\"name\": \" an \", \"score\": 8.5, \"active\": true}, {\"name\": \"binh\", \"score\": 6.0, \"active\": true}, {\"name\": \"chi\", \"score\": 9.0, \"active\": false}], \"min_score\": 7.0}",
+      "expectedJson": [
+        "AN"
+      ]
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"records\": [{\"name\": \"  \", \"score\": 9.5, \"active\": true}, {\"name\": \"dung\", \"score\": null, \"active\": true}, {\"name\": \"em\", \"score\": 7.0, \"active\": true}], \"min_score\": 7.0}",
+      "expectedJson": [
+        "EM"
+      ]
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"records\": [], \"min_score\": 5.0}",
+      "expectedJson": []
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"records\": [{\"name\": \"lan\", \"score\": 10, \"active\": true}, {\"name\": \" minh \", \"score\": 8.2, \"active\": true}], \"min_score\": 8.2}",
+      "expectedJson": [
+        "LAN",
+        "MINH"
+      ]
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"records\": [{\"score\": 9.0, \"active\": true}, {\"name\": \"nam\", \"active\": true}, {\"name\": \"oa\", \"score\": 9.0}], \"min_score\": 5.0}",
+      "expectedJson": []
+    }
+  ]
+}

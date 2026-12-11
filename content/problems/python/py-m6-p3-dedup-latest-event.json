@@ -1,0 +1,145 @@
+{
+  "id": "py-m6-p3-dedup-latest-event",
+  "track": "python",
+  "moduleId": "py-m6",
+  "title": "Khử trùng lặp sự kiện giữ bản ghi mới nhất theo người dùng",
+  "difficulty": "medium",
+  "tags": [
+    "pandas",
+    "datetime",
+    "sorting",
+    "dedup",
+    "function_harness"
+  ],
+  "timeLimitMs": 5000,
+  "statementMd": "## Đề bài\n\nViết hàm `dedup_latest_event(df: pd.DataFrame) -> pd.DataFrame` nhận vào bảng `events.csv` gồm 3 cột `user_id`, `event_time`, `status`:\n\n1. Phân tích cột `event_time` bằng `pd.to_datetime(..., errors=\"coerce\")` và loại bỏ các dòng bị `NaT`.\n2. Với mỗi `user_id`, chỉ giữ lại sự kiện có `event_time` **mới nhất** (nếu cùng `event_time`, giữ dòng xuất hiện **sau cùng** trong bảng gốc).\n3. Định dạng lại `event_time` thành chuỗi `\"YYYY-MM-DD HH:MM:SS\"`.\n4. Sắp xếp kết quả tăng dần theo `user_id` và trả về `DataFrame` gồm 3 cột `[\"user_id\", \"event_time\", \"status\"]` (`orderSensitive: true`).\n",
+  "starterCode": "import pandas as pd\n\n\ndef dedup_latest_event(df: pd.DataFrame) -> pd.DataFrame:\n    # TODO: Giu su kien moi nhat cho moi user_id va sap xep theo user_id\n    return pd.DataFrame(columns=[\"user_id\", \"event_time\", \"status\"])\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [
+      "numpy",
+      "pandas"
+    ],
+    "entryFunction": "dedup_latest_event",
+    "floatTolerance": 0.000001,
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "inputFiles": {
+        "events.csv": "user_id,event_time,status\nU2,2026-01-01 10:00:00,created\nU1,2026-01-02 08:00:00,paid\nU2,2026-01-01 12:30:00,shipped\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "user_id",
+          "event_time",
+          "status"
+        ],
+        "rows": [
+          [
+            "U1",
+            "2026-01-02 08:00:00",
+            "paid"
+          ],
+          [
+            "U2",
+            "2026-01-01 12:30:00",
+            "shipped"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "inputFiles": {
+        "events.csv": "user_id,event_time,status\nU1,2026-03-01 09:00:00,pending\nU1,2026-03-01 09:00:00,confirmed\nU3,invalid-date,failed\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "user_id",
+          "event_time",
+          "status"
+        ],
+        "rows": [
+          [
+            "U1",
+            "2026-03-01 09:00:00",
+            "confirmed"
+          ]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "inputFiles": {
+        "events.csv": "user_id,event_time,status\nU1,bad,x\nU2,,y\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "user_id",
+          "event_time",
+          "status"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "h2",
+      "inputFiles": {
+        "events.csv": "user_id,event_time,status\nU9,2026-05-02 00:00:00,done\nU9,2026-05-01 23:59:59,start\nU2,2026-04-10 15:00:00,active\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "user_id",
+          "event_time",
+          "status"
+        ],
+        "rows": [
+          [
+            "U2",
+            "2026-04-10 15:00:00",
+            "active"
+          ],
+          [
+            "U9",
+            "2026-05-02 00:00:00",
+            "done"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "inputFiles": {
+        "events.csv": "user_id,event_time,status\nB,2026-02-01 10:00:00,s1\nA,2026-02-01 10:00:00,s2\nB,2026-02-01 10:00:00,s3\n"
+      },
+      "expectedJson": {
+        "__type__": "dataframe",
+        "columns": [
+          "user_id",
+          "event_time",
+          "status"
+        ],
+        "rows": [
+          [
+            "A",
+            "2026-02-01 10:00:00",
+            "s2"
+          ],
+          [
+            "B",
+            "2026-02-01 10:00:00",
+            "s3"
+          ]
+        ]
+      }
+    }
+  ]
+}

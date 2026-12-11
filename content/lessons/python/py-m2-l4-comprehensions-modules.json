@@ -1,0 +1,24 @@
+{
+  "id": "py-m2-l4-comprehensions-modules",
+  "track": "python",
+  "moduleId": "py-m2",
+  "title": "Comprehension, Phạm vi biến (LEGB) và Tổ chức Module",
+  "videoRefs": [
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 16920,
+      "endSec": 18120,
+      "label": "04:42–05:02 List / Dict Comprehension và biểu thức gọn"
+    },
+    {
+      "youtubeId": "ix9cRaBkVe0",
+      "startSec": 19080,
+      "endSec": 20100,
+      "label": "05:18–05:35 Module chuẩn, import và phạm vi biến LEGB"
+    }
+  ],
+  "contentMdxPath": "content/lessons/python/py-m2-l4-comprehensions-modules.md",
+  "relatedProblemIds": [
+    "py-m2-p4-comprehension-filter-records"
+  ]
+}

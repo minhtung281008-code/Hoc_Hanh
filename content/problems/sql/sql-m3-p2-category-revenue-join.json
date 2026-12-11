@@ -1,0 +1,81 @@
+{
+  "id": "sql-m3-p2-category-revenue-join",
+  "track": "sql",
+  "moduleId": "sql-m3",
+  "title": "Tổng doanh thu theo danh mục sản phẩm (Multi-table JOIN)",
+  "difficulty": "medium",
+  "tags": ["inner_join", "left_join", "group_by", "northwind-adapted", "query_result"],
+  "timeLimitMs": 3000,
+  "attributions": [
+    {
+      "label": "Microsoft SQL Server Samples (Northwind schema concepts)",
+      "url": "https://github.com/microsoft/sql-server-samples",
+      "license": "MIT"
+    }
+  ],
+  "statementMd": "## Đề bài\n\nCho ba bảng trích gọn từ lược đồ Northwind:\n- `categories(category_id INTEGER, category_name VARCHAR)`\n- `products(product_id INTEGER, product_name VARCHAR, category_id INTEGER)`\n- `order_details(order_id INTEGER, product_id INTEGER, unit_price DOUBLE, quantity INTEGER, discount DOUBLE)`\n\nDoanh thu ròng của mỗi dòng chi tiết đơn hàng được tính là `unit_price * quantity * (1.0 - discount)`.\n\nViết truy vấn `SELECT` tính tổng doanh thu ròng cho **tất cả các danh mục** trong bảng `categories` (danh mục chưa bán được sản phẩm nào có doanh thu `0.0`), làm tròn đến 2 chữ số thập phân `ROUND(..., 2)`.\n\nTrả về 2 cột `(category_name, total_revenue)`, sắp xếp theo `total_revenue DESC, category_name ASC`.\n",
+  "starterCode": "SELECT category_name, 0.0 AS total_revenue\nFROM categories\nORDER BY category_name ASC;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true,
+    "floatTolerance": 0.0001
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE categories (category_id INTEGER, category_name VARCHAR);\nCREATE TABLE products (product_id INTEGER, product_name VARCHAR, category_id INTEGER);\nCREATE TABLE order_details (order_id INTEGER, product_id INTEGER, unit_price DOUBLE, quantity INTEGER, discount DOUBLE);\nINSERT INTO categories VALUES (1, 'Beverages'), (2, 'Condiments'), (3, 'Seafood');\nINSERT INTO products VALUES (10, 'Chai', 1), (11, 'Chang', 1), (20, 'Syrup', 2);\nINSERT INTO order_details VALUES\n  (100, 10, 18.0, 10, 0.0),\n  (101, 11, 20.0, 5, 0.1),\n  (102, 20, 10.0, 8, 0.0);",
+      "expectedTable": {
+        "columns": ["category_name", "total_revenue"],
+        "rows": [
+          ["Beverages", 270.0],
+          ["Condiments", 80.0],
+          ["Seafood", 0.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE categories (category_id INTEGER, category_name VARCHAR);\nCREATE TABLE products (product_id INTEGER, product_name VARCHAR, category_id INTEGER);\nCREATE TABLE order_details (order_id INTEGER, product_id INTEGER, unit_price DOUBLE, quantity INTEGER, discount DOUBLE);\nINSERT INTO categories VALUES (1, 'Dairy'), (2, 'Grains');\nINSERT INTO products VALUES (1, 'Cheese', 1), (2, 'Bread', 2);\nINSERT INTO order_details VALUES\n  (1, 1, 25.0, 2, 0.0),\n  (2, 2, 10.0, 5, 0.0);",
+      "expectedTable": {
+        "columns": ["category_name", "total_revenue"],
+        "rows": [
+          ["Dairy", 50.0],
+          ["Grains", 50.0]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE categories (category_id INTEGER, category_name VARCHAR);\nCREATE TABLE products (product_id INTEGER, product_name VARCHAR, category_id INTEGER);\nCREATE TABLE order_details (order_id INTEGER, product_id INTEGER, unit_price DOUBLE, quantity INTEGER, discount DOUBLE);\nINSERT INTO categories VALUES (1, 'Produce'), (2, 'Meat'), (3, 'Confections');\nINSERT INTO products VALUES (1, 'Tofu', 1), (2, 'Beef', 2);\nINSERT INTO order_details VALUES\n  (1, 1, 12.34, 3, 0.05),\n  (2, 2, 30.0, 2, 0.25);",
+      "expectedTable": {
+        "columns": ["category_name", "total_revenue"],
+        "rows": [
+          ["Meat", 45.0],
+          ["Produce", 35.17],
+          ["Confections", 0.0]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE categories (category_id INTEGER, category_name VARCHAR);\nCREATE TABLE products (product_id INTEGER, product_name VARCHAR, category_id INTEGER);\nCREATE TABLE order_details (order_id INTEGER, product_id INTEGER, unit_price DOUBLE, quantity INTEGER, discount DOUBLE);\nINSERT INTO categories VALUES (1, 'Tea'), (2, 'Coffee');",
+      "expectedTable": {
+        "columns": ["category_name", "total_revenue"],
+        "rows": [
+          ["Coffee", 0.0],
+          ["Tea", 0.0]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE categories (category_id INTEGER, category_name VARCHAR);\nCREATE TABLE products (product_id INTEGER, product_name VARCHAR, category_id INTEGER);\nCREATE TABLE order_details (order_id INTEGER, product_id INTEGER, unit_price DOUBLE, quantity INTEGER, discount DOUBLE);",
+      "expectedTable": {
+        "columns": ["category_name", "total_revenue"],
+        "rows": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "sql-m5-p4-funnel-conversion-stages",
+  "track": "sql",
+  "moduleId": "sql-m5",
+  "title": "Phân tích Phễu chuyển đổi đa bước với CTE & NULLIF",
+  "difficulty": "challenge",
+  "tags": ["cte", "funnel", "nullif", "distinct", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho hai bảng:\n- `campaigns(campaign VARCHAR)` — danh sách tất cả chiến dịch cần báo cáo\n- `funnel_events(user_id INTEGER, campaign VARCHAR, stage VARCHAR)` — các sự kiện hành trình người dùng với `stage IN ('view', 'cart', 'purchase')` (một người dùng có thể lặp lại cùng một `stage` nhiều lần)\n\nViết truy vấn dùng **CTE** tính cho từng `campaign` trong bảng `campaigns`:\n- `view_users`: số `user_id` **duy nhất** (`COUNT(DISTINCT ...)`) ở bước `'view'`\n- `cart_users`: số `user_id` **duy nhất** ở bước `'cart'`\n- `purchase_users`: số `user_id` **duy nhất** ở bước `'purchase'`\n- `view_to_cart_pct`: `ROUND(cart_users * 100.0 / NULLIF(view_users, 0), 2)` (trả về `NULL` nếu `view_users = 0`)\n- `cart_to_purchase_pct`: `ROUND(purchase_users * 100.0 / NULLIF(cart_users, 0), 2)` (trả về `NULL` nếu `cart_users = 0`)\n\nTrả về 6 cột `(campaign, view_users, cart_users, purchase_users, view_to_cart_pct, cart_to_purchase_pct)`, sắp xếp theo `campaign ASC`.\n",
+  "starterCode": "SELECT campaign, 0 AS view_users, 0 AS cart_users, 0 AS purchase_users, NULL AS view_to_cart_pct, NULL AS cart_to_purchase_pct\nFROM campaigns\nORDER BY campaign ASC;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true,
+    "floatTolerance": 0.0001
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE campaigns (campaign VARCHAR);\nCREATE TABLE funnel_events (user_id INTEGER, campaign VARCHAR, stage VARCHAR);\nINSERT INTO campaigns VALUES ('email'), ('social');\nINSERT INTO funnel_events VALUES\n  (1, 'email', 'view'),\n  (1, 'email', 'view'),\n  (2, 'email', 'view'),\n  (3, 'email', 'view'),\n  (4, 'email', 'view'),\n  (1, 'email', 'cart'),\n  (2, 'email', 'cart'),\n  (1, 'email', 'purchase'),\n  (10, 'social', 'view'),\n  (11, 'social', 'view'),\n  (10, 'social', 'cart');",
+      "expectedTable": {
+        "columns": ["campaign", "view_users", "cart_users", "purchase_users", "view_to_cart_pct", "cart_to_purchase_pct"],
+        "rows": [
+          ["email", 4, 2, 1, 50.0, 50.0],
+          ["social", 2, 1, 0, 50.0, 0.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE campaigns (campaign VARCHAR);\nCREATE TABLE funnel_events (user_id INTEGER, campaign VARCHAR, stage VARCHAR);\nINSERT INTO campaigns VALUES ('launch');\nINSERT INTO funnel_events VALUES (1, 'launch', 'view'), (2, 'launch', 'view');",
+      "expectedTable": {
+        "columns": ["campaign", "view_users", "cart_users", "purchase_users", "view_to_cart_pct", "cart_to_purchase_pct"],
+        "rows": [
+          ["launch", 2, 0, 0, 0.0, null]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE campaigns (campaign VARCHAR);\nCREATE TABLE funnel_events (user_id INTEGER, campaign VARCHAR, stage VARCHAR);\nINSERT INTO campaigns VALUES ('empty_camp'), ('zero_cart');\nINSERT INTO funnel_events VALUES\n  (1, 'zero_cart', 'view'),\n  (2, 'zero_cart', 'view'),\n  (3, 'zero_cart', 'view');",
+      "expectedTable": {
+        "columns": ["campaign", "view_users", "cart_users", "purchase_users", "view_to_cart_pct", "cart_to_purchase_pct"],
+        "rows": [
+          ["empty_camp", 0, 0, 0, null, null],
+          ["zero_cart", 3, 0, 0, 0.0, null]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE campaigns (campaign VARCHAR);\nCREATE TABLE funnel_events (user_id INTEGER, campaign VARCHAR, stage VARCHAR);\nINSERT INTO campaigns VALUES ('ads');\nINSERT INTO funnel_events VALUES\n  (1, 'ads', 'view'), (2, 'ads', 'view'), (3, 'ads', 'view'),\n  (1, 'ads', 'cart'), (2, 'ads', 'cart'),\n  (1, 'ads', 'purchase');",
+      "expectedTable": {
+        "columns": ["campaign", "view_users", "cart_users", "purchase_users", "view_to_cart_pct", "cart_to_purchase_pct"],
+        "rows": [
+          ["ads", 3, 2, 1, 66.67, 50.0]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE campaigns (campaign VARCHAR);\nCREATE TABLE funnel_events (user_id INTEGER, campaign VARCHAR, stage VARCHAR);",
+      "expectedTable": {
+        "columns": ["campaign", "view_users", "cart_users", "purchase_users", "view_to_cart_pct", "cart_to_purchase_pct"],
+        "rows": []
+      }
+    }
+  ]
+}

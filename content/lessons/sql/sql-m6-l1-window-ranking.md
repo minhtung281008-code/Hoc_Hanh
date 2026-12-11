@@ -24,16 +24,16 @@ Vì SQL không cho phép đặt trực tiếp Window Function trong mệnh đề
 ```sql
 WITH ranked AS (
     SELECT
-        dept,
-        emp_name,
-        salary,
-        DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk
-    FROM employees
+        subject,
+        student_name,
+        score,
+        DENSE_RANK() OVER (PARTITION BY subject ORDER BY score DESC) AS rnk
+    FROM exam_scores
 )
-SELECT dept, emp_name, salary, rnk
+SELECT subject, student_name, score, rnk
 FROM ranked
 WHERE rnk <= 2
-ORDER BY dept ASC, rnk ASC, emp_name ASC;
+ORDER BY subject ASC, rnk ASC, student_name ASC;
 ```
 
 Hãy thử vận dụng mẫu này vào bài tập **Top 2 bậc lương cao nhất theo phòng ban** ngay dưới đây!

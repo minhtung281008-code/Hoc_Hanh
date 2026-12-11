@@ -1,0 +1,33 @@
+{
+  "id": "sql-m4-l2-nulls-duplicates-cleaning",
+  "track": "sql",
+  "moduleId": "sql-m4",
+  "title": "Xử lý NULL (COUNT, AVG, COALESCE, NULLIF) & Khử trùng lặp dữ liệu",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 5040,
+      "endSec": 5280,
+      "label": "01:24–01:28 Các hàm tích hợp sẵn trong SQL"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Thay thế giá trị NULL (COALESCE vs IFNULL / ISNULL)",
+      "duckdb": "COALESCE(a, b, 0) chuẩn ANSI; cũng hỗ trợ IFNULL(a, b) cho 2 tham số.",
+      "mysql": "Hỗ trợ chuẩn COALESCE(a, b, 0) và hàm riêng IFNULL(a, b).",
+      "tsql": "Hỗ trợ chuẩn COALESCE(a, b, 0) và hàm riêng ISNULL(a, b) (giữ kiểu dữ liệu của tham số đầu)."
+    },
+    {
+      "topic": "Khử trùng lặp giữ dòng đầu tiên theo nhóm",
+      "duckdb": "Hỗ trợ DISTINCT ON (col) rất gọn (giống PostgreSQL), hoặc dùng GROUP BY / ROW_NUMBER().",
+      "mysql": "Không có DISTINCT ON; phải dùng GROUP BY kết hợp hàm tổng hợp hoặc CTE + ROW_NUMBER().",
+      "tsql": "Không có DISTINCT ON; dùng CTE + ROW_NUMBER() OVER (PARTITION BY ...)."
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m4-l2-nulls-duplicates-cleaning.md",
+  "relatedProblemIds": [
+    "sql-m4-p1-null-trap-count-avg",
+    "sql-m4-p3-dedup-customer-profiles"
+  ]
+}

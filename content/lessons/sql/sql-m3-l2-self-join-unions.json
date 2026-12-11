@@ -1,0 +1,34 @@
+{
+  "id": "sql-m3-l2-self-join-unions",
+  "track": "sql",
+  "moduleId": "sql-m3",
+  "title": "SELF JOIN phân cấp & Hợp nhất tập kết quả bằng UNION / UNION ALL",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 6240,
+      "endSec": 7080,
+      "label": "01:44–01:58 UNIONS và SELF JOINS"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Toán tử tập hợp UNION, INTERSECT, EXCEPT",
+      "duckdb": "Hỗ trợ đầy đủ UNION [ALL], INTERSECT [ALL], EXCEPT [ALL] và UNION BY NAME (ghép theo tên cột).",
+      "mysql": "Hỗ trợ UNION [ALL]; chỉ mới bổ sung INTERSECT và EXCEPT từ MySQL 8.0.31+.",
+      "tsql": "Hỗ trợ UNION [ALL], INTERSECT và EXCEPT (không có biến thể EXCEPT ALL)."
+    }
+  ],
+  "attributions": [
+    {
+      "label": "Microsoft SQL Server Samples (Northwind schema concepts)",
+      "url": "https://github.com/microsoft/sql-server-samples",
+      "license": "MIT"
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m3-l2-self-join-unions.md",
+  "relatedProblemIds": [
+    "sql-m3-p3-manager-salary-comparison",
+    "sql-m3-p4-active-inactive-union-audit"
+  ]
+}

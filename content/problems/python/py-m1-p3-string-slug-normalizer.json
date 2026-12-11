@@ -1,0 +1,48 @@
+{
+  "id": "py-m1-p3-string-slug-normalizer",
+  "track": "python",
+  "moduleId": "py-m1",
+  "title": "Chuẩn hóa chuỗi tiêu đề thành URL Slug",
+  "difficulty": "easy",
+  "tags": [
+    "strings",
+    "normalization",
+    "stdin_stdout"
+  ],
+  "timeLimitMs": 2000,
+  "statementMd": "## Đề bài\n\nViết chương trình đọc một dòng văn bản từ `stdin` và chuẩn hóa thành chuỗi **URL slug**:\n\n1. Chuyển toàn bộ ký tự chữ cái ASCII sang chữ thường.\n2. Thay mọi chuỗi ký tự liên tiếp **không phải** chữ cái ASCII (`a-z`) hoặc chữ số (`0-9`) bằng đúng một dấu gạch ngang `-`.\n3. Loại bỏ dấu `-` ở đầu và cuối chuỗi.\n4. Nếu sau chuẩn hóa chuỗi bị rỗng, in ra `empty`.\n\n### Đầu vào\n- Một dòng duy nhất chứa chuỗi tiêu đề bất kỳ (có thể rỗng hoặc toàn ký tự đặc biệt).\n\n### Đầu ra\n- Chuỗi slug sau chuẩn hóa (hoặc `empty`).\n",
+  "starterCode": "line = input()\n# TODO: Chuan hoa thanh URL slug va in ra stdout\nprint(\"\")\n",
+  "pythonConfig": {
+    "gradingMode": "stdin_stdout",
+    "requiredPackages": []
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "  Hello,   Python 3.12!  \n",
+      "expectedStdout": "hello-python-3-12\n"
+    },
+    {
+      "id": "s2",
+      "stdin": "Data__Science---2026\n",
+      "expectedStdout": "data-science-2026\n"
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "!!!   ---   ***\n",
+      "expectedStdout": "empty\n"
+    },
+    {
+      "id": "h2",
+      "stdin": "Py01_Test@Home#99\n",
+      "expectedStdout": "py01-test-home-99\n"
+    },
+    {
+      "id": "h3",
+      "stdin": "   SINGLE   \n",
+      "expectedStdout": "single\n"
+    }
+  ]
+}

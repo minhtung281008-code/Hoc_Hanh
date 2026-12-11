@@ -1,0 +1,33 @@
+{
+  "id": "sql-m2-l1-constraints-integrity",
+  "track": "sql",
+  "moduleId": "sql-m2",
+  "title": "Ràng buộc toàn vẹn dữ liệu: NOT NULL, UNIQUE, CHECK và DEFAULT",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 2520,
+      "endSec": 3600,
+      "label": "00:42–01:00 Ràng buộc UNIQUE, NOT NULL, CHECK và DEFAULT"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Thực thi ràng buộc CHECK trên bảng",
+      "duckdb": "Hỗ trợ CHECK đầy đủ khi INSERT/UPDATE; từ chối bản ghi vi phạm ngay lập tức.",
+      "mysql": "Chỉ thực thi CHECK từ MySQL 8.0.16+; các bản cũ hơn phân tích cú pháp nhưng bỏ qua.",
+      "tsql": "Hỗ trợ CHECK đầy đủ; có thể tạm tắt bằng NOCHECK CONSTRAINT khi nạp dữ liệu hàng loạt."
+    },
+    {
+      "topic": "Giá trị NULL trong ràng buộc UNIQUE",
+      "duckdb": "Cho phép nhiều giá trị NULL trong cột UNIQUE (chuẩn SQL: NULL != NULL).",
+      "mysql": "Cho phép nhiều giá trị NULL trong cột UNIQUE (tương tự chuẩn SQL).",
+      "tsql": "Mặc định chỉ cho phép duy nhất MỘT giá trị NULL trên cột UNIQUE; muốn cho phép nhiều NULL phải dùng filtered unique index."
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m2-l1-constraints-integrity.md",
+  "relatedProblemIds": [
+    "sql-m2-p2-duplicate-natural-keys",
+    "sql-m2-p3-check-violation-audit"
+  ]
+}

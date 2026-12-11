@@ -1,0 +1,67 @@
+{
+  "id": "sql-m2-p2-duplicate-natural-keys",
+  "track": "sql",
+  "moduleId": "sql-m2",
+  "title": "Phát hiện khóa tự nhiên SKU bị trùng lặp",
+  "difficulty": "easy",
+  "tags": ["unique", "constraints", "group_by", "having", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng `raw_products(row_id INTEGER, sku VARCHAR, product_name VARCHAR)` chưa gắn ràng buộc `UNIQUE` trên cột `sku`.\n\nViết truy vấn `SELECT` phát hiện tất cả các mã `sku` **khác `NULL`** xuất hiện từ **2 lần trở lên** trong bảng.\n\nTrả về 2 cột `(sku, dup_count)` trong đó `dup_count` là số lần xuất hiện của `sku`, sắp xếp theo `dup_count DESC, sku ASC`.\n",
+  "starterCode": "SELECT sku, COUNT(*) AS dup_count\nFROM raw_products\nGROUP BY sku;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE raw_products (row_id INTEGER, sku VARCHAR, product_name VARCHAR);\nINSERT INTO raw_products VALUES\n  (1, 'SKU-01', 'Mouse'),\n  (2, 'SKU-02', 'Keyboard'),\n  (3, 'SKU-01', 'Mouse v2'),\n  (4, 'SKU-03', 'Monitor'),\n  (5, 'SKU-02', 'Keyboard Pro'),\n  (6, 'SKU-02', 'Keyboard Lite');",
+      "expectedTable": {
+        "columns": ["sku", "dup_count"],
+        "rows": [
+          ["SKU-02", 3],
+          ["SKU-01", 2]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE raw_products (row_id INTEGER, sku VARCHAR, product_name VARCHAR);\nINSERT INTO raw_products VALUES\n  (1, 'A1', 'Item 1'),\n  (2, 'B1', 'Item 2'),\n  (3, NULL, 'Missing SKU 1'),\n  (4, NULL, 'Missing SKU 2');",
+      "expectedTable": {
+        "columns": ["sku", "dup_count"],
+        "rows": []
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE raw_products (row_id INTEGER, sku VARCHAR, product_name VARCHAR);\nINSERT INTO raw_products VALUES\n  (1, 'Z-9', 'A'),\n  (2, 'A-1', 'B'),\n  (3, 'Z-9', 'C'),\n  (4, 'A-1', 'D'),\n  (5, NULL, 'E'),\n  (6, NULL, 'F');",
+      "expectedTable": {
+        "columns": ["sku", "dup_count"],
+        "rows": [
+          ["A-1", 2],
+          ["Z-9", 2]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE raw_products (row_id INTEGER, sku VARCHAR, product_name VARCHAR);\nINSERT INTO raw_products VALUES\n  (1, 'X', '1'), (2, 'X', '2'), (3, 'X', '3'), (4, 'X', '4');",
+      "expectedTable": {
+        "columns": ["sku", "dup_count"],
+        "rows": [
+          ["X", 4]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE raw_products (row_id INTEGER, sku VARCHAR, product_name VARCHAR);",
+      "expectedTable": {
+        "columns": ["sku", "dup_count"],
+        "rows": []
+      }
+    }
+  ]
+}

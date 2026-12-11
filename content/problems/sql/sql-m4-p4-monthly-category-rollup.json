@@ -1,0 +1,78 @@
+{
+  "id": "sql-m4-p4-monthly-category-rollup",
+  "track": "sql",
+  "moduleId": "sql-m4",
+  "title": "Báo cáo doanh thu đa cấp theo Tháng và Danh mục bằng ROLLUP",
+  "difficulty": "challenge",
+  "tags": ["rollup", "group_by", "date", "coalesce", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng doanh số `sales(sale_id INTEGER, sale_date DATE, category VARCHAR, revenue DOUBLE)`.\n\nViết truy vấn `SELECT` tổng hợp doanh thu bằng `GROUP BY ROLLUP (month, category)`, trong đó:\n- `month` là chuỗi tháng dạng `'YYYY-MM'` rút trích từ `sale_date` (`STRFTIME(sale_date, '%Y-%m')`)\n- Chỉ tính các giao dịch hợp lệ có `revenue > 0`\n- Loại bỏ các dòng tổng rỗng không có giao dịch nào (`HAVING COUNT(*) > 0`)\n- Dùng `COALESCE(month, 'ALL')` và `COALESCE(category, 'ALL')` để hiển thị nhãn tổng phụ/tổng cộng\n- `total_revenue` là tổng doanh thu làm tròn 2 chữ số thập phân (`ROUND(SUM(revenue), 2)`)\n\nTrả về 3 cột `(month, category, total_revenue)`, sắp xếp theo `month ASC, category ASC`.\n\n> **Lưu ý:** Khi không có dòng dữ liệu hợp lệ nào, câu truy vấn cần trả về **0 dòng** với đủ 3 cột `(month, category, total_revenue)`.\n",
+  "starterCode": "SELECT STRFTIME(sale_date, '%Y-%m') AS month, category, SUM(revenue) AS total_revenue\nFROM sales\nGROUP BY 1, 2;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true,
+    "floatTolerance": 0.0001
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE sales (sale_id INTEGER, sale_date DATE, category VARCHAR, revenue DOUBLE);\nINSERT INTO sales VALUES\n  (1, DATE '2025-01-05', 'Books', 50.0),\n  (2, DATE '2025-01-20', 'Books', 30.0),\n  (3, DATE '2025-01-25', 'Tech', 120.0),\n  (4, DATE '2025-02-10', 'Books', 40.0);",
+      "expectedTable": {
+        "columns": ["month", "category", "total_revenue"],
+        "rows": [
+          ["2025-01", "ALL", 200.0],
+          ["2025-01", "Books", 80.0],
+          ["2025-01", "Tech", 120.0],
+          ["2025-02", "ALL", 40.0],
+          ["2025-02", "Books", 40.0],
+          ["ALL", "ALL", 240.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE sales (sale_id INTEGER, sale_date DATE, category VARCHAR, revenue DOUBLE);\nINSERT INTO sales VALUES\n  (1, DATE '2025-03-01', 'Food', 25.5),\n  (2, DATE '2025-03-15', 'Food', -10.0);",
+      "expectedTable": {
+        "columns": ["month", "category", "total_revenue"],
+        "rows": [
+          ["2025-03", "ALL", 25.5],
+          ["2025-03", "Food", 25.5],
+          ["ALL", "ALL", 25.5]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE sales (sale_id INTEGER, sale_date DATE, category VARCHAR, revenue DOUBLE);\nINSERT INTO sales VALUES\n  (1, DATE '2025-04-01', 'A', 10.126),\n  (2, DATE '2025-04-02', 'B', 20.124),\n  (3, DATE '2025-05-01', 'A', 30.0);",
+      "expectedTable": {
+        "columns": ["month", "category", "total_revenue"],
+        "rows": [
+          ["2025-04", "A", 10.13],
+          ["2025-04", "ALL", 30.25],
+          ["2025-04", "B", 20.12],
+          ["2025-05", "A", 30.0],
+          ["2025-05", "ALL", 30.0],
+          ["ALL", "ALL", 60.25]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE sales (sale_id INTEGER, sale_date DATE, category VARCHAR, revenue DOUBLE);\nINSERT INTO sales VALUES\n  (1, DATE '2025-06-01', 'Tech', 0.0),\n  (2, DATE '2025-06-02', 'Tech', -50.0);",
+      "expectedTable": {
+        "columns": ["month", "category", "total_revenue"],
+        "rows": []
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE sales (sale_id INTEGER, sale_date DATE, category VARCHAR, revenue DOUBLE);",
+      "expectedTable": {
+        "columns": ["month", "category", "total_revenue"],
+        "rows": []
+      }
+    }
+  ]
+}

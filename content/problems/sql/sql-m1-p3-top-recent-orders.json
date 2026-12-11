@@ -1,0 +1,70 @@
+{
+  "id": "sql-m1-p3-top-recent-orders",
+  "track": "sql",
+  "moduleId": "sql-m1",
+  "title": "Lấy Top 3 đơn hàng giá trị cao gần nhất",
+  "difficulty": "easy",
+  "tags": ["select", "where", "order_by", "limit", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng `orders(order_id INTEGER, customer_name VARCHAR, order_date DATE, total_amount DOUBLE, status VARCHAR)`.\n\nViết câu truy vấn `SELECT` lấy tối đa **3 đơn hàng** có trạng thái `status = 'paid'` và `total_amount >= 100`, sắp xếp theo:\n1. `order_date DESC` (mới nhất trước)\n2. `total_amount DESC` (nếu cùng ngày, giá trị cao hơn trước)\n3. `order_id ASC` (nếu cùng ngày và cùng giá trị)\n\nTrả về 4 cột `(order_id, customer_name, order_date, total_amount)`.\n",
+  "starterCode": "SELECT order_id, customer_name, order_date, total_amount\nFROM orders;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE orders (order_id INTEGER, customer_name VARCHAR, order_date DATE, total_amount DOUBLE, status VARCHAR);\nINSERT INTO orders VALUES\n  (1, 'An', DATE '2025-03-01', 150.0, 'paid'),\n  (2, 'Binh', DATE '2025-03-05', 220.0, 'paid'),\n  (3, 'Chi', DATE '2025-03-05', 300.0, 'cancelled'),\n  (4, 'Dung', DATE '2025-03-04', 180.0, 'paid'),\n  (5, 'Em', DATE '2025-03-06', 90.0, 'paid'),\n  (6, 'Phuc', DATE '2025-03-05', 250.0, 'paid');",
+      "expectedTable": {
+        "columns": ["order_id", "customer_name", "order_date", "total_amount"],
+        "rows": [
+          [6, "Phuc", "2025-03-05", 250.0],
+          [2, "Binh", "2025-03-05", 220.0],
+          [4, "Dung", "2025-03-04", 180.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE orders (order_id INTEGER, customer_name VARCHAR, order_date DATE, total_amount DOUBLE, status VARCHAR);\nINSERT INTO orders VALUES\n  (10, 'Lan', DATE '2025-04-10', 100.0, 'paid'),\n  (2, 'Minh', DATE '2025-04-10', 100.0, 'paid');",
+      "expectedTable": {
+        "columns": ["order_id", "customer_name", "order_date", "total_amount"],
+        "rows": [
+          [2, "Minh", "2025-04-10", 100.0],
+          [10, "Lan", "2025-04-10", 100.0]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE orders (order_id INTEGER, customer_name VARCHAR, order_date DATE, total_amount DOUBLE, status VARCHAR);\nINSERT INTO orders VALUES\n  (1, 'A', DATE '2025-01-01', 500.0, 'paid'),\n  (2, 'B', DATE '2025-01-02', NULL, 'paid'),\n  (3, 'C', DATE '2025-01-03', 200.0, NULL),\n  (4, 'D', DATE '2025-01-03', 100.0, 'paid'),\n  (5, 'E', DATE '2025-01-03', 100.0, 'paid'),\n  (6, 'F', DATE '2025-01-03', 300.0, 'paid');",
+      "expectedTable": {
+        "columns": ["order_id", "customer_name", "order_date", "total_amount"],
+        "rows": [
+          [6, "F", "2025-01-03", 300.0],
+          [4, "D", "2025-01-03", 100.0],
+          [5, "E", "2025-01-03", 100.0]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE orders (order_id INTEGER, customer_name VARCHAR, order_date DATE, total_amount DOUBLE, status VARCHAR);\nINSERT INTO orders VALUES\n  (1, 'X', DATE '2025-02-01', 99.99, 'paid'),\n  (2, 'Y', DATE '2025-02-02', 500.0, 'pending');",
+      "expectedTable": {
+        "columns": ["order_id", "customer_name", "order_date", "total_amount"],
+        "rows": []
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE orders (order_id INTEGER, customer_name VARCHAR, order_date DATE, total_amount DOUBLE, status VARCHAR);",
+      "expectedTable": {
+        "columns": ["order_id", "customer_name", "order_date", "total_amount"],
+        "rows": []
+      }
+    }
+  ]
+}

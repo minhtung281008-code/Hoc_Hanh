@@ -1,0 +1,33 @@
+{
+  "id": "sql-m2-l2-keys-relationships",
+  "track": "sql",
+  "moduleId": "sql-m2",
+  "title": "Khóa chính (PRIMARY KEY), Khóa ngoại (FOREIGN KEY) & Quan hệ bảng",
+  "videoRefs": [
+    {
+      "youtubeId": "5OdVJbNCSso",
+      "startSec": 3600,
+      "endSec": 4740,
+      "label": "01:00–01:19 PRIMARY KEY, AUTO_INCREMENT và FOREIGN KEY"
+    }
+  ],
+  "dialectNotes": [
+    {
+      "topic": "Tạo khóa chính tự tăng (Surrogate Key)",
+      "duckdb": "Dùng CREATE SEQUENCE seq_id START 1; kết hợp DEFAULT nextval('seq_id') (không có AUTO_INCREMENT).",
+      "mysql": "Dùng từ khóa AUTO_INCREMENT trên cột INTEGER/BIGINT PRIMARY KEY.",
+      "tsql": "Dùng IDENTITY(1, 1) trên cột INT/BIGINT PRIMARY KEY."
+    },
+    {
+      "topic": "Khóa ngoại (FOREIGN KEY) trong hệ phân tích vs giao dịch",
+      "duckdb": "Hỗ trợ FOREIGN KEY cơ bản nhưng tối ưu cho OLAP; không hỗ trợ đầy đủ hành động dây chuyền phức tạp.",
+      "mysql": "InnoDB thực thi FOREIGN KEY nghiêm ngặt và tự động tạo index trên cột khóa ngoại.",
+      "tsql": "Thực thi FOREIGN KEY nghiêm ngặt nhưng KHÔNG tự tạo index cho cột FK; cần tự thêm CREATE INDEX."
+    }
+  ],
+  "contentMdxPath": "content/lessons/sql/sql-m2-l2-keys-relationships.md",
+  "relatedProblemIds": [
+    "sql-m2-p1-orphan-foreign-keys",
+    "sql-m2-p4-valid-relational-records"
+  ]
+}

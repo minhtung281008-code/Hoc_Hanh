@@ -1,0 +1,116 @@
+{
+  "id": "py-m5-p3-broadcast-distance-matrix",
+  "track": "python",
+  "moduleId": "py-m5",
+  "title": "Ma trận khoảng cách Euclid bằng NumPy Broadcasting",
+  "difficulty": "medium",
+  "tags": [
+    "numpy",
+    "broadcasting",
+    "matrix",
+    "function_harness"
+  ],
+  "timeLimitMs": 4000,
+  "statementMd": "## Đề bài\n\nViết hàm `pairwise_euclidean(points)` nhận vào mảng 2 chiều `points` kích thước `(N, D)` (danh sách hoặc `ndarray`) và trả về `np.ndarray` kích thước `(N, N)` kiểu `float`, trong đó phần tử `(i, j)` là khoảng cách Euclid giữa điểm thứ `i` và điểm thứ `j`:\n\n$$d(p_i, p_j) = \\sqrt{\\sum_{k=1}^{D} (p_{i,k} - p_{j,k})^2}$$\n\nNếu `points` rỗng (`N == 0`), trả về `np.empty((0, 0), dtype=float)`.\n",
+  "starterCode": "import numpy as np\n\n\ndef pairwise_euclidean(points):\n    # TODO: Dung broadcasting tinh ma tran khoang cach Euclid (N, N)\n    return np.empty((0, 0), dtype=float)\n",
+  "pythonConfig": {
+    "gradingMode": "function_harness",
+    "requiredPackages": [
+      "numpy"
+    ],
+    "entryFunction": "pairwise_euclidean",
+    "floatTolerance": 0.000001,
+    "orderSensitive": true
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "stdin": "{\"points\": [[0, 0], [3, 4]]}",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [
+          2,
+          2
+        ],
+        "data": [
+          0,
+          5,
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "stdin": "{\"points\": [[1, 1], [1, 2], [4, 2]]}",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [
+          3,
+          3
+        ],
+        "data": [
+          0,
+          1,
+          3.1622776601683795,
+          1,
+          0,
+          3,
+          3.1622776601683795,
+          3,
+          0
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "stdin": "{\"points\": []}",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [
+          0,
+          0
+        ],
+        "data": []
+      }
+    },
+    {
+      "id": "h2",
+      "stdin": "{\"points\": [[5, -2, 3]]}",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [
+          1,
+          1
+        ],
+        "data": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "stdin": "{\"points\": [[0, 0, 0], [1, 2, 2], [-1, 0, 0]]}",
+      "expectedJson": {
+        "__type__": "ndarray",
+        "shape": [
+          3,
+          3
+        ],
+        "data": [
+          0,
+          3,
+          1,
+          3,
+          0,
+          3.4641016151377544,
+          1,
+          3.4641016151377544,
+          0
+        ]
+      }
+    }
+  ]
+}

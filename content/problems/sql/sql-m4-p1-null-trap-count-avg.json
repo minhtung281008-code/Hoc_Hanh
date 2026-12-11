@@ -1,0 +1,69 @@
+{
+  "id": "sql-m4-p1-null-trap-count-avg",
+  "track": "sql",
+  "moduleId": "sql-m4",
+  "title": "Bẫy NULL trong COUNT(*) vs COUNT(col) và AVG vs COALESCE",
+  "difficulty": "easy",
+  "tags": ["aggregation", "null", "coalesce", "group_by", "query_result"],
+  "timeLimitMs": 3000,
+  "statementMd": "## Đề bài\n\nCho bảng đánh giá thưởng nhân viên `staff_bonuses(dept VARCHAR, emp_id INTEGER, bonus DOUBLE)` (một số nhân viên chưa có thưởng nên `bonus IS NULL`).\n\nVới mỗi phòng ban `dept`, viết truy vấn `SELECT` tính 4 chỉ số sau:\n- `total_staff`: tổng số nhân viên trong phòng ban (`COUNT(*)`)\n- `bonused_staff`: số nhân viên có thưởng khác `NULL` (`COUNT(bonus)`)\n- `avg_bonused`: mức thưởng trung bình chỉ tính trên nhân viên có thưởng, làm tròn 2 chữ số (`ROUND(AVG(bonus), 2)` — giữ `NULL` nếu không ai có thưởng)\n- `avg_all_zero_filled`: mức thưởng trung bình trên **toàn bộ nhân viên** trong phòng ban (coi `NULL` là `0.0`), làm tròn 2 chữ số (`ROUND(AVG(COALESCE(bonus, 0.0)), 2)`)\n\nTrả về 5 cột `(dept, total_staff, bonused_staff, avg_bonused, avg_all_zero_filled)`, sắp xếp theo `dept ASC`.\n",
+  "starterCode": "SELECT dept, COUNT(*) AS total_staff, COUNT(*) AS bonused_staff, AVG(bonus) AS avg_bonused, AVG(bonus) AS avg_all_zero_filled\nFROM staff_bonuses\nGROUP BY dept;\n",
+  "sqlConfig": {
+    "gradingMode": "query_result",
+    "orderSensitive": true,
+    "floatTolerance": 0.0001
+  },
+  "sampleCases": [
+    {
+      "id": "s1",
+      "seedSql": "CREATE TABLE staff_bonuses (dept VARCHAR, emp_id INTEGER, bonus DOUBLE);\nINSERT INTO staff_bonuses VALUES\n  ('Eng', 1, 100.0),\n  ('Eng', 2, 200.0),\n  ('Eng', 3, NULL),\n  ('Eng', 4, NULL),\n  ('Sales', 5, 300.0),\n  ('Sales', 6, 150.0);",
+      "expectedTable": {
+        "columns": ["dept", "total_staff", "bonused_staff", "avg_bonused", "avg_all_zero_filled"],
+        "rows": [
+          ["Eng", 4, 2, 150.0, 75.0],
+          ["Sales", 2, 2, 225.0, 225.0]
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "seedSql": "CREATE TABLE staff_bonuses (dept VARCHAR, emp_id INTEGER, bonus DOUBLE);\nINSERT INTO staff_bonuses VALUES\n  ('HR', 1, NULL),\n  ('HR', 2, NULL);",
+      "expectedTable": {
+        "columns": ["dept", "total_staff", "bonused_staff", "avg_bonused", "avg_all_zero_filled"],
+        "rows": [
+          ["HR", 2, 0, null, 0.0]
+        ]
+      }
+    }
+  ],
+  "hiddenCases": [
+    {
+      "id": "h1",
+      "seedSql": "CREATE TABLE staff_bonuses (dept VARCHAR, emp_id INTEGER, bonus DOUBLE);\nINSERT INTO staff_bonuses VALUES\n  ('Ops', 1, 0.0),\n  ('Ops', 2, NULL),\n  ('Ops', 3, 90.0);",
+      "expectedTable": {
+        "columns": ["dept", "total_staff", "bonused_staff", "avg_bonused", "avg_all_zero_filled"],
+        "rows": [
+          ["Ops", 3, 2, 45.0, 30.0]
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "seedSql": "CREATE TABLE staff_bonuses (dept VARCHAR, emp_id INTEGER, bonus DOUBLE);\nINSERT INTO staff_bonuses VALUES\n  ('Data', 1, 100.0),\n  ('Data', 2, NULL),\n  ('Data', 3, NULL);",
+      "expectedTable": {
+        "columns": ["dept", "total_staff", "bonused_staff", "avg_bonused", "avg_all_zero_filled"],
+        "rows": [
+          ["Data", 3, 1, 100.0, 33.33]
+        ]
+      }
+    },
+    {
+      "id": "h3",
+      "seedSql": "CREATE TABLE staff_bonuses (dept VARCHAR, emp_id INTEGER, bonus DOUBLE);",
+      "expectedTable": {
+        "columns": ["dept", "total_staff", "bonused_staff", "avg_bonused", "avg_all_zero_filled"],
+        "rows": []
+      }
+    }
+  ]
+}

@@ -7,14 +7,14 @@ Bên cạnh việc đọc dữ liệu bằng `SELECT`, kỹ sư dữ liệu đô
 Câu lệnh `UPDATE` thay đổi giá trị của một hoặc nhiều cột trên các dòng thỏa mãn điều kiện `WHERE`:
 
 ```sql
-UPDATE products
-SET price = 0
-WHERE price < 0;
+UPDATE inventory
+SET stock_qty = 0
+WHERE stock_qty < 0;
 ```
 
 **Nguyên tắc an toàn bắt buộc:**
 - Không bao giờ quên mệnh đề `WHERE` nếu bạn chỉ muốn sửa một tập con bản ghi. Thiếu `WHERE` sẽ ghi đè toàn bộ bảng!
-- Kiểm tra tác động với `NULL`: điều kiện `WHERE price < 0` sẽ **không** chạm vào các dòng có `price IS NULL`. Nếu đề bài yêu cầu giữ nguyên `NULL`, điều kiện `price < 0` là hoàn toàn chính xác.
+- Kiểm tra tác động với `NULL`: điều kiện `WHERE stock_qty < 0` sẽ **không** chạm vào các dòng có `stock_qty IS NULL`. Nếu đề bài yêu cầu giữ nguyên `NULL`, điều kiện so sánh `< 0` là hoàn toàn chính xác.
 
 ## 2. Cú pháp `DELETE FROM ... WHERE`
 

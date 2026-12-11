@@ -1,0 +1,12 @@
+{
+  "id": "py-m6-l3-missing-types-sorting",
+  "track": "python",
+  "moduleId": "py-m6",
+  "title": "Xử lý Dữ liệu khuyết (NaN/NaT), Ép kiểu cột bẩn và Sắp xếp",
+  "videoRefs": [],
+  "contentMdxPath": "content/lessons/python/py-m6-l3-missing-types-sorting.md",
+  "relatedProblemIds": [
+    "py-m6-p2-impute-category-median",
+    "py-m6-p3-dedup-latest-event"
+  ]
+}
