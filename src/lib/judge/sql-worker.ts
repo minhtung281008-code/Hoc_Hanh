@@ -515,10 +515,13 @@ interface WorkerGlobalLike {
 }
 
 function isDedicatedWorkerEnv(): boolean {
+  const g = typeof self !== "undefined" ? (self as unknown as Record<string, unknown>) : undefined;
+  if (!g) return false;
+  const wgs = g.WorkerGlobalScope;
   return (
-    typeof self !== "undefined" &&
-    typeof window === "undefined" &&
-    typeof (self as unknown as { postMessage?: unknown }).postMessage === "function"
+    typeof wgs === "function" &&
+    self instanceof (wgs as new () => unknown) &&
+    typeof g.postMessage === "function"
   );
 }
 

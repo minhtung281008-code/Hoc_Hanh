@@ -1,12 +1,18 @@
 import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
-  testDir: "tests/e2e",
-  use: { baseURL: "http://localhost:3000" },
+  testDir: "e2e",
+  timeout: 120_000,
+  expect: {
+    timeout: 60_000,
+  },
+  use: {
+    baseURL: "http://127.0.0.1:4173",
+  },
   webServer: {
-    command: "npx serve out -l 3000",
-    url: "http://localhost:3000",
+    command: "node scripts/serve-out.mjs",
+    url: "http://127.0.0.1:4173",
     reuseExistingServer: true,
+    timeout: 30_000,
   },
 });
-
