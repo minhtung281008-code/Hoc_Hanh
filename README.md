@@ -1,6 +1,7 @@
 # Hoc_Hanh — Website Tự học Python & SQL Từ Zero Đến Data Science
 
 [![CI](https://github.com/minhtung281008-code/Hoc_Hanh/actions/workflows/ci.yml/badge.svg)](https://github.com/minhtung281008-code/Hoc_Hanh/actions/workflows/ci.yml)
+[![Live Site](https://img.shields.io/badge/Live%20Website-GitHub%20Pages-22C55E?logo=githubpages&logoColor=white)](https://minhtung281008-code.github.io/Hoc_Hanh/)
 ![Next.js 15](https://img.shields.io/badge/Next.js-15%20Static%20Export-000000?logo=nextdotjs)
 ![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Pyodide](https://img.shields.io/badge/Python%20Judge-Pyodide%20WASM-3776AB?logo=python&logoColor=white)
